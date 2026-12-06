@@ -1,106 +1,98 @@
 <div align="center">
-  <h1>🌍 Remote Sensing & Klimatologi (<code>RS_Klimatologi</code>)</h1>
-  <p>Repositori komputasi geospasial dan analisis klimatologi terapan berbasis citra satelit multi-sensor menggunakan Google Earth Engine (GEE), Python, dan algoritma Machine Learning.</p>
 
-  [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-  [![Google Earth Engine](https://img.shields.io/badge/Google%20Earth%20Engine-API-4285F4?style=for-the-badge&logo=googleearthengine&logoColor=white)](https://earthengine.google.com/)
-  [![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+# Remote Sensing & Klimatologi (`RS_Klimatologi`)
+
+[![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Google Earth Engine](https://img.shields.io/badge/Google%20Earth%20Engine-API-green.svg?logo=googleearthengine&logoColor=white)](https://earthengine.google.com/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Kompilasi alur kerja geospasial tingkat lanjut berbasis **Google Earth Engine (GEE)**, analitik iklim, dan pemodelan machine learning. Repository ini mencakup kajian dinamika *Urban Heat Island* (UHI), potensi energi terbarukan tenaga surya skala regional, hingga hidroklimatologi dan koreksi bias cuaca untuk pemodelan hidrologi DAS.
+
 </div>
 
 ---
 
-## 📌 Deskripsi Proyek
-
-Repositori **`RS_Klimatologi`** berisi kumpulan alur kerja (*workflows*), pemodelan komputasi spasial, serta analisis statistik temporal untuk studi lingkungan dan iklim. Analisis berfokus pada integrasi citra optik multispektral, radar aperture sintetis (SAR), data termal, reanalisis iklim global, dan data topografi guna memecahkan tantangan lingkungan nyata seperti fenomena pemanasan perkotaan (*Urban Heat Island*) hingga evaluasi spasial potensi energi terbarukan (PLTS).
-
----
-
-## 🔄 Alur Kerja Analisis
-
-Pemrosesan data dalam repositori ini dirancang secara modular dan memanfaatkan komputasi awan skala besar (*cloud computing*) melalui Google Earth Engine:
+## 📌 Alur Kerja Analisis
 
 ```mermaid
 graph LR
-    A[Akuisisi Data Multi-Sensor<br/>Landsat, Sentinel-1/2, ERA5, SRTM] --> B[Preprocessing & Cloud Masking<br/>QA Pixel, QA60, Radiometric Corr]
-    B --> C[Ekstraksi Parameter Spasial<br/>NDVI, LST, GHI, Slope, SAR VV/VH]
-    C --> D[Analisis Spatiotemporal & ML<br/>Korelasi Pearson, Change Detection, Multi-Criteria]
-    D --> E[Visualisasi Interaktif & Ekspor<br/>Geemap Hybrid, GeoTIFF Google Drive]
+    A[Data Multumber: Satelit & Reanalisis] --> B[Preprocessing & Cloud Masking di GEE]
+    B --> C[Ekstraksi Fitur Spatiotemporal & Indeks]
+    C --> D[Analisis Statistik, ML & Koreksi Bias]
+    D --> E[Visualisasi Interaktif & Ekspor Produk GeoTIFF/CSV]
+
+    subgraph "Sumber Data"
+        A1[Landsat 8/9 & Sentinel-2] --> A
+        A2[ERA5-Land & CHIRPS / IMERG] --> A
+        A3[Dynamic World, SRTM & S1 SAR] --> A
+    end
+
+    subgraph "Metode & Pemodelan"
+        D1[Statistik Pearson & Deteksi Perubahan] --> D
+        D2[Machine Learning Regresi/Klasifikasi] --> D
+        D3[Empirical Quantile Mapping - EQM] --> D
+    end
 ```
 
 ---
 
-## 📂 Daftar Modul & Notebook
+## 📚 Daftar Modul & Notebook
 
-Berikut adalah katalog notebook analisis yang tersedia di dalam repositori:
+Berikut adalah modul analisis lengkap yang tersedia di dalam repositori:
 
-| No | File Notebook | Ringkasan Analisis & Dataset | Eksekusi di Colab |
-|:--:|:---|:---|:---:|
-| 1 | [`01_UHI_Payakumbuh_2018-2026.ipynb`](https://github.com/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb) | **Analisis Urban Heat Island (UHI) & Dinamika Vegetasi (2018 vs 2026) Kota Payakumbuh**<br>• Menghitung dinamika suhu permukaan tanah (*Land Surface Temperature* / LST) dan kerapatan vegetasi (*NDVI*).<br>• Deteksi perubahan spasial (*change detection*) dengan kuantifikasi luasan (hektar) kategori degradasi/pemulihan tutupan hijau.<br>• Uji korelasi statistik Pearson ganda (NDVI vs LST per tahun dan korelasi antar-tahun).<br>• **Dataset**: *Sentinel-2 SR Harmonized* (10 m), *Landsat 8 & 9 Collection 2 Tier 1 L2* (30 m). | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb) |
-| 2 | [`02_solar_Kalimantan.ipynb`](https://github.com/rrdaks23/RS_Klimatologi/blob/main/02_solar_Kalimantan.ipynb) | **Kesesuaian Lahan Terpadu PLTS Skala Besar di Pulau Kalimantan**<br>• Ekstraksi parameter iklim multi-tahun: radiasi matahari global (*Global Horizontal Irradiance* / GHI), variabilitas harian (*CV GHI*), suhu udara (*Ta*), kelembapan relatif (*RH* via formula Magnus-Tetens), kecepatan angin (*W10*), dan curah hujan.<br>• Integrasi multi-kriteria: optik Sentinel-2 (NDVI, NDMI), radar Sentinel-1 SAR (rasio VV/VH), tutupan lahan dinamis Google Dynamic World, LST Landsat 9, topografi SRTM (elevasi, lereng, *aspect* radiasi khatulistiwa), jarak kedekatan infrastruktur/air/hutan, serta faktor kerentanan geoteknik gambut (*Soil Organic Carbon* & *Clay*).<br>• **Dataset**: *ECMWF ERA5-Land Daily Aggregated*, *Sentinel-2 SR*, *Sentinel-1 GRD*, *Dynamic World V1*, *Landsat 9 L2*, *SRTMGL1_003*, *Hansen Forest Change*, *JRC Global Surface Water*, *OpenLandMap*. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_solar_Kalimantan.ipynb) |
+| No | Modul / Notebook | Fokus Analisis & Sumber Daya Satelit / Iklim | Akses Langsung |
+| :---: | :--- | :--- | :---: |
+| 1 | [01_UHI_Payakumbuh_2018-2026.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb) | **Analisis Urban Heat Island (UHI) & Dinamika Vegetasi Kota Payakumbuh:**<br>• Menghitung dinamika LST (*Land Surface Temperature*) dan kerapatan vegetasi (NDVI).<br>• Analisis selisih multitemporal (2018 vs. 2026), matriks luas perubahan tutupan, serta uji korelasi Pearson.<br>• **Dataset:** `LANDSAT/LC08/C02/T1_L2`, `LANDSAT/LC09/C02/T1_L2`, `COPERNICUS/S2_SR_HARMONIZED`. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb) |
+| 2 | [02_solar_Kalimantan.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/02_solar_Kalimantan.ipynb) | **Studi Kelayakan Lokasi PLTS Skala Besar di Kalimantan:**<br>• Integrasi multi-kriteria iklim radiasi (GHI, suhu, angin), optik (NDVI/NDMI), radar SAR kebasahan, geomorfometri lereng, jarak proksimitas, dan risiko geoteknik gambut.<br>• Rekayasa fitur lanjutan dan pemodelan machine learning (XGBoost/LightGBM).<br>• **Dataset:** `ECMWF/ERA5_LAND/DAILY_AGGR`, `COPERNICUS/S2_SR_HARMONIZED`, `COPERNICUS/S1_GRD`, `GOOGLE/DYNAMICWORLD/V1`, `USGS/SRTMGL1_003`, `OpenLandMap`, `JRC/GSW1_4/GlobalSurfaceWater`. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_solar_Kalimantan.ipynb) |
+| 3 | [03_Das_Cileungsi.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb) | **Ekstraksi Hidroklimatologi & Koreksi Bias Grid DAS Cileungsi:**<br>• Pipeline ekstraksi time-series meteorologi harian multi-grid (suhu, angin, radiasi, kelembapan, presipitasi harian & intensitas sub-harian RAINHHMX).<br>• Koreksi bias satelit terhadap observasi stasiun permukaan menggunakan *Empirical Quantile Mapping* (EQM) untuk input model hidrologi (SWAT).<br>• **Dataset:** `UCSB-CHG/CHIRPS/DAILY`, `NASA/GPM_L3/IMERG_V07`, `ECMWF/ERA5_LAND/DAILY_AGGR`, `USGS/SRTMGL1_003`. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb) |
 
 ---
 
 ## 🚀 Cara Penggunaan
 
-### 1. Menjalankan Langsung via Google Colab (Direkomendasikan)
-1. Klik tombol **Open In Colab** pada tabel modul di atas untuk notebook yang ingin dijalankan.
-2. Pastikan Anda telah memiliki akun [Google Earth Engine](https://earthengine.google.com/) yang aktif.
-3. Jalankan sel pertama untuk autentikasi dan inisialisasi GEE:
-   ```python
-   import ee
-   ee.Authenticate()
-   ee.Initialize(project='ID-PROJECT-GEE-ANDA')
-   ```
-4. Sesuaikan parameter path aset (jika menggunakan batas shapefile/AOI personal) dan jalankan seluruh sel secara berurutan.
+### 1. Menjalankan via Google Colab (Direkomendasikan)
+Klik tombol **Open in Colab** pada tabel di atas untuk langsung membuka notebook di lingkungan cloud Google Colab tanpa konfigurasi awal yang rumit. Pastikan Anda memiliki akun [Google Earth Engine](https://earthengine.google.com/) yang aktif untuk autentikasi API.
 
-### 2. Menjalankan di Lingkungan Lokal (*Local Environment*)
+### 2. Menjalankan di Lingkungan Lokal
 
-1. **Clone repository ini:**
+1. **Clone repository:**
    ```bash
    git clone https://github.com/rrdaks23/RS_Klimatologi.git
    cd RS_Klimatologi
    ```
 
-2. **Buat dan aktifkan virtual environment:**
+2. **Buat virtual environment dan aktifkan:**
    ```bash
    python -m venv venv
-   # Linux/macOS:
+   # Di Linux / macOS:
    source venv/bin/activate
-   # Windows:
+   # Di Windows:
    venv\Scripts\activate
    ```
 
-3. **Install paket dependensi yang dibutuhkan:**
+3. **Instal pustaka yang dibutuhkan:**
    ```bash
-   pip install earthengine-api geemap numpy pandas scipy matplotlib seaborn xgboost lightgbm geopandas shapely
+   pip install earthengine-api geemap pandas numpy scipy matplotlib seaborn geopandas xgboost lightgbm folium
    ```
 
-4. **Autentikasi GEE CLI:**
+4. **Autentikasi Google Earth Engine:**
    ```bash
    earthengine authenticate
    ```
 
-5. **Buka Jupyter Lab atau Notebook:**
+5. **Jalankan Jupyter Notebook:**
    ```bash
    jupyter lab
+   # atau
+   jupyter notebook
    ```
-
----
-
-## 🛠️ Tumpukan Teknologi & Pustaka
-
-- **Komputasi Cloud & Geospasial**: Google Earth Engine (`earthengine-api`), `geemap`, `geopandas`, `shapely`.
-- **Analisis Data & Statistik**: `numpy`, `pandas`, `scipy`.
-- **Machine Learning**: `xgboost`, `lightgbm`.
-- **Visualisasi Data**: `matplotlib`, `seaborn`, `folium`.
 
 ---
 
 ## 👨‍💻 Kontributor & Pengembang
 
-Dikembangkan dan dipelihara oleh:
+Proyek ini dikembangkan dan dikelola oleh:
 
-**Harun Al Rasyid**  
-GitHub: [@rrdaks23](https://github.com/rrdaks23)  
-*Keahlian: Remote Sensing, Geocomputation, Climatology & Spatial Data Science*
+* **Harun Al Rasyid** ([@rrdaks23](https://github.com/rrdaks23))  
+  *Remote Sensing, GIS & Climatology Specialist*
