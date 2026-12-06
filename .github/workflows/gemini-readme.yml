@@ -1,0 +1,42 @@
+name: Auto-Update README with Gemini API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*.ipynb'
+      - 'scripts/update_readme_gemini.py'
+  workflow_dispatch: # Memungkinkan kamu menjalankan workflow manual kapan saja dari tab Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Google GenAI SDK
+        run: pip install google-genai
+
+      - name: Generate README via Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/update_readme_gemini.py
+
+      - name: Commit & Push Updated README
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: update README & Colab links via Gemini [skip ci]" && git push)
