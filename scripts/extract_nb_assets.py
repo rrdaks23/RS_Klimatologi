@@ -23,8 +23,7 @@ def process_all_notebook_assets():
         nb_folder = ASSETS_DIR / slug
         nb_folder.mkdir(parents=True, exist_ok=True)
 
-        # 1. Kumpulkan file gambar yang sudah di-upload manual oleh user di folder skrip ini
-        # (Abaikan file hasil ekstraksi otomatis sebelumnya yang berpola <slug>_auto_*)
+        # Kumpulkan file gambar upload manual di folder skrip ini
         manual_files = sorted(
             f for f in nb_folder.iterdir()
             if f.is_file()
@@ -39,7 +38,7 @@ def process_all_notebook_assets():
         extracted_items = []
         counter = 1
 
-        # Daftarkan & rapikan penamaan file upload manual terlebih dahulu
+        # Rapikan penamaan file upload manual menjadi <nama_skrip>_01.ext, dst.
         for m_file in manual_files:
             ext = m_file.suffix.lower()
             target_name = f"{slug}_{counter:02d}{ext}"
@@ -58,7 +57,7 @@ def process_all_notebook_assets():
             })
             counter += 1
 
-        # 2. Ekstrak output gambar & peta interaktif dari dalam sel file .ipynb
+        # Ekstrak output gambar & peta interaktif dari sel .ipynb
         nb = nbformat.read(nb_path, as_version=4)
         for cell in nb.cells:
             if cell.cell_type != "code":
@@ -114,7 +113,6 @@ def process_all_notebook_assets():
                         })
                         counter += 1
 
-        # Tambahkan .gitkeep jika folder masih kosong agar folder tetap tercatat di GitHub
         gitkeep = nb_folder / ".gitkeep"
         if not extracted_items:
             gitkeep.write_text("", encoding="utf-8")
