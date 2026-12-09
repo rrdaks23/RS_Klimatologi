@@ -1,0 +1,159 @@
+[
+  {
+    "notebook": "01_UHI_Payakumbuh_2018-2026.ipynb",
+    "stem": "01_UHI_Payakumbuh_2018-2026",
+    "asset_folder": "01_uhi_payakumbuh_2018-2026",
+    "total_assets": 4,
+    "items": [
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "01_uhi_payakumbuh_2018-2026_auto_01.png",
+        "folder": "01_uhi_payakumbuh_2018-2026",
+        "web_path": "assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_01.png",
+        "readme_path": "docs/assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_01.png",
+        "caption": "01_UHI_Payakumbuh_2018-2026 — Output Grafik #01"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "01_uhi_payakumbuh_2018-2026_auto_02.png",
+        "folder": "01_uhi_payakumbuh_2018-2026",
+        "web_path": "assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_02.png",
+        "readme_path": "docs/assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_02.png",
+        "caption": "01_UHI_Payakumbuh_2018-2026 — Output Grafik #02"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "01_uhi_payakumbuh_2018-2026_auto_03.png",
+        "folder": "01_uhi_payakumbuh_2018-2026",
+        "web_path": "assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_03.png",
+        "readme_path": "docs/assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_03.png",
+        "caption": "01_UHI_Payakumbuh_2018-2026 — Output Grafik #03"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "01_uhi_payakumbuh_2018-2026_auto_04.png",
+        "folder": "01_uhi_payakumbuh_2018-2026",
+        "web_path": "assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_04.png",
+        "readme_path": "docs/assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_04.png",
+        "caption": "01_UHI_Payakumbuh_2018-2026 — Output Grafik #04"
+      }
+    ]
+  },
+  {
+    "notebook": "02_solar_Kalimantan.ipynb",
+    "stem": "02_solar_Kalimantan",
+    "asset_folder": "02_solar_kalimantan",
+    "total_assets": 0,
+    "items": []
+  },
+  {
+    "notebook": "03_Das_Cileungsi.ipynb",
+    "stem": "03_Das_Cileungsi",
+    "asset_folder": "03_das_cileungsi",
+    "total_assets": 3,
+    "items": [
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "03_das_cileungsi_auto_01.png",
+        "folder": "03_das_cileungsi",
+        "web_path": "assets/03_das_cileungsi/03_das_cileungsi_auto_01.png",
+        "readme_path": "docs/assets/03_das_cileungsi/03_das_cileungsi_auto_01.png",
+        "caption": "03_Das_Cileungsi — Output Grafik #01"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "03_das_cileungsi_auto_02.png",
+        "folder": "03_das_cileungsi",
+        "web_path": "assets/03_das_cileungsi/03_das_cileungsi_auto_02.png",
+        "readme_path": "docs/assets/03_das_cileungsi/03_das_cileungsi_auto_02.png",
+        "caption": "03_Das_Cileungsi — Output Grafik #02"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "03_das_cileungsi_auto_03.png",
+        "folder": "03_das_cileungsi",
+        "web_path": "assets/03_das_cileungsi/03_das_cileungsi_auto_03.png",
+        "readme_path": "docs/assets/03_das_cileungsi/03_das_cileungsi_auto_03.png",
+        "caption": "03_Das_Cileungsi — Output Grafik #03"
+      }
+    ]
+  },
+  {
+    "notebook": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb",
+    "stem": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang",
+    "asset_folder": "04_analisis_potensi_plts_terapung_danau_talang",
+    "total_assets": 7,
+    "items": [
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "04_analisis_potensi_plts_terapung_danau_talang_auto_01.png",
+        "folder": "04_analisis_potensi_plts_terapung_danau_talang",
+        "web_path": "assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png",
+        "readme_path": "docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png",
+        "caption": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #01"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "04_analisis_potensi_plts_terapung_danau_talang_auto_02.png",
+        "folder": "04_analisis_potensi_plts_terapung_danau_talang",
+        "web_path": "assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_02.png",
+        "readme_path": "docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_02.png",
+        "caption": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #02"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "04_analisis_potensi_plts_terapung_danau_talang_auto_03.png",
+        "folder": "04_analisis_potensi_plts_terapung_danau_talang",
+        "web_path": "assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_03.png",
+        "readme_path": "docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_03.png",
+        "caption": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #03"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "04_analisis_potensi_plts_terapung_danau_talang_auto_04.png",
+        "folder": "04_analisis_potensi_plts_terapung_danau_talang",
+        "web_path": "assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_04.png",
+        "readme_path": "docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_04.png",
+        "caption": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #04"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "04_analisis_potensi_plts_terapung_danau_talang_auto_05.png",
+        "folder": "04_analisis_potensi_plts_terapung_danau_talang",
+        "web_path": "assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_05.png",
+        "readme_path": "docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_05.png",
+        "caption": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #05"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "04_analisis_potensi_plts_terapung_danau_talang_auto_06.png",
+        "folder": "04_analisis_potensi_plts_terapung_danau_talang",
+        "web_path": "assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_06.png",
+        "readme_path": "docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_06.png",
+        "caption": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #06"
+      },
+      {
+        "source": "notebook_output",
+        "type": "image",
+        "filename": "04_analisis_potensi_plts_terapung_danau_talang_auto_07.png",
+        "folder": "04_analisis_potensi_plts_terapung_danau_talang",
+        "web_path": "assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_07.png",
+        "readme_path": "docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_07.png",
+        "caption": "04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #07"
+      }
+    ]
+  }
+]
