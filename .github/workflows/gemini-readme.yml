@@ -38,6 +38,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/update_readme_gemini.py
 
+      - name: Verify Non-Empty HTML & CSS
+        run: |
+          test -s docs/style.css || (echo "ERROR: docs/style.css kosong!" && exit 1)
+          test -s docs/index.html || (echo "ERROR: docs/index.html kosong!" && exit 1)
+          ls -lh docs/
+
       - name: Commit & Push Docs, Grouped Assets & README
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
