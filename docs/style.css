@@ -1,40 +1,77 @@
-/* Custom Stylesheet for RS_Klimatologi GitHub Pages */
+/* Custom Stylesheet — Tema Iklim, Klimatologi & Observasi Satelit */
 :root {
-  --bg-primary: #0b1120;
-  --bg-card: #111827;
-  --border-subtle: #1e293b;
-  --accent-cyan: #06b6d4;
-  --accent-emerald: #10b981;
-  --text-main: #f1f5f9;
+  --bg-space: #050b18;
+  --bg-card: rgba(11, 22, 44, 0.82);
+  --border-orbital: rgba(56, 189, 248, 0.22);
+  --accent-satellite: #38bdf8;
+  --accent-biosphere: #10b981;
+  --accent-thermal: #f59e0b;
+  --text-main: #f8fafc;
   --text-muted: #94a3b8;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-primary);
+  background-color: var(--bg-space);
   color: var(--text-main);
 }
 
+/* Latar belakang grid koordinat lintang-bujur spasial */
+.spatial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Efek atmosfer bumi dan cahaya orbital di Hero */
+.climate-atmosphere-hero {
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(56, 189, 248, 0.22), transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(16, 185, 129, 0.16), transparent 50%),
+    radial-gradient(circle at 50% 120%, rgba(245, 158, 11, 0.10), transparent 45%);
+  border-bottom: 1px solid var(--border-orbital);
+}
+
+/* Kartu kaca bergaya terminal stasiun bumi / satelit */
 .glass-card {
-  background: rgba(17, 24, 39, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-orbital);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .glass-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent-cyan);
-  box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.15);
+  transform: translateY(-4px);
+  border-color: var(--accent-satellite);
+  box-shadow: 0 12px 30px -6px rgba(56, 189, 248, 0.2);
 }
 
-.hero-gradient {
-  background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.18), transparent 50%),
-              radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.14), transparent 50%);
+/* Animasi satelit melayang & gelombang pemindaian sensor */
+@keyframes satelliteFloat {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-10px) rotate(-2deg); }
 }
 
+@keyframes radarPulse {
+  0% { opacity: 0.75; transform: scale(0.92); }
+  50% { opacity: 0.25; transform: scale(1.06); }
+  100% { opacity: 0.75; transform: scale(0.92); }
+}
+
+.satellite-float {
+  animation: satelliteFloat 6s ease-in-out infinite;
+}
+
+.radar-scan-wave {
+  animation: radarPulse 3.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Garis penanda kelompok skrip dengan gradasi iklim (biru hujan -> hijau vegetasi -> oranye termal) */
 .script-group-section {
-  border-left: 3px solid var(--accent-cyan);
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(to bottom, #38bdf8, #10b981, #f59e0b) 1;
   padding-left: 1.25rem;
 }
 
@@ -42,7 +79,7 @@ html {
   width: 100%;
   height: 240px;
   object-fit: contain;
-  background-color: #0f172a;
+  background-color: #071022;
   border-radius: 0.5rem;
   cursor: zoom-in;
   transition: transform 0.2s ease;
@@ -50,4 +87,11 @@ html {
 
 .asset-preview-img:hover {
   transform: scale(1.02);
+}
+
+/* Badge spektral / parameter iklim */
+.climate-pill {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
 }
