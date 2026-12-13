@@ -1,0 +1,10 @@
+{
+  "repo_owner": "rrdaks23",
+  "repo_name": "RS_Klimatologi",
+  "branch": "main",
+  "author": "Harun Al Rasyid",
+  "site_title": "RS_Klimatologi — Interactive Climate & Earth Observation WebGIS",
+  "site_subtitle": "Analisis Hidrometeorologi, Suhu Permukaan (LST), Dinamika Kekeringan & Atmosfer Berbasis Satelit",
+  "default_map_center": [-2.2, 116.5],
+  "default_map_zoom": 5
+}
