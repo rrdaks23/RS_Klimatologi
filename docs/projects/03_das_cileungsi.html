@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemodelan Hidrometeorologi dan Koreksi Bias Curah Hujan Spasial DAS Cileungsi — RS_Klimatologi</title>
+  <title>Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Terhadap Data Stasiun di Sub-DAS Cileungsi — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -23,11 +23,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
         <span>Presipitasi &amp; Hidrologi</span>
         <span>&bull;</span>
-        <span>DAS Cileungsi, Jawa Barat (-6.5000, 106.9200)</span>
+        <span>Sub-DAS Cileungsi, Jawa Barat (-6.4485, 106.9463)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Hidrometeorologi dan Koreksi Bias Curah Hujan Spasial DAS Cileungsi</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Evaluasi dan kalibrasi presipitasi spasial dari estimasi satelit (CHIRPS, IMERG) dan reanalisis ERA5-Land terhadap data stasiun pengamatan lapangan di DAS Cileungsi. Mengaplikasikan algoritma Empirical Quantile Mapping (EQM) untuk optimasi model hidrologi DAS.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">CHIRPS Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">NASA IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Stasiun Lapangan (BMKG/Bekasi)</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Terhadap Data Stasiun di Sub-DAS Cileungsi</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Riset ini melakukan pencocokan dan koreksi bias data curah hujan satelit (CHIRPS &amp; GPM IMERG) terhadap observasi stasiun permukaan di Sub-DAS Cileungsi menggunakan teknik Empirical Quantile Mapping (EQM). Analisis ini penting untuk meningkatkan akurasi pemodelan hidrologi dan kebencanaan banjir.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">CHIRPS Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">GPM IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Data Stasiun Lapangan</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
         <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,15 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">• Koreksi bias dengan metode Empirical Quantile Mapping (EQM) berhasil mengurangi simpangan sistematis curah hujan satelit di wilayah Hulu DAS Cileungsi.
-• Evaluasi Kolmogorov-Smirnov test (KS-test) menunjukkan penyesuaian distribusi presipitasi harian yang lebih realistis untuk input pemodelan banjir.
-• Ekstraksi berbasis grid spasial terstruktur (CLG_01 s.d. CLG_N) efektif merekam variabilitas hujan dari pegunungan Bogor hingga hilir Bekasi.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- Ekstraksi deret waktu presipitasi harian periode 2019–2025 dari CHIRPS dan GPM IMERG V07.
+- Evaluasi error sistematis satelit sebelum koreksi yang cenderung underestimation pada hujan ekstrem.
+- Penerapan metode Empirical Quantile Mapping (EQM) berhasil mengurangi RMSE dan bias spasial secara signifikan.
+- Distribusi curah hujan hasil kalibrasi menunjukkan kesesuaian statistik tinggi terhadap data pengamatan stasiun Bekasi.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Analisis hidrometeorologi DAS Cileungsi menggabungkan produk presipitasi satelit harian <strong>CHIRPS</strong>, <strong>NASA IMERG V07</strong>, dan reanalisis <strong>ERA5-Land</strong> yang diekstrak pada centroid grid spasial DAS.</p><ul><li><strong>Koreksi Bias EQM:</strong> Penerapan Empirical Quantile Mapping (EQM) dan pengujian statistik Kolmogorov-Smirnov untuk menyelaraskan kuantil hujan satelit dengan stasiun pengamatan lapangan.</li><li><strong>Ekstraksi Multi-tahun:</strong> Penggunaan data warm-up (2019–2020) serta analisis utama 5 tahunan (2021–2025).</li><li><strong>Analisis Spasial Union:</strong> Penggabungan geometri AOI DAS dan titik stasiun hujan dengan buffer spatial 15 km untuk mencegah hilangnya data stasiun di tepi batas kawasan.</li></ul>
+        <p>Metodologi pengolahan hidrometeorologi Sub-DAS Cileungsi:</p><ul><li><strong>Grid Generation &amp; Extraction:</strong> Pembuatan centroid grid spatial DAS dan ekstraksi multi-satelit melalui <code>getRegion()</code> GEE.</li><li><strong>Koreksi Bias Empiris (EQM):</strong> Matching fungsi distribusi kumulatif (CDF) antara data observasi stasiun dan estimasi satelit.</li><li><strong>Uji Validasi Statistik:</strong> Evaluasi kinerja menggunakan metrik Kolmogorov-Smirnov test, Skewness, Mean Absolute Error (MAE), dan RMSE.</li></ul>
       </div>
     </section>
 

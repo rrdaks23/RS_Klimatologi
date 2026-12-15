@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis Potensi PLTS Terapung Danau Talang dan Pemodelan Radiasi Surya — RS_Klimatologi</title>
+  <title>Analisis Potensi PLTS Terapung (FPV) Danau Talang Berbasis Remote Sensing &amp; Machine Learning — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -23,11 +23,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
         <span>Atmosfer &amp; Reanalisis</span>
         <span>&bull;</span>
-        <span>Danau Talang, Kabupaten Solok, Sumatera Barat (-0.9772, 100.6811)</span>
+        <span>Danau Talang, Sumatra Barat (-0.9781, 100.6811)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Potensi PLTS Terapung Danau Talang dan Pemodelan Radiasi Surya</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Kajian kelayakan spasial dan potensi energi PLTS Terapung (Floating Photovoltaic) di Danau Talang. Menghitung efek penutupan bayangan topografi kaldera Gunung Talang (hillshade), delimitasi air permanen, serta estimasi radiasi surya berbasis Machine Learning dan LSTM.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Copernicus DEM GLO-30</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">JRC Global Surface Water</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5 Solar Radiation</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Machine Learning (RF/SVR/LSTM)</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Potensi PLTS Terapung (FPV) Danau Talang Berbasis Remote Sensing &amp; Machine Learning</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Studi komprehensif penentuan potensi Floating Photovoltaic (FPV) di Danau Talang dengan memperhitungkan batasan lingkungan, bayangan topografi kaldera Gunung Talang, serta pemodelan prediksi daya menggunakan algoritma Machine Learning (Random Forest, XGBoost, LSTM).</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Copernicus GLO-30 DEM</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">JRC Global Surface Water</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
         <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,15 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">• Masking badan air permanen Danau Talang diisolasi menggunakan kriteria occurrence &gt;= 80% dari produk JRC Global Surface Water.
-• Simulasi hillshade topografi multitemporal menggunakan Copernicus DEM GLO-30 memetakan durasi bayangan kaldera Gunung Talang terhadap penerimaan radiasi surya.
-• Model Machine Learning (Random Forest, Gradient Boosting, SVR) dan Deep Learning (LSTM) memberikan prediksi fluktuasi daya radiasi gelombang pendek yang presisi.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- Deliniasi zona air permanen (occurrence &gt;= 80%) dari JRC Global Surface Water untuk area penempatan ponton FPV.
+- Simulasi obskurasi radiasi matahari akibat bayangan tebing kaldera menggunakan Copernicus DEM 30m hillshade analysis.
+- Evaluasi mikro-iklim permukaan air (efek pendinginan dan kelajuan angin) terhadap efisiensi panel surya.
+- Prediksi daya keluaran FPV menggunakan ansambel Machine Learning dan Deep Learning (LSTM) dengan akurasi R² tinggi.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Kajian teknis PLTS Terapung Danau Talang mengintegrasikan pemodelan topografi high-resolution, analisis geospasial danau, serta pemodelan kecerdasan buatan.</p><ul><li><strong>Topografi & Hillshade:</strong> Pengolahan Copernicus DEM GLO-30 (30m) yang diisi piksel air celah dengan SRTM untuk mensimulasikan shading kaldera saat pagi, siang, dan sore hari.</li><li><strong>Delimitasi Badan Air:</strong> Masking area danau dengan threshold JRC Global Surface Water (occurrence >= 80%) dan buffer infrastruktur 100 km.</li><li><strong>Machine Learning & Trend Test:</strong> Penggunaan ensemble model ML/LSTM untuk estimasi daya surya serta pengujian tren temporal jangka panjang Mann-Kendall.</li></ul>
+        <p>Alur metodologi analisis PLTS Terapung Danau Talang:</p><ul><li><strong>Delineasi Area Layak:</strong> Masking badan air permanen <code>JRC/GSW1_4/GlobalSurfaceWater</code> dipadu dengan buffer lingkungan.</li><li><strong>Hillshade Topografis:</strong> Pemodelan pencahayaan matahari 3 periode harian (pagi, siang, sore) berbasis DEM GLO-30 untuk menghitung shading loss.</li><li><strong>Pemodelan AI/ML:</strong> Pelatihan model Random Forest, Gradient Boosting, SVR, dan LSTM untuk prediksi estimasi daya listrik harian.</li></ul>
       </div>
     </section>
 

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluasi Potensi Spasio-Temporal Radiasi Surya untuk Pemetaan PLTS di Kalimantan — RS_Klimatologi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/webgis.css">
+</head>
+<body class="orbital-grid-bg min-h-screen flex flex-col">
+  <nav class="border-b border-sky-900/60 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../index.html" class="text-sky-400 hover:text-sky-300 font-semibold text-sm flex items-center gap-2">
+        &larr; Kembali ke WebGIS Klimatologi
+      </a>
+      <span class="text-xs font-mono text-sky-200/70">02_PLTS_Kalimantan.ipynb</span>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8">
+    
+        <div class="rounded-xl p-4 badge-fallback text-xs space-y-1">
+          <div class="font-bold uppercase tracking-wider">Mode Input Manual / Laporan Singkat Aktif</div>
+          <p>Dirangkum otomatis oleh Gemini AI dari folder input <code>research/outputs/02_plts_kalimantan/</code>.</p>
+        </div>
+        
+    <header class="webgis-card rounded-2xl p-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
+        <span>Atmosfer &amp; Reanalisis</span>
+        <span>&bull;</span>
+        <span>Pulau Kalimantan (-0.9839, 114.5000)</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Evaluasi Potensi Spasio-Temporal Radiasi Surya untuk Pemetaan PLTS di Kalimantan</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Modul ini mengevaluasi distribusi spasial dan temporal radiasi gelombang pendek permukaan di Pulau Kalimantan memanfaatkan data reanalisis ERA5-Land. Kajian difokuskan untuk mengidentifikasi area prospektif pembangunan Pembangkit Listrik Tenaga Surya (PLTS) regional.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Copernicus DEM</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
+      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
+        <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/02_PLTS_Kalimantan.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+          Lihat Kode di GitHub
+        </a>
+        <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_PLTS_Kalimantan.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium">
+          Buka di Google Colab
+        </a>
+      </div>
+    </header>
+
+    <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
+      <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- Identifikasi zona dengan intensitas radiasi surya harian tertinggi di seluruh wilayah Kalimantan.
+- Analisis variabilitas musiman fluida radiasi surya akibat pengaruh tutupan awan tropis dan monsun.
+- Pemetaan kriteria kesesuaian lahan teknis untuk penetapan tapak PLTS skala besar.
+- Rekomendasi wilayah strategis pengembangan energi terbarukan berbasis data iklim terintegrasi.</p>
+    </section>
+
+    <section class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
+        <p>Pendekatan metodologi analisis potensi energi surya:</p><ul><li><strong>Ekstraksi Data Reanalisis:</strong> Pengolahan data <code>ECMWF/ERA5_LAND/DAILY_AGGR</code> untuk variabel radiasi surya harian (surface solar radiation downwards).</li><li><strong>Filter Topografi &amp; Tutupan Lahan:</strong> Penggunaan Copernicus DEM untuk menyaring kemiringan lereng yang membatasi efisiensi pemasangan modul fotovoltaik.</li><li><strong>Integrasi Spasial GEE:</strong> Agregasi spasial tahunan untuk memetakan luasan wilayah dengan potensi energi kWh/m²/hari tertinggi.</li></ul>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">Output Grafik &amp; Peta (0)</h2>
+      <p class="text-sm text-slate-400 italic">Belum ada gambar. Unggah gambar hasil ke <code>research/outputs/02_plts_kalimantan/</code>.</p>
+    </section>
+  </main>
+
+  <footer class="border-t border-sky-900/50 py-6 text-center text-xs text-slate-400">
+    RS_Klimatologi &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
+  </footer>
+</body>
+</html>
