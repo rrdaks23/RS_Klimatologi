@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemetaan &amp; Pemodelan Machine Learning Potensi PLTS Pulau Kalimantan — RS_Klimatologi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/webgis.css">
+</head>
+<body class="orbital-grid-bg min-h-screen flex flex-col">
+  <nav class="border-b border-sky-900/60 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../index.html" class="text-sky-400 hover:text-sky-300 font-semibold text-sm flex items-center gap-2">
+        &larr; Kembali ke WebGIS Klimatologi
+      </a>
+      <span class="text-xs font-mono text-sky-200/70">02_Potensi_PLTS_Kalimantan.ipynb</span>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8">
+    
+    <header class="webgis-card rounded-2xl p-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
+        <span>Atmosfer &amp; Reanalisis</span>
+        <span>&bull;</span>
+        <span>Pulau Kalimantan, Indonesia (-1.5000, 114.0000)</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemetaan &amp; Pemodelan Machine Learning Potensi PLTS Pulau Kalimantan</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Analisis spasial kelayakan dan estimasi potensi pembangkit listrik tenaga surya (PLTS) skala besar di seluruh daratan Kalimantan. Studi menerapkan pendekatan multi-kriteria geospasial serta pemodelan Machine Learning (XGBoost, LightGBM, CatBoost) pada 3.000 titik sampel presisi tinggi.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">GPM IMERG</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">MODIS</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
+      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
+        <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+          Lihat Kode di GitHub
+        </a>
+        <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium">
+          Buka di Google Colab
+        </a>
+      </div>
+    </header>
+
+    <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
+      <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- Pembangkitan 3.000 titik sampel acak tersaring secara server-side pada poligon presisi penuh batas daratan Kalimantan tanpa simplifikasi geometri.
+- Integrasi variabel radiasi matahari global (GHI), suhu udara, tutupan awan, curah hujan, elevasi, dan kemiringan lereng dari ERA5-Land dan DEM.
+- Evaluasi performa model Machine Learning menunjukkan akurasi tinggi dalam memprediksi zona efisiensi potensi energi surya harian dan bulanan.</p>
+    </section>
+
+    <section class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
+        <p>Modul ini menerapkan alur analisis kuantitatif geospasial modern:</p><ul><li><strong>Server-Side Sampling:</strong> Ekstraksi titik acak daratan menggunakan <code>ee.FeatureCollection.randomPoints()</code> dipadukan dengan batas administratif presisi GEE Asset.</li><li><strong>Multi-Sensor Data Retrieval:</strong> Pengambilan deret waktu atmosferik (GHI, temperatur, tutupan awan) dari ERA5-Land reanalysis.</li><li><strong>Machine Learning Ensembles:</strong> Pelatihan model regresi spasial membandingkan XGBoost, LightGBM, dan CatBoost beserta interpretabilitas fitur berbasis SHAP (SHapley Additive exPlanations).</li><li><strong>WebGIS Export:</strong> Visualisasi peta interaktif multi-layer berbasis Folium/Geemap.</li></ul>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">Output Grafik &amp; Peta (8)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_01.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #01" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">02_potensi_plts_kalimantan_auto_01.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Potensi_PLTS_Kalimantan — Output Grafik #01</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_02.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #02" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">02_potensi_plts_kalimantan_auto_02.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Potensi_PLTS_Kalimantan — Output Grafik #02</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_03.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #03" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">02_potensi_plts_kalimantan_auto_03.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Potensi_PLTS_Kalimantan — Output Grafik #03</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_04.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #04" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">02_potensi_plts_kalimantan_auto_04.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Potensi_PLTS_Kalimantan — Output Grafik #04</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_05.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #05" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">02_potensi_plts_kalimantan_auto_05.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Potensi_PLTS_Kalimantan — Output Grafik #05</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_06.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #06" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">02_potensi_plts_kalimantan_auto_06.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Potensi_PLTS_Kalimantan — Output Grafik #06</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_07.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #07" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">02_potensi_plts_kalimantan_auto_07.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Potensi_PLTS_Kalimantan — Output Grafik #07</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_08.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #08" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">02_potensi_plts_kalimantan_auto_08.png</p>
+              <p class="text-sm text-slate-200 mt-1">02_Potensi_PLTS_Kalimantan — Output Grafik #08</p>
+            </div>
+            </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-sky-900/50 py-6 text-center text-xs text-slate-400">
+    RS_Klimatologi &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
+  </footer>
+</body>
+</html>

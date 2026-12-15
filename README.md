@@ -1,41 +1,49 @@
 <div align="center">
-
-# RS_Klimatologi
-
-**Analisis Penginderaan Jauh, Klimatologi, Hidrometeorologi, dan Pemodelan Lingkungan Berbasis Google Earth Engine**
-
-[![Live Climate WebGIS](https://img.shields.io/badge/WebGIS-Live%20Climate%20Portal-brightgreen?style=for-the-badge&logo=leaflet)](https://rrdaks23.github.io/RS_Klimatologi/)
-
+  <h1>RS_Klimatologi</h1>
+  <p><strong>Repositori Analisis Penginderaan Jauh, Klimatologi Spasial, dan Hidrometeorologi Berbasis Google Earth Engine & Python</strong></p>
+  <p>
+    <a href="https://rrdaks23.github.io/RS_Klimatologi/">
+      <img src="https://img.shields.io/badge/WebGIS-Live_Dashboard-brightgreen?style=for-the-badge&logo=googlemaps" alt="Live WebGIS" />
+    </a>
+  </p>
 </div>
 
-## 🌐 Arsitektur & Alur Kerja Sistem (Mermaid)
+## 📌 Deskripsi Repositori
+**RS_Klimatologi** adalah koleksi modul analisis spasio-temporal klimatologi, iklim mikro, hidrometeorologi, dan energi terbarukan berbasis *Remote Sensing* dan *Cloud Computing* (Google Earth Engine, Machine Learning, dan Deep Learning). Modul-modul ini mengolah data produk satelit seperti Landsat 8/9, Sentinel-2, ERA5-Land, CHIRPS, GPM IMERG, dan Copernicus DEM.
 
 ```mermaid
 graph LR
-    A[Google Earth Engine & Satelit Sensor] --> B[Preprocessing & Cloud Masking]
-    B --> C[Analisis Spasial & Temporal Klimatologi]
-    C --> D[Pemodelan Machine Learning / Statistik]
-    D --> E[WebGIS & Visualisasi Laporan]
+    A[Data Satelit & Reanalisis<br/>Landsat/Sentinel/ERA5/CHIRPS] --> B[Google Earth Engine & Python Processing]
+    B --> C[Analisis Spasio-Temporal & ML/DL Models]
+    C --> D[Visualisasi WebGIS & Laporan Otomatis]
 ```
 
-## 📚 Daftar Modul Klimatologi & Riset Spasial
+## 📂 Daftar Modul & Notebook
 
-| No | Nama File & Notebook | Lokasi & Sensor Utama | Ringkasan Laporan | Colab ||
+| No | Notebook / Modul | Lokasi & Sensor | Ringkasan Analisis | Akses Colab |
 |---|---|---|---|---|
-| 1 | [01_UHI_Payakumbuh_2018-2026.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb) | Payakumbuh <br> `Sentinel-2`, `Landsat 8/9 LST` | Analisis dinamika pulau panas perkotaan (UHI) dan indeks vegetasi (NDVI) dalam rentang tahun 2018 hingga 2026. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb) |
-| 2 | [03_Das_Cileungsi.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb) | DAS Cileungsi, Bekasi <br> `CHIRPS`, `IMERG`, `ERA5-Land` | Koreksi bias curah hujan satelit menggunakan data pengamatan stasiun lapangan (EQM) dan analisis hidrologi DAS Cileungsi. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb) |
-| 3 | [04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb) | Danau Talang, Sumatera Barat <br> `Copernicus DEM`, `JRC GSW`, `ERA5-Land` | Evaluasi potensi penempatan Pembangkit Listrik Tenaga Surya (PLTS) Terapung berdasarkan analisis topografi kaldera dan permukaan air permanen. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb) |
+| 1 | [01_UHI_Payakumbuh_2018-2026.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb) | **Kota Payakumbuh, Sumbar**<br/>Landsat 8/9 LST, Sentinel-2 NDVI | Pemetaan perubahan suhu permukaan tanah (LST) dan keterkaitannya dengan indeks kerapatan vegetasi (NDVI) untuk deteksi fenomena Urban Heat Island (UHI). | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb) |
+| 2 | [02_Potensi_PLTS_Kalimantan.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb) | **Pulau Kalimantan**<br/>ERA5-Land, MODIS, GPM | Evaluasi kesesuaian lahan dan potensi radiasi surya skala regional menggunakan algoritma Machine Learning (XGBoost, LightGBM, CatBoost) berbasis 3.000 titik sampel. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb) |
+| 3 | [03_Das_Cileungsi.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb) | **DAS Cileungsi, Jawa Barat**<br/>CHIRPS, GPM IMERG, ERA5-Land | Evaluasi presisi curah hujan satelit berbanding data observasi stasiun lapangan serta kalkulasi koreksi bias hidrologi berbasis titik grid DAS. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb) |
+| 4 | [04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb](https://github.com/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb) | **Danau Talang, Solok, Sumbar**<br/>Copernicus DEM, JRC Water, ERA5-Land | Pemodelan kelayakan Floating PV (FPV) memperhitungkan tutupan air permanen, bayangan topografi gunung api, dan prediksi deret waktu radiasi surya berbasis LSTM/SVR. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb) |
 
-## 🖼️ Galeri Visualisasi Hasil Riset
+## 🖼️ Galeri Hasil Analisis
 
-![01_UHI_Payakumbuh_2018-2026 — Output Grafik #01](docs/assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_01.png)
-![03_Das_Cileungsi — Output Grafik #01](docs/assets/03_das_cileungsi/03_das_cileungsi_auto_01.png)
-![04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #01](docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png)
+### 01. Urban Heat Island Payakumbuh
+![UHI Payakumbuh 01](docs/assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_01.png)
+![UHI Payakumbuh 02](docs/assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_02.png)
+
+### 02. Potensi PLTS Kalimantan
+![Potensi PLTS Kalimantan 01](docs/assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_01.png)
+![Potensi PLTS Kalimantan 02](docs/assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_02.png)
+
+### 03. Hidrometeorologi DAS Cileungsi
+![DAS Cileungsi 01](docs/assets/03_das_cileungsi/03_das_cileungsi_auto_01.png)
+![DAS Cileungsi 02](docs/assets/03_das_cileungsi/03_das_cileungsi_auto_02.png)
+
+### 04. PLTS Terapung Danau Talang
+![PLTS Danau Talang 01](docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png)
+![PLTS Danau Talang 02](docs/assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_02.png)
 
 ---
-
-<div align="center">
-
-**Harun Al Rasyid (@rrdaks23)** — Remote Sensing & WebGIS Developer
-
-</div>
+**Pengembang & Peneliti:** Harun Al Rasyid ([@rrdaks23](https://github.com/rrdaks23))
