@@ -1,0 +1,98 @@
+/* Tema Iklim, Klimatologi & Observasi Satelit (Orbital & Atmospheric Palette) */
+:root {
+  --bg-space: #040916;
+  --bg-telemetry: rgba(9, 20, 42, 0.88);
+  --border-orbital: rgba(56, 189, 248, 0.28);
+  --accent-sky: #38bdf8;
+  --accent-teal: #14b8a6;
+  --accent-thermal: #f59e0b;
+  --text-ivory: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-space);
+  color: var(--text-ivory);
+}
+
+.orbital-grid-bg {
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+}
+
+.hero-atmosphere {
+  background: linear-gradient(135deg, rgba(4, 13, 30, 0.96) 0%, rgba(8, 28, 58, 0.92) 55%, rgba(12, 46, 68, 0.88) 100%);
+  border-bottom: 1px solid var(--border-orbital);
+}
+
+.webgis-card {
+  background: var(--bg-telemetry);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-orbital);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.webgis-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-sky);
+  box-shadow: 0 12px 28px -6px rgba(56, 189, 248, 0.22);
+}
+
+@keyframes satelliteOrbit {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-9px) rotate(-2deg); }
+}
+
+@keyframes sensorPulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.95); }
+  50% { opacity: 0.25; transform: scale(1.06); }
+}
+
+.satellite-float {
+  animation: satelliteOrbit 6s ease-in-out infinite;
+}
+
+.radar-pulse {
+  animation: sensorPulse 3.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+#webgis-map {
+  height: 520px;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7);
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #08152c !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+}
+
+.asset-thumb {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #030814;
+  border-radius: 0.5rem;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.asset-thumb:hover {
+  transform: scale(1.02);
+}
+
+.badge-fallback {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}

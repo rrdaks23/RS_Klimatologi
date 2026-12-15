@@ -1,500 +1,357 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RS_Klimatologi — Earth Observation & Climate Analytics</title>
-  <link rel="stylesheet" href="style.css">
+  <title>RS_Klimatologi — Interactive Climate &amp; Earth Observation WebGIS</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#f0f9ff',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              900: '#0c4a6e',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="assets/css/webgis.css">
 </head>
-<body class="spatial-grid-bg bg-slate-950 text-slate-100 min-h-screen font-sans flex flex-col justify-between">
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/30">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 002.5-2.5V11.065M12 2a10 10 0 100 20 10 10 0 000-20z"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-lg font-bold bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">RS_Klimatologi</h1>
-          <p class="text-xs text-slate-400">Earth Observation & Climate Science Dashboard</p>
+<body class="orbital-grid-bg min-h-screen flex flex-col">
+  <header class="hero-atmosphere">
+    <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-950 text-sky-300 border border-sky-600/60">
+          Satellite Earth Observation &amp; Climatology WebGIS
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+          RS_Klimatologi — Interactive Climate &amp; Earth Observation WebGIS
+        </h1>
+        <p class="text-sky-100/80 text-base md:text-lg max-w-2xl leading-relaxed">
+          Analisis Hidrometeorologi, Suhu Permukaan (LST), Dinamika Kekeringan &amp; Atmosfer Berbasis Satelit
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#webgis-section" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-lg shadow-sky-950">
+            Jelajahi Peta Satelit Esri
+          </a>
+          <a href="https://github.com/rrdaks23/RS_Klimatologi" target="_blank" class="px-5 py-2.5 rounded-xl bg-sky-950/90 hover:bg-sky-900 border border-sky-700/60 text-sky-200 font-semibold text-sm">
+            Repository GitHub
+          </a>
         </div>
       </div>
-      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-300">
-        <a href="#map-section" class="hover:text-cyan-400 transition">Peta Kajian</a>
-        <a href="#modules-section" class="hover:text-cyan-400 transition">Modul Skrip</a>
-        <a href="#gallery-section" class="hover:text-cyan-400 transition">Galeri Output</a>
-        <a href="#analytics-section" class="hover:text-cyan-400 transition">Statistik Data</a>
-      </nav>
-      <a href="https://github.com/rrdaks23/RS_Klimatologi" target="_blank" class="inline-flex items-center px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-slate-700 transition">
-        <svg class="w-4 h-4 mr-2 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub Repository
-      </a>
+
+      <!-- Ilustrasi Satelit & Atmosfer -->
+      <div class="lg:col-span-5 flex flex-col items-center gap-4">
+        <svg viewBox="0 0 260 170" class="w-64 h-40 satellite-float" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="130" cy="185" r="95" fill="url(#earthGrad)" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.5"/>
+          <path d="M95 105 L130 62 L165 105 Z" fill="#38bdf8" fill-opacity="0.14" class="radar-pulse"/>
+          <rect x="35" y="45" width="58" height="26" rx="3" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+          <line x1="54" y1="45" x2="54" y2="71" stroke="#bae6fd" stroke-width="1"/>
+          <line x1="74" y1="45" x2="74" y2="71" stroke="#bae6fd" stroke-width="1"/>
+          <rect x="167" y="45" width="58" height="26" rx="3" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+          <line x1="186" y1="45" x2="186" y2="71" stroke="#bae6fd" stroke-width="1"/>
+          <line x1="206" y1="45" x2="206" y2="71" stroke="#bae6fd" stroke-width="1"/>
+          <line x1="93" y1="58" x2="112" y2="58" stroke="#94a3b8" stroke-width="3"/>
+          <line x1="148" y1="58" x2="167" y2="58" stroke="#94a3b8" stroke-width="3"/>
+          <rect x="112" y="42" width="36" height="32" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="130" cy="58" r="6" fill="#f59e0b"/>
+          <defs>
+            <radialGradient id="earthGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(130 130) rotate(90) scale(95)">
+              <stop stop-color="#0ea5e9" stop-opacity="0.45"/>
+              <stop offset="1" stop-color="#040916" stop-opacity="0.9"/>
+            </radialGradient>
+          </defs>
+        </svg>
+
+        <div class="grid grid-cols-3 gap-3 w-full">
+          <div class="webgis-card rounded-xl p-3 text-center">
+            <div class="text-[11px] text-sky-300/80">Modul (.ipynb)</div>
+            <div class="text-2xl font-extrabold text-sky-400">3</div>
+          </div>
+          <div class="webgis-card rounded-xl p-3 text-center">
+            <div class="text-[11px] text-sky-300/80">Titik Kajian</div>
+            <div class="text-2xl font-extrabold text-teal-400">3</div>
+          </div>
+          <div class="webgis-card rounded-xl p-3 text-center">
+            <div class="text-[11px] text-sky-300/80">Grafik &amp; Peta</div>
+            <div class="text-2xl font-extrabold text-amber-400">14</div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="climate-atmosphere-hero py-16 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <span class="climate-pill uppercase tracking-widest text-xs font-semibold">Google Earth Engine & Python WebGIS</span>
-        <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
-          Remote Sensing & Climate Analytics Dashboard
-        </h2>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-          Platform integrasi observasi satelit multirevolusi (Sentinel-1/2, Landsat 8/9, ERA5-Land, GPM IMERG, CHIRPS) untuk pemodelan iklim terapan: analisis UHI, potensi energi terbarukan PLTS, dan koreksi bias hidrometeorologi SWAT.
-        </p>
-        <div class="grid grid-cols-3 gap-4 pt-4">
-          <div class="glass-card p-4 rounded-xl border border-cyan-500/20 bg-slate-900/60">
-            <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400">04</div>
-            <div class="text-xs text-slate-400 mt-1">Modul Notebook</div>
-          </div>
-          <div class="glass-card p-4 rounded-xl border border-sky-500/20 bg-slate-900/60">
-            <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">04</div>
-            <div class="text-xs text-slate-400 mt-1">Wilayah Studi</div>
-          </div>
-          <div class="glass-card p-4 rounded-xl border border-indigo-500/20 bg-slate-900/60">
-            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400">14+</div>
-            <div class="text-xs text-slate-400 mt-1">Dataset & Satelit</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Animated Satellite Orbit Graphic -->
-      <div class="lg:col-span-5 flex justify-center relative">
-        <div class="w-72 h-72 sm:w-96 sm:h-96 relative flex items-center justify-center">
-          <div class="absolute inset-0 rounded-full border border-cyan-500/30 orbit-ring-spin"></div>
-          <div class="absolute inset-4 rounded-full border border-dashed border-sky-400/20 orbit-ring-spin" style="animation-duration: 25s; animation-direction: reverse;"></div>
-          <div class="radar-scan-wave w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-cyan-500/10 flex items-center justify-center">
-            <svg class="w-32 h-32 text-cyan-400/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9" stroke-width="1.5" stroke-dasharray="3 3"/>
-              <circle cx="12" cy="12" r="5" stroke-width="1.5"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M3 12h18" />
-            </svg>
-          </div>
-          <div class="satellite-float absolute top-4 right-8 bg-slate-900/90 border border-cyan-400/50 p-3 rounded-xl shadow-xl flex items-center space-x-2 backdrop-blur-md">
-            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-            </svg>
-            <span class="text-xs font-bold text-slate-200">Sentinel / ERA5 / GEE</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Map Section -->
-  <section id="map-section" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-    <div class="glass-card p-6 rounded-2xl border border-slate-800 bg-slate-900/80 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
-        <div>
-          <h3 class="text-xl font-bold text-white flex items-center gap-2">
-            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            Peta Interaktif Wilayah Kajian & Telemetri Stasiun
-          </h3>
-          <p class="text-xs text-slate-400 mt-1">Klik marker atau tombol kontrol untuk menjelajahi titik pusat pengamatan remote sensing dan klimatologi.</p>
-        </div>
-        <div class="flex flex-wrap gap-2 text-xs" id="map-fly-buttons">
-          <!-- Buttons injected by JS -->
-        </div>
-      </div>
-      <div id="study-area-map" class="w-full h-96 rounded-xl border border-slate-700 shadow-inner overflow-hidden z-10"></div>
-    </div>
-  </section>
-
-  <!-- Module Explorer Section -->
-  <section id="modules-section" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <main class="max-w-7xl mx-auto px-6 py-12 space-y-14 flex-1 w-full">
+    <section id="webgis-section" class="space-y-4">
       <div>
-        <h3 class="text-2xl font-bold text-white">Modul Skrip & Notebook Analisis</h3>
-        <p class="text-sm text-slate-400 mt-1">Eksplorasi kode Jupyter Notebook (.ipynb) dengan akses langsung Google Colab.</p>
+        <h2 class="text-2xl font-bold text-white">Peta Satelit Interaktif Wilayah Kajian Klimatologi</h2>
+        <p class="text-sm text-sky-200/70">Basemap default menggunakan <strong>Esri World Imagery (Satelit)</strong>. Gunakan panel kanan atas peta untuk beralih ke Hybrid, Topografi, atau OpenStreetMap.</p>
+      </div>
+      <div id="webgis-map"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+        
+        <button onclick="flyToSite('01_uhi_payakumbuh_2018-2026')" class="text-left p-3.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-800/60 transition">
+          <div class="text-xs text-sky-400 font-semibold">Kota Payakumbuh, Sumatera Barat</div>
+          <div class="text-sm font-bold text-white truncate">Analisis Dinamika Urban Heat Island (UHI) dan LST Kota Payakumbuh (2018–2026)</div>
+          <div class="text-[11px] font-mono text-sky-200/60 mt-0.5">Lat: -0.225, Lon: 100.632</div>
+        </button>
+        
+        <button onclick="flyToSite('03_das_cileungsi')" class="text-left p-3.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-800/60 transition">
+          <div class="text-xs text-sky-400 font-semibold">DAS Cileungsi, Jawa Barat</div>
+          <div class="text-sm font-bold text-white truncate">Pemodelan Hidrometeorologi dan Koreksi Bias Curah Hujan Spasial DAS Cileungsi</div>
+          <div class="text-[11px] font-mono text-sky-200/60 mt-0.5">Lat: -6.500, Lon: 106.920</div>
+        </button>
+        
+        <button onclick="flyToSite('04_analisis_potensi_plts_terapung_danau_talang')" class="text-left p-3.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-800/60 transition">
+          <div class="text-xs text-sky-400 font-semibold">Danau Talang, Kabupaten Solok, Sumatera Barat</div>
+          <div class="text-sm font-bold text-white truncate">Analisis Potensi PLTS Terapung Danau Talang dan Pemodelan Radiasi Surya</div>
+          <div class="text-[11px] font-mono text-sky-200/60 mt-0.5">Lat: -0.977, Lon: 100.681</div>
+        </button>
+        
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Katalog Riset &amp; Laporan Singkat</h2>
+          <p class="text-sm text-sky-200/70">Filter berdasarkan parameter iklim atau cari judul/sensor satelit.</p>
+        </div>
+        <input id="module-search" type="text" placeholder="Cari CHIRPS, LST, ERA5, Payakumbuh..." class="px-4 py-2 rounded-xl bg-slate-950 border border-sky-800/60 text-sm text-white focus:outline-none focus:border-sky-400 w-full md:w-72">
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="filterModules('all')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 transition">Semua</button>
-        <button onclick="filterModules('uhi')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">UHI & LST</button>
-        <button onclick="filterModules('solar')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">Energi Surya PLTS</button>
-        <button onclick="filterModules('hydro')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">Hidrometeorologi</button>
+        <button data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white">Semua Modul</button><button data-filter="Atmosfer &amp; Reanalisis" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 border border-sky-800/60 text-sky-200 hover:bg-sky-900/60">Atmosfer &amp; Reanalisis</button><button data-filter="Presipitasi &amp; Hidrologi" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 border border-sky-800/60 text-sky-200 hover:bg-sky-900/60">Presipitasi &amp; Hidrologi</button><button data-filter="Suhu &amp; Termal (UHI/LST)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 border border-sky-800/60 text-sky-200 hover:bg-sky-900/60">Suhu &amp; Termal (UHI/LST)</button>
       </div>
-    </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Suhu &amp; Termal (UHI/LST)">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-sky-400 font-semibold mb-2">
+              <span>Suhu &amp; Termal (UHI/LST)</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">01_UHI_Payakumbuh_2018-2026.ipynb</span></div>
+            </div>
+            <h3 class="text-lg font-bold text-white">Analisis Dinamika Urban Heat Island (UHI) dan LST Kota Payakumbuh (2018–2026)</h3>
+            <p class="text-xs text-teal-300 mt-1">Kota Payakumbuh, Sumatera Barat</p>
+            <p class="text-sm text-slate-300 mt-3">Studi komparatif fenomena Urban Heat Island (UHI) dan variasi suhu permukaan tanah (LST) di Kota Payakumbuh antara periode 2018 dan 2026. Mengintegrasikan citra Sentinel-2 resolusi 10m untuk NDVI dan Landsat 8/9 resolusi 30m untuk pemetaan mikro-iklim perkotaan.</p>
+            <div class="mt-3 p-3 rounded-lg bg-sky-950/50 border border-sky-900/60 text-xs text-sky-100/90">
+              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
+              • Penurunan kerapatan vegetasi (NDVI) di pusat Kota Payakumbuh berkorelasi signifikan dengan peningkatan Land Surface Temperature (LST).
+• Pemrosesan komposit median cloud-masked Sentinel-2 (10m) dan Landsat 8/9 (30m) memberikan estimasi batas zona termal urban yang presisi.
+• Deteksi perubahan (change detection) memperlihatkan ekspansi area ber-suhu tinggi dari pusat perdagangan menuju koridor pemukiman baru.
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Landsat 8/9 LST</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Sentinel-2 NDVI</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Google Earth Engine</span></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-900/50 flex flex-wrap gap-2">
+            <a href="projects/01_uhi_payakumbuh_2018-2026.html" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+              Buka Laporan &amp; Detail
+            </a>
+            <button onclick="flyToSite('01_uhi_payakumbuh_2018-2026')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+              Terbang ke Peta
+            </button>
+            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+              Colab
+            </a>
+          </div>
+        </article>
+        
+        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Presipitasi &amp; Hidrologi">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-sky-400 font-semibold mb-2">
+              <span>Presipitasi &amp; Hidrologi</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">03_Das_Cileungsi.ipynb</span></div>
+            </div>
+            <h3 class="text-lg font-bold text-white">Pemodelan Hidrometeorologi dan Koreksi Bias Curah Hujan Spasial DAS Cileungsi</h3>
+            <p class="text-xs text-teal-300 mt-1">DAS Cileungsi, Jawa Barat</p>
+            <p class="text-sm text-slate-300 mt-3">Evaluasi dan kalibrasi presipitasi spasial dari estimasi satelit (CHIRPS, IMERG) dan reanalisis ERA5-Land terhadap data stasiun pengamatan lapangan di DAS Cileungsi. Mengaplikasikan algoritma Empirical Quantile Mapping (EQM) untuk optimasi model hidrologi DAS.</p>
+            <div class="mt-3 p-3 rounded-lg bg-sky-950/50 border border-sky-900/60 text-xs text-sky-100/90">
+              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
+              • Koreksi bias dengan metode Empirical Quantile Mapping (EQM) berhasil mengurangi simpangan sistematis curah hujan satelit di wilayah Hulu DAS Cileungsi.
+• Evaluasi Kolmogorov-Smirnov test (KS-test) menunjukkan penyesuaian distribusi presipitasi harian yang lebih realistis untuk input pemodelan banjir.
+• Ekstraksi berbasis grid spasial terstruktur (CLG_01 s.d. CLG_N) efektif merekam variabilitas hujan dari pegunungan Bogor hingga hilir Bekasi.
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">CHIRPS Daily</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">NASA IMERG V07</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">ERA5-Land Daily</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Stasiun Lapangan (BMKG/Bekasi)</span></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-900/50 flex flex-wrap gap-2">
+            <a href="projects/03_das_cileungsi.html" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+              Buka Laporan &amp; Detail
+            </a>
+            <button onclick="flyToSite('03_das_cileungsi')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+              Terbang ke Peta
+            </button>
+            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+              Colab
+            </a>
+          </div>
+        </article>
+        
+        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Atmosfer &amp; Reanalisis">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-sky-400 font-semibold mb-2">
+              <span>Atmosfer &amp; Reanalisis</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb</span></div>
+            </div>
+            <h3 class="text-lg font-bold text-white">Analisis Potensi PLTS Terapung Danau Talang dan Pemodelan Radiasi Surya</h3>
+            <p class="text-xs text-teal-300 mt-1">Danau Talang, Kabupaten Solok, Sumatera Barat</p>
+            <p class="text-sm text-slate-300 mt-3">Kajian kelayakan spasial dan potensi energi PLTS Terapung (Floating Photovoltaic) di Danau Talang. Menghitung efek penutupan bayangan topografi kaldera Gunung Talang (hillshade), delimitasi air permanen, serta estimasi radiasi surya berbasis Machine Learning dan LSTM.</p>
+            <div class="mt-3 p-3 rounded-lg bg-sky-950/50 border border-sky-900/60 text-xs text-sky-100/90">
+              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
+              • Masking badan air permanen Danau Talang diisolasi menggunakan kriteria occurrence &gt;= 80% dari produk JRC Global Surface Water.
+• Simulasi hillshade topografi multitemporal menggunakan Copernicus DEM GLO-30 memetakan durasi bayangan kaldera Gunung Talang terhadap penerimaan radiasi surya.
+• Model Machine Learning (Random Forest, Gradient Boosting, SVR) dan Deep Learning (LSTM) memberikan prediksi fluktuasi daya radiasi gelombang pendek yang presisi.
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Copernicus DEM GLO-30</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">JRC Global Surface Water</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">ERA5 Solar Radiation</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Machine Learning (RF/SVR/LSTM)</span></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-900/50 flex flex-wrap gap-2">
+            <a href="projects/04_analisis_potensi_plts_terapung_danau_talang.html" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+              Buka Laporan &amp; Detail
+            </a>
+            <button onclick="flyToSite('04_analisis_potensi_plts_terapung_danau_talang')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+              Terbang ke Peta
+            </button>
+            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+              Colab
+            </a>
+          </div>
+        </article>
+        
+      </div>
+    </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="module-cards-container">
-      <!-- Module Card 1 -->
-      <div class="glass-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 hover:border-cyan-500/50 transition space-y-4 module-card" data-category="uhi">
-        <div class="flex items-start justify-between gap-2">
-          <span class="px-2.5 py-1 text-xs font-mono font-semibold rounded bg-cyan-950 text-cyan-400 border border-cyan-800">01_UHI_Payakumbuh</span>
-          <span class="text-xs text-slate-400">Sumatera Barat</span>
-        </div>
-        <h4 class="text-lg font-bold text-white leading-snug">UHI & Change Detection Payakumbuh (2018–2026)</h4>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Pemodelan suhu permukaan tanah (LST 30m Landsat 8/9) dan kerapatan vegetasi (NDVI 10m Sentinel-2). Menghitung luas degradasi/pemulihan vegetasi dalam hektar serta analisis korelasi Pearson ganda.
-        </p>
-        <div class="flex flex-wrap gap-1.5 pt-2">
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">Sentinel-2 SR</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">Landsat 8/9 LST</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">GEE Asset</span>
-        </div>
-        <div class="flex items-center justify-between pt-4 border-t border-slate-800">
-          <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="text-xs font-medium text-slate-400 hover:text-white transition flex items-center gap-1">
-            Lihat Code &rarr;
-          </a>
-          <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/40 hover:bg-orange-500/30 transition">
-            Open In Colab
-          </a>
-        </div>
+    <section class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Galeri Visualisasi &amp; Laporan per Skrip</h2>
+        <p class="text-sm text-sky-200/70">Klik gambar untuk memperbesar. Input manual tersedia di <code>research/outputs/&lt;nama_skrip&gt;/</code>.</p>
       </div>
+      <div class="space-y-8">
+        
+        <div class="border-l-4 border-sky-500 pl-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Analisis Dinamika Urban Heat Island (UHI) dan LST Kota Payakumbuh (2018–2026)</h3>
+            <span class="text-xs font-mono text-sky-300/80">Input: research/outputs/01_uhi_payakumbuh_2018-2026/ &rarr; Web: docs/assets/01_uhi_payakumbuh_2018-2026/</span>
+          </div>
+          <p class="text-xs text-slate-300 bg-sky-950/40 p-3 rounded-lg border border-sky-900/50">• Penurunan kerapatan vegetasi (NDVI) di pusat Kota Payakumbuh berkorelasi signifikan dengan peningkatan Land Surface Temperature (LST).
+• Pemrosesan komposit median cloud-masked Sentinel-2 (10m) dan Landsat 8/9 (30m) memberikan estimasi batas zona termal urban yang presisi.
+• Deteksi perubahan (change detection) memperlihatkan ekspansi area ber-suhu tinggi dari pusat perdagangan menuju koridor pemukiman baru.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_01.png" alt="01_UHI_Payakumbuh_2018-2026 — Output Grafik #01" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">01_uhi_payakumbuh_2018-2026_auto_01.png</div>
+                  <div class="text-xs text-slate-300">01_UHI_Payakumbuh_2018-2026 — Output Grafik #01</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_02.png" alt="01_UHI_Payakumbuh_2018-2026 — Output Grafik #02" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">01_uhi_payakumbuh_2018-2026_auto_02.png</div>
+                  <div class="text-xs text-slate-300">01_UHI_Payakumbuh_2018-2026 — Output Grafik #02</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_03.png" alt="01_UHI_Payakumbuh_2018-2026 — Output Grafik #03" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">01_uhi_payakumbuh_2018-2026_auto_03.png</div>
+                  <div class="text-xs text-slate-300">01_UHI_Payakumbuh_2018-2026 — Output Grafik #03</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_04.png" alt="01_UHI_Payakumbuh_2018-2026 — Output Grafik #04" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">01_uhi_payakumbuh_2018-2026_auto_04.png</div>
+                  <div class="text-xs text-slate-300">01_UHI_Payakumbuh_2018-2026 — Output Grafik #04</div>
+                </div>
+                </div>
+        </div>
+        
+        <div class="border-l-4 border-sky-500 pl-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Pemodelan Hidrometeorologi dan Koreksi Bias Curah Hujan Spasial DAS Cileungsi</h3>
+            <span class="text-xs font-mono text-sky-300/80">Input: research/outputs/03_das_cileungsi/ &rarr; Web: docs/assets/03_das_cileungsi/</span>
+          </div>
+          <p class="text-xs text-slate-300 bg-sky-950/40 p-3 rounded-lg border border-sky-900/50">• Koreksi bias dengan metode Empirical Quantile Mapping (EQM) berhasil mengurangi simpangan sistematis curah hujan satelit di wilayah Hulu DAS Cileungsi.
+• Evaluasi Kolmogorov-Smirnov test (KS-test) menunjukkan penyesuaian distribusi presipitasi harian yang lebih realistis untuk input pemodelan banjir.
+• Ekstraksi berbasis grid spasial terstruktur (CLG_01 s.d. CLG_N) efektif merekam variabilitas hujan dari pegunungan Bogor hingga hilir Bekasi.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_01.png" alt="03_Das_Cileungsi — Output Grafik #01" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">03_das_cileungsi_auto_01.png</div>
+                  <div class="text-xs text-slate-300">03_Das_Cileungsi — Output Grafik #01</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_02.png" alt="03_Das_Cileungsi — Output Grafik #02" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">03_das_cileungsi_auto_02.png</div>
+                  <div class="text-xs text-slate-300">03_Das_Cileungsi — Output Grafik #02</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_03.png" alt="03_Das_Cileungsi — Output Grafik #03" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">03_das_cileungsi_auto_03.png</div>
+                  <div class="text-xs text-slate-300">03_Das_Cileungsi — Output Grafik #03</div>
+                </div>
+                </div>
+        </div>
+        
+        <div class="border-l-4 border-sky-500 pl-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-white">Analisis Potensi PLTS Terapung Danau Talang dan Pemodelan Radiasi Surya</h3>
+            <span class="text-xs font-mono text-sky-300/80">Input: research/outputs/04_analisis_potensi_plts_terapung_danau_talang/ &rarr; Web: docs/assets/04_analisis_potensi_plts_terapung_danau_talang/</span>
+          </div>
+          <p class="text-xs text-slate-300 bg-sky-950/40 p-3 rounded-lg border border-sky-900/50">• Masking badan air permanen Danau Talang diisolasi menggunakan kriteria occurrence &gt;= 80% dari produk JRC Global Surface Water.
+• Simulasi hillshade topografi multitemporal menggunakan Copernicus DEM GLO-30 memetakan durasi bayangan kaldera Gunung Talang terhadap penerimaan radiasi surya.
+• Model Machine Learning (Random Forest, Gradient Boosting, SVR) dan Deep Learning (LSTM) memberikan prediksi fluktuasi daya radiasi gelombang pendek yang presisi.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #01" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_01.png</div>
+                  <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #01</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_02.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #02" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_02.png</div>
+                  <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #02</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_03.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #03" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_03.png</div>
+                  <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #03</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_04.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #04" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_04.png</div>
+                  <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #04</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_05.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #05" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_05.png</div>
+                  <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #05</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_06.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #06" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_06.png</div>
+                  <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #06</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_07.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #07" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_07.png</div>
+                  <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #07</div>
+                </div>
+                </div>
+        </div>
+        
+      </div>
+    </section>
+  </main>
 
-      <!-- Module Card 2 -->
-      <div class="glass-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 hover:border-cyan-500/50 transition space-y-4 module-card" data-category="solar">
-        <div class="flex items-start justify-between gap-2">
-          <span class="px-2.5 py-1 text-xs font-mono font-semibold rounded bg-amber-950 text-amber-400 border border-amber-800">02_solar_Kalimantan</span>
-          <span class="text-xs text-slate-400">Regional Kalimantan</span>
-        </div>
-        <h4 class="text-lg font-bold text-white leading-snug">Penilaian Potensi Site Selection PLTS 50 Ha</h4>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Ekstraksi 1.200 sampel titik geospasial di Kalimantan. Mengintegrasikan radiasi surya GHI ERA5-Land, vegetasi S2, land cover Dynamic World V1, SAR S1 VV/VH, SRTM Aspect/Slope, dan parameter geoteknik tanah lunak.
-        </p>
-        <div class="flex flex-wrap gap-1.5 pt-2">
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">ERA5-Land Daily</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">Sentinel-1 SAR</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">OpenLandMap</span>
-        </div>
-        <div class="flex items-center justify-between pt-4 border-t border-slate-800">
-          <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/02_solar_Kalimantan.ipynb" target="_blank" class="text-xs font-medium text-slate-400 hover:text-white transition flex items-center gap-1">
-            Lihat Code &rarr;
-          </a>
-          <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_solar_Kalimantan.ipynb" target="_blank" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/40 hover:bg-orange-500/30 transition">
-            Open In Colab
-          </a>
-        </div>
-      </div>
-
-      <!-- Module Card 3 -->
-      <div class="glass-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 hover:border-cyan-500/50 transition space-y-4 module-card" data-category="hydro">
-        <div class="flex items-start justify-between gap-2">
-          <span class="px-2.5 py-1 text-xs font-mono font-semibold rounded bg-blue-950 text-blue-400 border border-blue-800">03_Das_Cileungsi</span>
-          <span class="text-xs text-slate-400">Jawa Barat</span>
-        </div>
-        <h4 class="text-lg font-bold text-white leading-snug">Hidrometeorologi SWAT & EQM Bias Correction</h4>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Preparasi data deret waktu iklim SWAT DAS Cileungsi (2019–2025). Mengambil CHIRPS, GPM IMERG V07 (RAINHHMX), dan ERA5-Land dengan koreksi bias *Empirical Quantile Mapping* (EQM) stasiun Bekasi.
-        </p>
-        <div class="flex flex-wrap gap-1.5 pt-2">
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">UCSB CHIRPS</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">NASA GPM V07</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">EQM Correction</span>
-        </div>
-        <div class="flex items-center justify-between pt-4 border-t border-slate-800">
-          <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="text-xs font-medium text-slate-400 hover:text-white transition flex items-center gap-1">
-            Lihat Code &rarr;
-          </a>
-          <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/40 hover:bg-orange-500/30 transition">
-            Open In Colab
-          </a>
-        </div>
-      </div>
-
-      <!-- Module Card 4 -->
-      <div class="glass-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 hover:border-cyan-500/50 transition space-y-4 module-card" data-category="solar">
-        <div class="flex items-start justify-between gap-2">
-          <span class="px-2.5 py-1 text-xs font-mono font-semibold rounded bg-emerald-950 text-emerald-400 border border-emerald-800">04_Danau_Talang</span>
-          <span class="text-xs text-slate-400">Sumatera Barat</span>
-        </div>
-        <h4 class="text-lg font-bold text-white leading-snug">PLTS Terapung (FPV) Danau Talang & Machine Learning</h4>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Analisis kelayakan PLTS Terapung Danau Talang. Menggunakan pendinginan suhu danau (Landsat LST), MNDWI/NDTI Sentinel-2, bayangan topografi kaldera GLO30, serta pemodelan ML/DL (LSTM, Random Forest, SVR).
-        </p>
-        <div class="flex flex-wrap gap-1.5 pt-2">
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">Copernicus DEM</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">LSTM / Deep Learning</span>
-          <span class="px-2 py-0.5 text-[10px] rounded bg-slate-800 text-slate-300 border border-slate-700">VIIRS Lights</span>
-        </div>
-        <div class="flex items-center justify-between pt-4 border-t border-slate-800">
-          <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="text-xs font-medium text-slate-400 hover:text-white transition flex items-center gap-1">
-            Lihat Code &rarr;
-          </a>
-          <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/40 hover:bg-orange-500/30 transition">
-            Open In Colab
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Visual Gallery Section -->
-  <section id="gallery-section" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
-    <div>
-      <h3 class="text-2xl font-bold text-white">Galeri Hasil Visualisasi Skrip</h3>
-      <p class="text-sm text-slate-400 mt-1">Hasil grafik korelasi, perbandingan spasial, dan pemodelan prediktif dari folder aset skrip.</p>
-    </div>
-
-    <!-- Asset Gallery Tabs -->
-    <div class="flex flex-wrap border-b border-slate-800 gap-4">
-      <button onclick="switchGalleryTab('01_uhi')" id="tab-01_uhi" class="pb-3 text-sm font-semibold border-b-2 border-cyan-400 text-cyan-400 transition">01_UHI_Payakumbuh</button>
-      <button onclick="switchGalleryTab('03_das')" id="tab-03_das" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">03_Das_Cileungsi</button>
-      <button onclick="switchGalleryTab('04_talang')" id="tab-04_talang" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">04_Danau_Talang</button>
-    </div>
-
-    <!-- Tab Contents -->
-    <div id="gallery-content-01_uhi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 script-group-section">
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_01.png" alt="UHI Output 01" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, '01_UHI_Payakumbuh Output Grafik #01')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Grafik Korelasi NDVI vs LST 2018</div>
-      </div>
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_02.png" alt="UHI Output 02" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, '01_UHI_Payakumbuh Output Grafik #02')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Grafik Korelasi NDVI vs LST 2026</div>
-      </div>
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_03.png" alt="UHI Output 03" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, '01_UHI_Payakumbuh Output Grafik #03')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Korelasi Temporal NDVI (2018 vs 2026)</div>
-      </div>
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_04.png" alt="UHI Output 04" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, '01_UHI_Payakumbuh Output Grafik #04')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Korelasi Temporal LST (2018 vs 2026)</div>
-      </div>
-    </div>
-
-    <div id="gallery-content-03_das" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 script-group-section">
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_01.png" alt="DAS Cileungsi Output 01" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, '03_Das_Cileungsi Output Grafik #01')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Evaluasi Koreksi Bias Quantile Mapping</div>
-      </div>
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_02.png" alt="DAS Cileungsi Output 02" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, '03_Das_Cileungsi Output Grafik #02')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Perbandingan Curah Hujan Lapangan vs EQM</div>
-      </div>
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_03.png" alt="DAS Cileungsi Output 03" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, '03_Das_Cileungsi Output Grafik #03')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Distribusi Intensitas GPM IMERG V07</div>
-      </div>
-    </div>
-
-    <div id="gallery-content-04_talang" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 script-group-section">
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png" alt="Danau Talang 01" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, 'Danau Talang Output Grafik #01')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Variasi Suhu Air Danau vs Daratan</div>
-      </div>
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_02.png" alt="Danau Talang 02" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, 'Danau Talang Output Grafik #02')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Tren Radiasi Surya GHI & Performance Ratio</div>
-      </div>
-      <div class="glass-card p-2 rounded-xl border border-slate-800 overflow-hidden group">
-        <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_03.png" alt="Danau Talang 03" class="asset-preview-img w-full h-48 object-cover rounded-lg cursor-pointer group-hover:scale-105 transition duration-300" onclick="openLightbox(this.src, 'Danau Talang Output Grafik #03')">
-        <div class="p-2 text-xs text-slate-300 font-medium truncate">Evaluasi Model Machine Learning FPV</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Analytics Charts Section -->
-  <section id="analytics-section" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8">
-    <div>
-      <h3 class="text-2xl font-bold text-white">Statistik Sensor & Parameter Klimatologi</h3>
-      <p class="text-sm text-slate-400 mt-1">Ringkasan cakupan spektral satelit dan distribusi variabel fisik perairan & iklim.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="glass-card p-6 rounded-2xl border border-slate-800 bg-slate-900/80 space-y-4">
-        <h4 class="text-base font-bold text-slate-200">Sensor Satelit & Dataset Terpakai</h4>
-        <div class="h-64 relative">
-          <canvas id="chartSensors"></canvas>
-        </div>
-      </div>
-      <div class="glass-card p-6 rounded-2xl border border-slate-800 bg-slate-900/80 space-y-4">
-        <h4 class="text-base font-bold text-slate-200">Rata-Rata Radiasi GHI vs Suhu Udara</h4>
-        <div class="h-64 relative">
-          <canvas id="chartClimate"></canvas>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
-    <div class="max-w-4xl w-full space-y-4 relative" onclick="event.stopPropagation()">
-      <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-cyan-400 font-bold text-lg">&times; Tutup</button>
-      <img id="lightbox-img" src="" alt="Enlarged Preview" class="w-full max-h-[80vh] object-contain rounded-xl border border-slate-700 shadow-2xl">
-      <p id="lightbox-caption" class="text-center text-sm font-medium text-slate-300"></p>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-800 bg-slate-950 py-8 text-center text-xs text-slate-500 space-y-2">
-    <p>Developed by <span class="text-slate-300 font-semibold">Harun Al Rasyid</span> (<a href="https://github.com/rrdaks23" target="_blank" class="text-cyan-400 hover:underline">@rrdaks23</a>)</p>
-    <p>Remote Sensing, Google Earth Engine & WebGIS Climate Analytics Repository &bull; 2026</p>
+  <footer class="border-t border-sky-900/50 py-8 text-center text-xs text-sky-200/60">
+    RS_Klimatologi &bull; WebGIS Klimatologi &amp; Otomasi AI oleh Harun Al Rasyid (@rrdaks23)
   </footer>
 
-  <!-- JavaScript Logic -->
+  <!-- Lightbox Modal -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 cursor-zoom-out">
+    <img id="lightbox-img" src="" alt="" class="max-h-[82vh] max-w-[92vw] rounded-lg border border-sky-500/50 shadow-2xl">
+    <p id="lightbox-cap" class="text-sm text-sky-200 mt-3"></p>
+  </div>
+
   <script>
-    // 1. Leaflet Interactive Map Setup
-    const studyLocations = [
-      { name: "Kota Payakumbuh (UHI & LST)", lat: -0.22, lon: 100.63, zoom: 12, category: "UHI", desc: "Sentinel-2 (NDVI 10m) & Landsat 8/9 (LST 30m) 2018 vs 2026" },
-      { name: "Danau Talang (PLTS Terapung)", lat: -0.978, lon: 100.685, zoom: 13, category: "FPV", desc: "Kelayakan FPV, Termal Danau, DEM GLO30, LSTM/ML Modelling" },
-      { name: "DAS Cileungsi / Bekasi (SWAT & EQM)", lat: -6.45, lon: 106.95, zoom: 10, category: "Hydro", desc: "Deret waktu CHIRPS, GPM IMERG V07, & ERA5-Land dengan EQM" },
-      { name: "Regional Kalimantan (Site Selection)", lat: 1.0, lon: 114.0, zoom: 6, category: "Solar", desc: "1.200 sampel grid: ERA5, Dynamic World, SAR S1, SRTM, OpenLandMap" }
-    ];
-
-    const map = L.map('study-area-map').setView([-2.5, 118.0], 5);
-
-    const esriWorld = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
-    });
-    const cartoDark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    }).addTo(map);
-
-    L.control.layers({ "CartoDB Dark": cartoDark, "Esri World Imagery": esriWorld }).addTo(map);
-
-    const flyContainer = document.getElementById('map-fly-buttons');
-
-    studyLocations.forEach(loc => {
-      const marker = L.circleMarker([loc.lat, loc.lon], {
-        radius: 8,
-        color: '#0ea5e9',
-        fillColor: '#38bdf8',
-        fillOpacity: 0.8,
-        weight: 2
-      }).addTo(map);
-
-      marker.bindPopup(`
-        <div style="color: #0f172a; font-family: sans-serif;">
-          <strong style="font-size: 14px;">${loc.name}</strong><br/>
-          <span style="font-size: 11px; color: #475569;">Koordinat: ${loc.lat}, ${loc.lon}</span>
-          <p style="font-size: 12px; margin-top: 4px;">${loc.desc}</p>
-        </div>
-      `);
-
-      const btn = document.createElement('button');
-      btn.className = "px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition";
-      btn.innerText = loc.name.split(' ')[0] + ' ' + (loc.name.split(' ')[1] || '');
-      btn.onclick = () => map.flyTo([loc.lat, loc.lon], loc.zoom, { duration: 1.5 });
-      flyContainer.appendChild(btn);
-    });
-
-    // 2. Module Explorer Filter
-    function filterModules(category) {
-      const cards = document.querySelectorAll('.module-card');
-      cards.forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    // 3. Gallery Tab Switcher
-    function switchGalleryTab(tabKey) {
-      const tabs = ['01_uhi', '03_das', '04_talang'];
-      tabs.forEach(t => {
-        const tabBtn = document.getElementById(`tab-${t}`);
-        const content = document.getElementById(`gallery-content-${t}`);
-        if (t === tabKey) {
-          tabBtn.className = "pb-3 text-sm font-semibold border-b-2 border-cyan-400 text-cyan-400 transition";
-          content.classList.remove('hidden');
-        } else {
-          tabBtn.className = "pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition";
-          content.classList.add('hidden');
-        }
-      });
-    }
-
-    // 4. Lightbox Functions
-    function openLightbox(src, caption) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').innerText = caption;
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox-modal').classList.add('hidden');
-    }
-
-    // 5. Chart.js Implementation
-    window.addEventListener('DOMContentLoaded', () => {
-      // Sensor Chart
-      const ctxSensors = document.getElementById('chartSensors').getContext('2d');
-      new Chart(ctxSensors, {
-        type: 'bar',
-        data: {
-          labels: ['Sentinel-2', 'Landsat 8/9', 'ERA5-Land', 'CHIRPS', 'GPM IMERG', 'Sentinel-1', 'Copernicus DEM'],
-          datasets: [{
-            label: 'Penggunaan Frekuensi Modul',
-            data: [3, 2, 3, 1, 1, 2, 2],
-            backgroundColor: '#0ea5e9',
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { ticks: { color: '#94a3b8', stepSize: 1 }, grid: { color: '#334155' } },
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
-          }
-        }
-      });
-
-      // Climate Chart
-      const ctxClimate = document.getElementById('chartClimate').getContext('2d');
-      new Chart(ctxClimate, {
-        type: 'line',
-        data: {
-          labels: ['Q1', 'Q2', 'Q3', 'Q4'],
-          datasets: [
-            {
-              label: 'Radiasi GHI Danau Talang (kWh/m²)',
-              data: [4.85, 5.12, 5.34, 4.70],
-              borderColor: '#f59e0b',
-              backgroundColor: 'rgba(245, 158, 11, 0.1)',
-              fill: true,
-              tension: 0.3
-            },
-            {
-              label: 'Suhu LST Payakumbuh (°C)',
-              data: [27.4, 28.9, 29.5, 28.1],
-              borderColor: '#ef4444',
-              backgroundColor: 'transparent',
-              borderDash: [5, 5],
-              tension: 0.3
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1' } } },
-          scales: {
-            y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
-          }
-        }
-      });
-    });
+    window.MAP_CENTER = [-2.2, 116.5];
+    window.MAP_ZOOM = 5;
+    window.STUDY_SITES = [{"slug": "01_uhi_payakumbuh_2018-2026", "title": "Analisis Dinamika Urban Heat Island (UHI) dan LST Kota Payakumbuh (2018–2026)", "location_name": "Kota Payakumbuh, Sumatera Barat", "lat": -0.2246, "lon": 100.6315, "summary": "Studi komparatif fenomena Urban Heat Island (UHI) dan variasi suhu permukaan tanah (LST) di Kota Payakumbuh antara periode 2018 dan 2026. Mengintegrasikan citra Sentinel-2 resolusi 10m untuk NDVI dan Landsat 8/9 resolusi 30m untuk pemetaan mikro-iklim perkotaan.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb"}, {"slug": "03_das_cileungsi", "title": "Pemodelan Hidrometeorologi dan Koreksi Bias Curah Hujan Spasial DAS Cileungsi", "location_name": "DAS Cileungsi, Jawa Barat", "lat": -6.5, "lon": 106.92, "summary": "Evaluasi dan kalibrasi presipitasi spasial dari estimasi satelit (CHIRPS, IMERG) dan reanalisis ERA5-Land terhadap data stasiun pengamatan lapangan di DAS Cileungsi. Mengaplikasikan algoritma Empirical Quantile Mapping (EQM) untuk optimasi model hidrologi DAS.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb"}, {"slug": "04_analisis_potensi_plts_terapung_danau_talang", "title": "Analisis Potensi PLTS Terapung Danau Talang dan Pemodelan Radiasi Surya", "location_name": "Danau Talang, Kabupaten Solok, Sumatera Barat", "lat": -0.9772, "lon": 100.6811, "summary": "Kajian kelayakan spasial dan potensi energi PLTS Terapung (Floating Photovoltaic) di Danau Talang. Menghitung efek penutupan bayangan topografi kaldera Gunung Talang (hillshade), delimitasi air permanen, serta estimasi radiasi surya berbasis Machine Learning dan LSTM.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb"}];
   </script>
+  <script src="assets/js/webgis.js"></script>
 </body>
 </html>

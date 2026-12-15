@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemodelan Hidrometeorologi dan Koreksi Bias Curah Hujan Spasial DAS Cileungsi — RS_Klimatologi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/webgis.css">
+</head>
+<body class="orbital-grid-bg min-h-screen flex flex-col">
+  <nav class="border-b border-sky-900/60 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../index.html" class="text-sky-400 hover:text-sky-300 font-semibold text-sm flex items-center gap-2">
+        &larr; Kembali ke WebGIS Klimatologi
+      </a>
+      <span class="text-xs font-mono text-sky-200/70">03_Das_Cileungsi.ipynb</span>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8">
+    
+    <header class="webgis-card rounded-2xl p-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
+        <span>Presipitasi &amp; Hidrologi</span>
+        <span>&bull;</span>
+        <span>DAS Cileungsi, Jawa Barat (-6.5000, 106.9200)</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Hidrometeorologi dan Koreksi Bias Curah Hujan Spasial DAS Cileungsi</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Evaluasi dan kalibrasi presipitasi spasial dari estimasi satelit (CHIRPS, IMERG) dan reanalisis ERA5-Land terhadap data stasiun pengamatan lapangan di DAS Cileungsi. Mengaplikasikan algoritma Empirical Quantile Mapping (EQM) untuk optimasi model hidrologi DAS.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">CHIRPS Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">NASA IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Stasiun Lapangan (BMKG/Bekasi)</span></div>
+      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
+        <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+          Lihat Kode di GitHub
+        </a>
+        <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium">
+          Buka di Google Colab
+        </a>
+      </div>
+    </header>
+
+    <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
+      <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">• Koreksi bias dengan metode Empirical Quantile Mapping (EQM) berhasil mengurangi simpangan sistematis curah hujan satelit di wilayah Hulu DAS Cileungsi.
+• Evaluasi Kolmogorov-Smirnov test (KS-test) menunjukkan penyesuaian distribusi presipitasi harian yang lebih realistis untuk input pemodelan banjir.
+• Ekstraksi berbasis grid spasial terstruktur (CLG_01 s.d. CLG_N) efektif merekam variabilitas hujan dari pegunungan Bogor hingga hilir Bekasi.</p>
+    </section>
+
+    <section class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
+      <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
+        <p>Analisis hidrometeorologi DAS Cileungsi menggabungkan produk presipitasi satelit harian <strong>CHIRPS</strong>, <strong>NASA IMERG V07</strong>, dan reanalisis <strong>ERA5-Land</strong> yang diekstrak pada centroid grid spasial DAS.</p><ul><li><strong>Koreksi Bias EQM:</strong> Penerapan Empirical Quantile Mapping (EQM) dan pengujian statistik Kolmogorov-Smirnov untuk menyelaraskan kuantil hujan satelit dengan stasiun pengamatan lapangan.</li><li><strong>Ekstraksi Multi-tahun:</strong> Penggunaan data warm-up (2019–2020) serta analisis utama 5 tahunan (2021–2025).</li><li><strong>Analisis Spasial Union:</strong> Penggabungan geometri AOI DAS dan titik stasiun hujan dengan buffer spatial 15 km untuk mencegah hilangnya data stasiun di tepi batas kawasan.</li></ul>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">Output Grafik &amp; Peta (3)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/03_das_cileungsi/03_das_cileungsi_auto_01.png" alt="03_Das_Cileungsi — Output Grafik #01" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">03_das_cileungsi_auto_01.png</p>
+              <p class="text-sm text-slate-200 mt-1">03_Das_Cileungsi — Output Grafik #01</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/03_das_cileungsi/03_das_cileungsi_auto_02.png" alt="03_Das_Cileungsi — Output Grafik #02" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">03_das_cileungsi_auto_02.png</p>
+              <p class="text-sm text-slate-200 mt-1">03_Das_Cileungsi — Output Grafik #02</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/03_das_cileungsi/03_das_cileungsi_auto_03.png" alt="03_Das_Cileungsi — Output Grafik #03" class="asset-thumb mb-3">
+              <p class="text-xs text-sky-400 font-mono">03_das_cileungsi_auto_03.png</p>
+              <p class="text-sm text-slate-200 mt-1">03_Das_Cileungsi — Output Grafik #03</p>
+            </div>
+            </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-sky-900/50 py-6 text-center text-xs text-slate-400">
+    RS_Klimatologi &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
+  </footer>
+</body>
+</html>
