@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis Dinamika Urban Heat Island (UHI) Kota Payakumbuh 2018–2026 — RS_Klimatologi</title>
+  <title>Analisis Pulau Panas Perkotaan (UHI) dan Dinamika Vegetasi Payakumbuh — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -23,11 +23,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
         <span>Suhu &amp; Termal (UHI/LST)</span>
         <span>&bull;</span>
-        <span>Kota Payakumbuh, Sumatra Barat (-0.2246, 100.6308)</span>
+        <span>Kota Payakumbuh, Sumatera Barat (-0.2291, 100.6305)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Dinamika Urban Heat Island (UHI) Kota Payakumbuh 2018–2026</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Studi ini menganalisis perubahan fenomena Urban Heat Island (UHI) dan hubungan spasial antara indeks vegetasi (NDVI) resolusi 10m dengan Land Surface Temperature (LST) resolusi 30m di Kota Payakumbuh. Hasil korelasi Pearson mengonfirmasi bahwa penurunan kerapatan vegetasi mendorong kenaikan suhu permukaan secara signifikan.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Sentinel-2</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Landsat 8 L2</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Landsat 9 L2</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Pulau Panas Perkotaan (UHI) dan Dinamika Vegetasi Payakumbuh</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Modul ini mengkaji perubahan suhu permukaan daratan (LST) dan indeks vegetasi (NDVI) di Kota Payakumbuh antara tahun 2018 dan 2026 menggunakan citra Landsat dan Sentinel-2.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Sentinel-2</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Landsat 8</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Landsat 9</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
         <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,16 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- Pemrosesan data NDVI menggabungkan citra Sentinel-2 (resolusi 10m) dengan penyaringan awan tingkat piksel QA60.
-- Data Land Surface Temperature (LST) diekstraksi dari gabungan sensor Landsat 8 &amp; 9 kanal termal (Band 10).
-- Terjadi tren peningkatan suhu rata-rata wilayah seiring bertambahnya area terbangun dan reduksi area vegetasi aktif.
-- Korelasi parsial Pearson menunjukkan hubungan negatif kuat antara nilai NDVI dan LST di seluruh wilayah perkotaan.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Ekstraksi citra Landsat 8/9 Thermal Infrared (ST_B10) untuk kalkulasi LST dan Sentinel-2 untuk NDVI.
+2. Deteksi perubahan spasial (change detection) menunjukkan korelasi negatif antara kerapatan vegetasi dan kenaikan suhu.
+3. Peningkatan suhu permukaan lokal teridentifikasi sejalan dengan alih fungsi lahan terbangun.
+4. Visualisasi grafik otomatis menampilkan distribusi suhu dan indeks vegetasi secara komprehensif.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Metodologi yang diterapkan dalam studi ini meliputi:</p><ul><li><strong>Cloud Masking &amp; Filtering:</strong> Masking piksel awan dan cirrus pada koleksi <code>COPERNICUS/S2_SR_HARMONIZED</code> berbasis QA60 serta <code>LANDSAT/LC08/C02/T1_L2</code> berbasis QA_PIXEL.</li><li><strong>Kalkulasi Indeks:</strong> Ekstraksi NDVI resolusi 10m (Band 8 &amp; Band 4) dan konversi radiansi termal Landsat 8/9 ST_B10 menjadi derajat Celcius.</li><li><strong>Change Detection &amp; Statistik:</strong> Perhitungan selisih spasial (2026 - 2018) dan pengujian korelasi Pearson spasial antara selisih NDVI dan LST.</li></ul>
+        <p>Analisis UHI (Urban Heat Island) di Payakumbuh dilakukan melalui pendekatan cloud-masking dan ekstraksi nilai radiometrik menggunakan Google Earth Engine.</p><ul><li><strong>Pengumpulan Data:</strong> Menggunakan koleksi citra Sentinel-2 SR Harmonized untuk NDVI resolusi 10m dan Landsat 8/9 Collection 2 Level-2 untuk LST resolusi 30m.</li><li><strong>Kalkulasi Indeks:</strong> NDVI dihitung menggunakan band NIR (B8) dan Red (B4), sedangkan LST diturunkan dari band termal dengan konversi DN ke nilai Kelvin lalu ke Celsius.</li><li><strong>Analisis Temporal:</strong> Perbandingan multitemporal antara tahun 2018 dan 2026 untuk mengidentifikasi zona anomali suhu panas perkotaan.</li></ul>
       </div>
     </section>
 
