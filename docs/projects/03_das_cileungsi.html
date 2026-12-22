@@ -1,84 +1,114 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" style="--theme-primary: #06B6D4; --theme-secondary: #0284C7; --theme-accent: #38BDF8; --theme-bg: #091E28; --theme-card: rgba(16, 44, 58, 0.88); --theme-border: rgba(6, 182, 212, 0.36); --theme-hero: linear-gradient(135deg, rgba(9, 30, 40, 0.96) 0%, rgba(6, 182, 212, 0.22) 55%, rgba(2, 132, 199, 0.2) 100%); --theme-badge-bg: rgba(6, 182, 212, 0.16); --theme-badge-text: #38BDF8;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Menggunakan Empirical Quantile Mapping di DAS Cileungsi — RS_Klimatologi</title>
+  <title>Evaluasi &amp; Interkalibrasi Presipitasi Satelit (CHIRPS &amp; GPM IMERG) di Sub-DAS Cileungsi — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
 <body class="orbital-grid-bg min-h-screen flex flex-col">
-  <nav class="border-b border-sky-900/60 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="../index.html" class="text-sky-400 hover:text-sky-300 font-semibold text-sm flex items-center gap-2">
+  <div id="reading-progress"></div>
+
+  <nav class="backdrop-blur sticky top-0 z-30 border-b" style="background: color-mix(in srgb, var(--theme-bg) 88%, transparent); border-color: var(--theme-border);">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="font-semibold text-sm flex items-center gap-2 hover:opacity-80" style="color: var(--theme-accent);">
         &larr; Kembali ke WebGIS Klimatologi
       </a>
-      <span class="text-xs font-mono text-sky-200/70">03_Das_Cileungsi.ipynb</span>
+      <div class="hidden md:flex items-center gap-4 text-xs text-slate-300">
+        <a href="#sec-ringkasan" class="hover:text-white">Ringkasan</a>
+        <a href="#sec-laporan" class="hover:text-white">Laporan</a>
+        <a href="#sec-metodologi" class="hover:text-white">Metodologi</a>
+        <a href="#sec-galeri" class="hover:text-white">Visualisasi (3)</a>
+      </div>
+      <span class="text-xs font-mono text-slate-300/80">03_Das_Cileungsi.ipynb</span>
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8">
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8 w-full">
     
-    <header class="webgis-card rounded-2xl p-8">
-      <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
+    <header id="sec-ringkasan" class="rounded-2xl p-8 border" style="background: var(--theme-hero); border-color: var(--theme-border);">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--theme-accent);">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">cloud-ra Hydrology &amp; Rainfall</span>
         <span>Presipitasi &amp; Hidrologi</span>
         <span>&bull;</span>
-        <span>DAS Cileungsi, Jawa Barat (-6.5025, 106.9453)</span>
+        <span>Sub-DAS Cileungsi, Jawa Barat (-6.4800, 106.9200)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Menggunakan Empirical Quantile Mapping di DAS Cileungsi</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Studi hidrometeorologi terapan untuk mengoreksi bias estimasi curah hujan satelit CHIRPS dan GPM IMERG terhadap data observasi penakar hujan stasiun darat di DAS Cileungsi. Metode Empirical Quantile Mapping (EQM) diterapkan guna meningkatkan akurasi masukan model hidrologi DAS rawan banjir.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">CHIRPS Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">NASA GPM IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land Hourly/Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Stasiun Hujan Observasi Lapangan</span></div>
-      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
-        <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Evaluasi &amp; Interkalibrasi Presipitasi Satelit (CHIRPS &amp; GPM IMERG) di Sub-DAS Cileungsi</h1>
+      <p class="text-slate-200/90 mt-3 leading-relaxed">Studi hidrometeorologi di Sub-DAS Cileungsi menginterkalibrasi produk curah hujan satelit CHIRPS dan GPM IMERG terhadap data stasiun pengamatan lapangan periode 2019–2025. Metode Empirical Quantile Mapping (EQM) diterapkan untuk mengeliminasi bias estimasi hujan ekstrem penopang analisis debit banjir.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">CHIRPS Daily</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">GPM IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Stasiun Penakar Hujan Lapangan</span></div>
+      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t" style="border-color: var(--theme-border);">
+        <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
         </a>
-        <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium">
+        <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-4 py-2 rounded-lg theme-btn-primary text-sm">
           Buka di Google Colab
         </a>
       </div>
     </header>
 
-    <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
-      <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Menganalisis ketimpangan statistik curah hujan satelit resolusi grid terhadap stasiun observasi darat DAS Cileungsi periode 2019–2025.
-2. Menemukan tendensi underestimasi pada kejadian hujan lebat ekstrem dan overestimasi pada frekuensi hujan ringan oleh produk satelit mentah.
-3. Algoritma Empirical Quantile Mapping (EQM) berhasil memangkas bias sistematik dan menyelaraskan fungsi distribusi kumulatif (CDF).
-4. Menyediakan luaran grid hujan terkoreksi presisi tinggi untuk kalibrasi model hidrologi debit sungai SWAT di wilayah hulu Bekasi–Bogor.</p>
+    <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-secondary);">
+      <h2 class="text-xl font-bold mb-3" style="color: var(--theme-accent);">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Ekstraksi grid terstruktur DAS Cileungsi (CLG_01 s.d. CLG_N) dari hulu pegunungan hingga hilir kawasan perkotaan.
+2. Evaluasi statistik menunjukkan GPM IMERG V07 memiliki keunggulan resolusi temporal tinggi namun cenderung overestimasi pada hujan intensitas rendah.
+3. CHIRPS Daily menangkap variabilitas spasial musiman dengan akurasi konsisten pada wilayah topografi kompleks hulu DAS.
+4. Penerapan koreksi bias Empirical Quantile Mapping (EQM) berhasil menurunkan root mean square error (RMSE) dan menyelaraskan fungsi distribusi kumulatif (CDF) terhadap data observasi lapangan.
+5. Dataset presipitasi terkalibrasi siap diintegrasikan ke dalam pemodelan hidrologi SWAT untuk kalkulasi debit puncak limpasan permukaan.</p>
     </section>
 
-    <section class="webgis-card rounded-2xl p-8">
-      <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
+    <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold mb-4" style="color: var(--theme-primary);">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Alur kerja analitis mencakup integrasi penginderaan jauh presipitasi satelit dan kalibrasi statistik terhadap stasiun observasi permukaan:</p><ul><li><strong>Ekstraksi Grid Satelit:</strong> Menarik data harian dari koleksi citra <em>UCSB-CHG/CHIRPS/DAILY</em> (resolusi ~5 km) dan <em>NASA/GPM_L3/IMERG_V07</em> (resolusi ~10 km) sepanjang 2019–2025 melalui GEE API.</li><li><strong>Harmonisasi Spasial:</strong> Penataan sel grid DAS Cileungsi yang diurutkan secara topografis dari hulu ke hilir (selatan ke utara).</li><li><strong>Koreksi Bias (EQM):</strong> Penerapan <em>Empirical Quantile Mapping</em> bivariat untuk memetakan kembali nilai kuantil satelit mentah ke nilai kuantil stasiun pengamatan darat BMKG/BBWS.</li><li><strong>Uji Statistik & Validasi:</strong> Evaluasi kebaikan suai menggunakan uji Kolmogorov-Smirnov (KS-test), koefisien determinasi (R²), Nash-Sutcliffe Efficiency (NSE), dan Relative Bias (RBias).</li></ul>
+        <p>Alur analisis hidrometeorologi DAS meliputi tahapan sebagai berikut:</p><ul><li><strong>Integrasi Geometri DAS & Stasiun:</strong> Pembentukan buffer area ekstraksi yang menutupi poligon Sub-DAS Cileungsi dan koordinat stasiun penakar hujan lapangan.</li><li><strong>Pengambilan Serial Waktu Automated GEE:</strong> Penarikan koleksi harian produk CHIRPS Daily (0,05°) dan GPM IMERG V07 (0,1°) rentang 2019–2025 menggunakan <code>getRegion</code>.</li><li><strong>Koreksi Bias Empirical Quantile Mapping (EQM):</strong> Penyesuaian distribusi kuantil empiris data satelit terhadap observasi stasiun acuan untuk meredam systematic error presipitasi.</li></ul>
       </div>
     </section>
 
-    <section class="space-y-4">
-      <h2 class="text-xl font-bold text-white">Output Grafik &amp; Peta (3)</h2>
+    <section id="sec-galeri" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-bold text-white">Output Grafik &amp; Peta (3)</h2>
+        <span class="text-xs text-slate-400">Klik gambar untuk memperbesar &amp; navigasi slide</span>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/03_das_cileungsi/03_das_cileungsi_auto_01.png" alt="03_Das_Cileungsi — Output Grafik #01" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">03_das_cileungsi_auto_01.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">03_das_cileungsi_auto_01.png</p>
               <p class="text-sm text-slate-200 mt-1">03_Das_Cileungsi — Output Grafik #01</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/03_das_cileungsi/03_das_cileungsi_auto_02.png" alt="03_Das_Cileungsi — Output Grafik #02" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">03_das_cileungsi_auto_02.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">03_das_cileungsi_auto_02.png</p>
               <p class="text-sm text-slate-200 mt-1">03_Das_Cileungsi — Output Grafik #02</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/03_das_cileungsi/03_das_cileungsi_auto_03.png" alt="03_Das_Cileungsi — Output Grafik #03" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">03_das_cileungsi_auto_03.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">03_das_cileungsi_auto_03.png</p>
               <p class="text-sm text-slate-200 mt-1">03_Das_Cileungsi — Output Grafik #03</p>
             </div>
             </div>
     </section>
   </main>
 
-  <footer class="border-t border-sky-900/50 py-6 text-center text-xs text-slate-400">
+  <footer class="border-t py-6 text-center text-xs text-slate-400" style="border-color: var(--theme-border);">
     RS_Klimatologi &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
   </footer>
+
+  
+  <!-- Lightbox Modal Interaktif -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 md:p-8">
+    <button id="lightbox-close" type="button" class="lb-btn absolute top-5 right-5" title="Tutup (Esc)">&times;</button>
+    <div class="flex items-center justify-center gap-3 md:gap-6 w-full max-w-6xl">
+      <button id="lightbox-prev" type="button" class="lb-btn shrink-0" title="Sebelumnya (&larr;)">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] max-w-[78vw] rounded-xl border border-white/20 shadow-2xl object-contain bg-slate-950/70">
+      <button id="lightbox-next" type="button" class="lb-btn shrink-0" title="Berikutnya (&rarr;)">&rsaquo;</button>
+    </div>
+    <div class="mt-4 text-center space-y-1">
+      <p id="lightbox-cap" class="text-sm text-slate-200"></p>
+      <p id="lightbox-counter" class="text-xs font-mono text-slate-400"></p>
+    </div>
+  </div>
+
+  <script src="../assets/js/webgis.js"></script>
 </body>
 </html>

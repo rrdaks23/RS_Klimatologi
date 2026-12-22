@@ -1,108 +1,138 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" style="--theme-primary: #10B981; --theme-secondary: #0EA5E9; --theme-accent: #34D399; --theme-bg: #081C1D; --theme-card: rgba(17, 46, 48, 0.88); --theme-border: rgba(16, 185, 129, 0.36); --theme-hero: linear-gradient(135deg, rgba(8, 28, 29, 0.96) 0%, rgba(16, 185, 129, 0.22) 55%, rgba(14, 165, 233, 0.2) 100%); --theme-badge-bg: rgba(16, 185, 129, 0.16); --theme-badge-text: #34D399;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis Tekno-Klimatologis Potensi PLTS Terapung (FPV) Kaldera Danau Talang — RS_Klimatologi</title>
+  <title>Studi Potensi Tekno-Ekonomi &amp; Mikroklimat PLTS Terapung (Floating PV) Danau Talang — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
 <body class="orbital-grid-bg min-h-screen flex flex-col">
-  <nav class="border-b border-sky-900/60 bg-slate-950/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="../index.html" class="text-sky-400 hover:text-sky-300 font-semibold text-sm flex items-center gap-2">
+  <div id="reading-progress"></div>
+
+  <nav class="backdrop-blur sticky top-0 z-30 border-b" style="background: color-mix(in srgb, var(--theme-bg) 88%, transparent); border-color: var(--theme-border);">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="font-semibold text-sm flex items-center gap-2 hover:opacity-80" style="color: var(--theme-accent);">
         &larr; Kembali ke WebGIS Klimatologi
       </a>
-      <span class="text-xs font-mono text-sky-200/70">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb</span>
+      <div class="hidden md:flex items-center gap-4 text-xs text-slate-300">
+        <a href="#sec-ringkasan" class="hover:text-white">Ringkasan</a>
+        <a href="#sec-laporan" class="hover:text-white">Laporan</a>
+        <a href="#sec-metodologi" class="hover:text-white">Metodologi</a>
+        <a href="#sec-galeri" class="hover:text-white">Visualisasi (7)</a>
+      </div>
+      <span class="text-xs font-mono text-slate-300/80">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb</span>
     </div>
   </nav>
 
-  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8">
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8 w-full">
     
-    <header class="webgis-card rounded-2xl p-8">
-      <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
+    <header id="sec-ringkasan" class="rounded-2xl p-8 border" style="background: var(--theme-hero); border-color: var(--theme-border);">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--theme-accent);">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">waves Floating Solar &amp; Lake</span>
         <span>Atmosfer &amp; Reanalisis</span>
         <span>&bull;</span>
-        <span>Danau Talang, Kabupaten Solok, Sumatera Barat (-0.9756, 100.7028)</span>
+        <span>Danau Talang, Kabupaten Solok, Sumatera Barat (-1.0264, 100.6798)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Tekno-Klimatologis Potensi PLTS Terapung (FPV) Kaldera Danau Talang</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Penelitian kelayakan iklim mikro untuk instalasi Floating Photovoltaic (FPV) di danau kaldera vulkanik Danau Talang. Mengintegrasikan deteksi badan air permanen, simulasi bayangan dinding kaldera terjal, efek pendinginan evaporatif air, serta peramalan deret waktu radiasi matahari.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Copernicus DEM GLO-30</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">JRC Global Surface Water</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land Solar Radiation</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Deep Learning LSTM</span></div>
-      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
-        <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Studi Potensi Tekno-Ekonomi &amp; Mikroklimat PLTS Terapung (Floating PV) Danau Talang</h1>
+      <p class="text-slate-200/90 mt-3 leading-relaxed">Analisis potensi PLTS Terapung di Danau Talang memanfaatkan mask air permanen JRC (occurrence ≥ 80%) dan analisis hillshade 3-waktu untuk memetakan penutupan bayangan tebing kaldera. Pemodelan deep learning LSTM dan Random Forest memprediksi peningkatan efisiensi modul akibat efektivitas cooling effect permukaan danau.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">JRC Global Surface Water</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Copernicus DEM GLO-30</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land Thermal &amp; Irradiance</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">LSTM Deep Learning</span></div>
+      <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t" style="border-color: var(--theme-border);">
+        <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
         </a>
-        <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium">
+        <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-4 py-2 rounded-lg theme-btn-primary text-sm">
           Buka di Google Colab
         </a>
       </div>
     </header>
 
-    <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
-      <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Memetakan zona air terbuka permanen (occurrence &amp;ge; 80%) Danau Talang menggunakan dataset JRC Global Surface Water untuk stabilitas instalasi FPV.
-2. Menghitung profil pembayangan topografi kaldera menggunakan hillshade multi-sudut Copernicus DEM 30m guna mengukur durasi penyinaran efektif.
-3. Efek pendinginan alami permukaan air danau terbukti menurunkan temperatur kerja modul surya sekitar 2–4 °C dibanding instalasi darat.
-4. Arsitektur jaringan saraf tiruan (LSTM) dan regresi ensemble berhasil memprediksi potensi daya pembangkitan harian dengan tingkat akurasi tinggi.</p>
+    <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-secondary);">
+      <h2 class="text-xl font-bold mb-3" style="color: var(--theme-accent);">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Delineasi zona air permanen Danau Talang (JRC Water ≥ 80%) menghasilkan area efektif badan air aman tanpa mengganggu zona ekologis sempadan.
+2. Pemodelan hillshade DEM 30m pada posisi matahari pagi (85°), siang (0°), dan sore (275°) mengkuantifikasi penyusutan iradiasi akibat bayangan topografi dinding kaldera Gunung Talang.
+3. Temperatur permukaan air danau yang relatif stabil memberikan gain efisiensi termal (cooling effect) sebesar 3%–5% dibandingkan instalasi darat setempat.
+4. Arsitektur LSTM Deep Learning memberikan performa prediksi deret waktu radiasi matahari harian terbaik untuk estimasi yield energi tahunan FPV.
+5. Hasil studi memberikan rekomendasi layout penempatan array panel surya terapung pada zona radiasi optimal bebas bayangan.</p>
     </section>
 
-    <section class="webgis-card rounded-2xl p-8">
-      <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
+    <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold mb-4" style="color: var(--theme-primary);">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Pendekatan multi-parameter menggabungkan geomorfologi, iklim mikro termal danau, serta pemodelan kecerdasan buatan:</p><ul><li><strong>Delineasi Badan Air:</strong> Ekstraksi luasan air konstan dan bebas fluktuasi pasang surut berbasis <em>JRC Global Surface Water</em> (ambang batas keterjadian 80%).</li><li><strong>Simulasi Bayangan Topografi (Hillshade):</strong> Menggunakan <em>Copernicus DEM GLO-30</em> yang dipadukan dengan <em>SRTM 30m</em> untuk menghitung iluminasi matahari komposit pagi (azimuth 85°, elevasi 35°), siang (azimuth 0°, elevasi 75°), dan sore (azimuth 275°, elevasi 35°).</li><li><strong>Evaluasi Termal & Radiasi:</strong> Menghitung fluks radiasi gelombang pendek dan gradien temperatur permukaan air versus cincin daratan penyangga 5 km menggunakan reanalisis iklim mikro.</li><li><strong>Forecasting Deep Learning:</strong> Implementasi jaringan <em>Long Short-Term Memory (LSTM)</em> dan <em>Random Forest Regressor</em> untuk estimasi produksi energi tahunan sistem FPV.</li></ul>
+        <p>Metodologi evaluasi PLTS Terapung (Floating PV) menggabungkan pemrosesan geospasial dan machine learning:</p><ul><li><strong>Delineasi Badan Air Permanen:</strong> Ekstraksi data <code>JRC/GSW1_4/GlobalSurfaceWater</code> dengan ambang batas kebaruan air ≥ 80% pada danau vulkanik.</li><li><strong>Koreksi Bayangan Topografi Kaldera:</strong> Pengolahan Copernicus DEM GLO-30 dengan analisis keterlimpasan sinar (<em>hillshade illumination</em>) multi-azimut jam-jaman.</li><li><strong>Prediksi Generasi Daya Berbasis ML/DL:</strong> Komparasi model Random Forest, SVR, dan Long Short-Term Memory (LSTM) dalam memprediksi produksi energi akibat pengaruh temperatur ambien dan pendinginan air danau.</li></ul>
       </div>
     </section>
 
-    <section class="space-y-4">
-      <h2 class="text-xl font-bold text-white">Output Grafik &amp; Peta (7)</h2>
+    <section id="sec-galeri" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-bold text-white">Output Grafik &amp; Peta (7)</h2>
+        <span class="text-xs text-slate-400">Klik gambar untuk memperbesar &amp; navigasi slide</span>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #01" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">04_analisis_potensi_plts_terapung_danau_talang_auto_01.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">04_analisis_potensi_plts_terapung_danau_talang_auto_01.png</p>
               <p class="text-sm text-slate-200 mt-1">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #01</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_02.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #02" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">04_analisis_potensi_plts_terapung_danau_talang_auto_02.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">04_analisis_potensi_plts_terapung_danau_talang_auto_02.png</p>
               <p class="text-sm text-slate-200 mt-1">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #02</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_03.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #03" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">04_analisis_potensi_plts_terapung_danau_talang_auto_03.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">04_analisis_potensi_plts_terapung_danau_talang_auto_03.png</p>
               <p class="text-sm text-slate-200 mt-1">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #03</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_04.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #04" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">04_analisis_potensi_plts_terapung_danau_talang_auto_04.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">04_analisis_potensi_plts_terapung_danau_talang_auto_04.png</p>
               <p class="text-sm text-slate-200 mt-1">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #04</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_05.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #05" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">04_analisis_potensi_plts_terapung_danau_talang_auto_05.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">04_analisis_potensi_plts_terapung_danau_talang_auto_05.png</p>
               <p class="text-sm text-slate-200 mt-1">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #05</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_06.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #06" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">04_analisis_potensi_plts_terapung_danau_talang_auto_06.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">04_analisis_potensi_plts_terapung_danau_talang_auto_06.png</p>
               <p class="text-sm text-slate-200 mt-1">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #06</p>
             </div>
             
             <div class="webgis-card rounded-xl p-4">
               <img src="../assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_07.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #07" class="asset-thumb mb-3">
-              <p class="text-xs text-sky-400 font-mono">04_analisis_potensi_plts_terapung_danau_talang_auto_07.png</p>
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">04_analisis_potensi_plts_terapung_danau_talang_auto_07.png</p>
               <p class="text-sm text-slate-200 mt-1">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #07</p>
             </div>
             </div>
     </section>
   </main>
 
-  <footer class="border-t border-sky-900/50 py-6 text-center text-xs text-slate-400">
+  <footer class="border-t py-6 text-center text-xs text-slate-400" style="border-color: var(--theme-border);">
     RS_Klimatologi &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
   </footer>
+
+  
+  <!-- Lightbox Modal Interaktif -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 md:p-8">
+    <button id="lightbox-close" type="button" class="lb-btn absolute top-5 right-5" title="Tutup (Esc)">&times;</button>
+    <div class="flex items-center justify-center gap-3 md:gap-6 w-full max-w-6xl">
+      <button id="lightbox-prev" type="button" class="lb-btn shrink-0" title="Sebelumnya (&larr;)">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] max-w-[78vw] rounded-xl border border-white/20 shadow-2xl object-contain bg-slate-950/70">
+      <button id="lightbox-next" type="button" class="lb-btn shrink-0" title="Berikutnya (&rarr;)">&rsaquo;</button>
+    </div>
+    <div class="mt-4 text-center space-y-1">
+      <p id="lightbox-cap" class="text-sm text-slate-200"></p>
+      <p id="lightbox-counter" class="text-xs font-mono text-slate-400"></p>
+    </div>
+  </div>
+
+  <script src="../assets/js/webgis.js"></script>
 </body>
 </html>

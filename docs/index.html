@@ -13,7 +13,7 @@
   <header class="hero-atmosphere">
     <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-4">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-950 text-sky-300 border border-sky-600/60">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold theme-pill">
           Satellite Earth Observation &amp; Climatology WebGIS
         </span>
         <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
@@ -25,6 +25,9 @@
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="#webgis-section" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-lg shadow-sky-950">
             Jelajahi Peta Satelit Esri
+          </a>
+          <a href="#catalog-section" class="px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-sky-700/50 text-sky-200 font-semibold text-sm">
+            Filter &amp; Cari Modul
           </a>
           <a href="https://github.com/rrdaks23/RS_Klimatologi" target="_blank" class="px-5 py-2.5 rounded-xl bg-sky-950/90 hover:bg-sky-900 border border-sky-700/60 text-sky-200 font-semibold text-sm">
             Repository GitHub
@@ -55,18 +58,22 @@
           </defs>
         </svg>
 
-        <div class="grid grid-cols-3 gap-3 w-full">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
           <div class="webgis-card rounded-xl p-3 text-center">
-            <div class="text-[11px] text-sky-300/80">Modul (.ipynb)</div>
+            <div class="text-[11px] text-sky-300/80">Modul</div>
             <div class="text-2xl font-extrabold text-sky-400">4</div>
           </div>
           <div class="webgis-card rounded-xl p-3 text-center">
-            <div class="text-[11px] text-sky-300/80">Titik Kajian</div>
+            <div class="text-[11px] text-sky-300/80">Lokasi</div>
             <div class="text-2xl font-extrabold text-teal-400">4</div>
           </div>
           <div class="webgis-card rounded-xl p-3 text-center">
-            <div class="text-[11px] text-sky-300/80">Grafik &amp; Peta</div>
-            <div class="text-2xl font-extrabold text-amber-400">22</div>
+            <div class="text-[11px] text-sky-300/80">Sensor</div>
+            <div class="text-2xl font-extrabold text-cyan-400">15</div>
+          </div>
+          <div class="webgis-card rounded-xl p-3 text-center">
+            <div class="text-[11px] text-sky-300/80">Output</div>
+            <div class="text-2xl font-extrabold text-amber-400">28</div>
           </div>
         </div>
       </div>
@@ -77,170 +84,192 @@
     <section id="webgis-section" class="space-y-4">
       <div>
         <h2 class="text-2xl font-bold text-white">Peta Satelit Interaktif Wilayah Kajian Klimatologi</h2>
-        <p class="text-sm text-sky-200/70">Basemap default menggunakan <strong>Esri World Imagery (Satelit)</strong>. Gunakan panel kanan atas peta untuk beralih ke Hybrid, Topografi, atau OpenStreetMap.</p>
+        <p class="text-sm text-sky-200/70">Marker berwarna sesuai tema masing-masing proyek. Gunakan panel layer untuk beralih antara Esri Satelit, Hybrid, Topografi, CartoDB Dark, atau OSM.</p>
       </div>
       <div id="webgis-map"></div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
         
-        <button onclick="flyToSite('01_uhi_payakumbuh_2018-2026')" class="text-left p-3.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-800/60 transition">
-          <div class="text-xs text-sky-400 font-semibold">Kota Payakumbuh, Sumatera Barat</div>
-          <div class="text-sm font-bold text-white truncate">Analisis Dinamika Urban Heat Island (UHI) dan Kerapatan Vegetasi Kota Payakumbuh (2018–2026)</div>
-          <div class="text-[11px] font-mono text-sky-200/60 mt-0.5">Lat: -0.229, Lon: 100.632</div>
+        <button type="button" data-slug="01_uhi_payakumbuh_2018-2026" onclick="flyToSite('01_uhi_payakumbuh_2018-2026')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #FF5722 10%, rgba(4,9,22,0.9)); border-color: #FF572244;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #FFD54F;">
+            <span class="truncate">flame Kota Payakumbuh, Sumatera Barat</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #FF5722;"></span>
+          </div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Dinamika Urban Heat Island (UHI) dan Degradasi Vegetasi Kota Payakumbuh (2018–2026)</div>
+          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: -0.225, Lon: 100.631</div>
         </button>
         
-        <button onclick="flyToSite('02_potensi_plts_kalimantan')" class="text-left p-3.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-800/60 transition">
-          <div class="text-xs text-sky-400 font-semibold">Pulau Kalimantan</div>
-          <div class="text-sm font-bold text-white truncate">Pemodelan Spasial dan Estimasi Potensi PLTS Skala Regional Pulau Kalimantan</div>
-          <div class="text-[11px] font-mono text-sky-200/60 mt-0.5">Lat: -1.500, Lon: 114.000</div>
+        <button type="button" data-slug="02_potensi_plts_kalimantan" onclick="flyToSite('02_potensi_plts_kalimantan')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #F59E0B 10%, rgba(4,9,22,0.9)); border-color: #F59E0B44;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #FBBF24;">
+            <span class="truncate">sun Pulau Kalimantan, Indonesia</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #F59E0B;"></span>
+          </div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Studi Kelayakan Geospasial &amp; Tekno-Ekonomi PLTS Skala Utilitas Pulau Kalimantan (Target COD 2030)</div>
+          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: -1.500, Lon: 114.000</div>
         </button>
         
-        <button onclick="flyToSite('03_das_cileungsi')" class="text-left p-3.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-800/60 transition">
-          <div class="text-xs text-sky-400 font-semibold">DAS Cileungsi, Jawa Barat</div>
-          <div class="text-sm font-bold text-white truncate">Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Menggunakan Empirical Quantile Mapping di DAS Cileungsi</div>
-          <div class="text-[11px] font-mono text-sky-200/60 mt-0.5">Lat: -6.503, Lon: 106.945</div>
+        <button type="button" data-slug="03_das_cileungsi" onclick="flyToSite('03_das_cileungsi')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #06B6D4 10%, rgba(4,9,22,0.9)); border-color: #06B6D444;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #38BDF8;">
+            <span class="truncate">cloud-ra Sub-DAS Cileungsi, Jawa Barat</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #06B6D4;"></span>
+          </div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Evaluasi &amp; Interkalibrasi Presipitasi Satelit (CHIRPS &amp; GPM IMERG) di Sub-DAS Cileungsi</div>
+          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: -6.480, Lon: 106.920</div>
         </button>
         
-        <button onclick="flyToSite('04_analisis_potensi_plts_terapung_danau_talang')" class="text-left p-3.5 rounded-xl bg-sky-950/60 hover:bg-sky-900/70 border border-sky-800/60 transition">
-          <div class="text-xs text-sky-400 font-semibold">Danau Talang, Kabupaten Solok, Sumatera Barat</div>
-          <div class="text-sm font-bold text-white truncate">Analisis Tekno-Klimatologis Potensi PLTS Terapung (FPV) Kaldera Danau Talang</div>
-          <div class="text-[11px] font-mono text-sky-200/60 mt-0.5">Lat: -0.976, Lon: 100.703</div>
+        <button type="button" data-slug="04_analisis_potensi_plts_terapung_danau_talang" onclick="flyToSite('04_analisis_potensi_plts_terapung_danau_talang')" class="site-jump-btn text-left p-3.5 rounded-xl border transition hover:-translate-y-0.5" style="background: color-mix(in srgb, #10B981 10%, rgba(4,9,22,0.9)); border-color: #10B98144;">
+          <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color: #34D399;">
+            <span class="truncate">waves Danau Talang, Kabupaten Solok, Sumatera Barat</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: #10B981;"></span>
+          </div>
+          <div class="text-sm font-bold text-white truncate mt-0.5">Studi Potensi Tekno-Ekonomi &amp; Mikroklimat PLTS Terapung (Floating PV) Danau Talang</div>
+          <div class="text-[11px] font-mono text-slate-300/70 mt-0.5">Lat: -1.026, Lon: 100.680</div>
         </button>
         
       </div>
     </section>
 
-    <section class="space-y-6">
+    <section id="catalog-section" class="space-y-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-white">Katalog Riset &amp; Laporan Singkat</h2>
-          <p class="text-sm text-sky-200/70">Filter berdasarkan parameter iklim atau cari judul/sensor satelit.</p>
+          <p class="text-sm text-sky-200/70">Menampilkan <strong id="visible-count" class="text-white">4</strong> dari 4 modul (filter tersinkronisasi dengan peta).</p>
         </div>
-        <input id="module-search" type="text" placeholder="Cari CHIRPS, LST, ERA5, Payakumbuh..." class="px-4 py-2 rounded-xl bg-slate-950 border border-sky-800/60 text-sm text-white focus:outline-none focus:border-sky-400 w-full md:w-72">
+        <div class="flex items-center gap-2">
+          <input id="module-search" type="text" placeholder="Cari CHIRPS, LST, ERA5, Payakumbuh..." class="px-4 py-2 rounded-xl bg-slate-950/90 border border-sky-800/60 text-sm text-white focus:outline-none focus:border-sky-400 w-full md:w-72">
+          <button id="reset-filters-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 shrink-0">
+            Reset
+          </button>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white">Semua Modul</button><button data-filter="Atmosfer &amp; Reanalisis" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 border border-sky-800/60 text-sky-200 hover:bg-sky-900/60">Atmosfer &amp; Reanalisis</button><button data-filter="Presipitasi &amp; Hidrologi" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 border border-sky-800/60 text-sky-200 hover:bg-sky-900/60">Presipitasi &amp; Hidrologi</button><button data-filter="Suhu &amp; Termal (UHI/LST)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 border border-sky-800/60 text-sky-200 hover:bg-sky-900/60">Suhu &amp; Termal (UHI/LST)</button>
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap gap-2"><button type="button" data-filter="ALL" class="cat-filter-btn filter-chip is-active px-3 py-1.5 rounded-lg text-xs font-semibold">Semua Modul</button><button type="button" data-filter="Atmosfer &amp; Reanalisis" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Atmosfer &amp; Reanalisis</button><button type="button" data-filter="Presipitasi &amp; Hidrologi" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Presipitasi &amp; Hidrologi</button><button type="button" data-filter="Suhu &amp; Termal (UHI/LST)" class="cat-filter-btn filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold">Suhu &amp; Termal (UHI/LST)</button></div>
+        <div class="flex flex-wrap gap-1.5"><button type="button" data-sensor="ALL" class="sensor-filter-btn filter-chip is-active px-2.5 py-1 rounded-full text-[11px] font-medium">Semua Sensor</button><button type="button" data-sensor="CHIRPS Daily" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">CHIRPS Daily</button><button type="button" data-sensor="CatBoost Spatial ML" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">CatBoost Spatial ML</button><button type="button" data-sensor="Copernicus DEM GLO-30" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Copernicus DEM GLO-30</button><button type="button" data-sensor="ERA5-Land" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">ERA5-Land</button><button type="button" data-sensor="ERA5-Land Thermal &amp; Irradiance" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">ERA5-Land Thermal &amp; Irradiance</button><button type="button" data-sensor="GPM IMERG V07" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">GPM IMERG V07</button><button type="button" data-sensor="Global Horizontal Irradiance (GHI)" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Global Horizontal Irradiance (GHI)</button><button type="button" data-sensor="Google Earth Engine" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">Google Earth Engine</button><button type="button" data-sensor="JRC Global Surface Water" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">JRC Global Surface Water</button><button type="button" data-sensor="LSTM Deep Learning" class="sensor-filter-btn filter-chip px-2.5 py-1 rounded-full text-[11px] font-medium">LSTM Deep Learning</button></div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Suhu &amp; Termal (UHI/LST)">
+        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="01_uhi_payakumbuh_2018-2026" data-category="Suhu &amp; Termal (UHI/LST)" data-sensors="Sentinel-2 (10m)|Landsat 8/9 (30m)|Google Earth Engine" style="border-top-color: #FF5722;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs text-sky-400 font-semibold mb-2">
-              <span>Suhu &amp; Termal (UHI/LST)</span>
-              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">01_UHI_Payakumbuh_2018-2026.ipynb</span></div>
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #FF572222; color: #FFD54F; border: 1px solid #FF572244;">flame Thermal &amp; UHI Warning</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400 truncate max-w-[140px]">01_UHI_Payakumbuh_2018-2026.ipynb</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white">Analisis Dinamika Urban Heat Island (UHI) dan Kerapatan Vegetasi Kota Payakumbuh (2018–2026)</h3>
-            <p class="text-xs text-teal-300 mt-1">Kota Payakumbuh, Sumatera Barat</p>
-            <p class="text-sm text-slate-300 mt-3">Analisis multitemporal Google Earth Engine mendeteksi kenaikan Land Surface Temperature (LST) Kota Payakumbuh sebesar +2,48 °C antara 2018 dan 2026. Penurunan vegetasi signifikan melanda 3.024,05 Ha wilayah seiring penguatan korelasi negatif antara NDVI dan suhu permukaan menjadi r = -0,5746.</p>
-            <div class="mt-3 p-3 rounded-lg bg-sky-950/50 border border-sky-900/60 text-xs text-sky-100/90">
-              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
-              1. Terjadi lonjakan rata-rata suhu permukaan (LST) dari 31,92 °C pada 2018 menjadi 34,40 °C pada 2026 (+2,48 °C).
-2. Rata-rata kerapatan vegetasi (NDVI 10m) merosot dari 0,5775 menjadi 0,5189 dengan laju degradasi 3.024,05 Ha (40,00% area).
-3. Rasio degradasi terhadap pemulihan vegetasi mencapai lebih dari 2:1, mengindikasikan alih fungsi ruang terbuka hijau yang masif.
-4. Koefisien korelasi Pearson (r) menguat dari -0,4527 ke -0,5746, membuktikan sensitivitas pemanasan perkotaan kian tinggi akibat hilangnya vegetasi.
+            <h3 class="text-lg font-bold text-white mt-2">Dinamika Urban Heat Island (UHI) dan Degradasi Vegetasi Kota Payakumbuh (2018–2026)</h3>
+            <p class="text-xs mt-1 font-medium" style="color: #FFD54F;">Kota Payakumbuh, Sumatera Barat</p>
+            <p class="text-sm text-slate-300 mt-3">Analisis multitemporal Google Earth Engine periode 2018–2026 di Kota Payakumbuh mengidentifikasi penurunan kerapatan vegetasi (NDVI) sebesar -0,0587 yang memicu kenaikan suhu permukaan tanah (LST) sebesar +2,48 °C. Korelasi negatif Pearson antara NDVI dan LST menguat dari -0,4527 menjadi -0,5746, membuktikan amplifikasi fenomena Urban Heat Island akibat konversi 3.024 Ha tutupan hijau.</p>
+            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(3,8,20,0.55); border-color: #FF572233;">
+              <strong class="block mb-1" style="color: #FFD54F;">Laporan Singkat:</strong>
+              1. Rata-rata kerapatan vegetasi (NDVI) mengalami penyusutan dari 0,5775 pada 2018 menjadi 0,5189 pada 2026 (ΔNDVI = -0,0587).
+2. Luas area terdegradasi (ΔNDVI &lt; -0,1) mencapai 3.024,05 Ha (40,00%), melampaui area pemulihan seluas 1.453,81 Ha (19,23%) dengan rasio 2:1.
+3. Rata-rata Land Surface Temperature (LST) meningkat +2,48 °C dari 31,92 °C menjadi 34,40 °C dalam kurun waktu 8 tahun.
+4. Korelasi negatif Pearson menguat (r = -0,4527 menjadi -0,5746; p &lt; 0,05), mengonfirmasi sensitivitas pemanasan mikroklimat yang semakin tinggi terhadap hilangnya tajuk pohon.
+5. Diperlukan moratorium alih fungsi lahan pada 3.082,61 Ha area hijau tersisa serta restorasi vegetasi berkanopi lebar pada titik panas UHI.
             </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Landsat 8/9 LST</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Sentinel-2 MSI</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Google Earth Engine</span></div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #FF57221a; color: #FFD54F; border-color: #FF572244;">Sentinel-2 (10m)</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #FF57221a; color: #FFD54F; border-color: #FF572244;">Landsat 8/9 (30m)</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #FF57221a; color: #FFD54F; border-color: #FF572244;">Google Earth Engine</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-sky-900/50 flex flex-wrap gap-2">
-            <a href="projects/01_uhi_payakumbuh_2018-2026.html" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/01_uhi_payakumbuh_2018-2026.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #FF5722; color: #030916;">
               Buka Laporan &amp; Detail
             </a>
-            <button onclick="flyToSite('01_uhi_payakumbuh_2018-2026')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+            <button type="button" onclick="flyToSite('01_uhi_payakumbuh_2018-2026')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
               Terbang ke Peta
             </button>
-            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-medium border border-slate-700/50">
               Colab
             </a>
           </div>
         </article>
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Atmosfer &amp; Reanalisis">
+        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="02_potensi_plts_kalimantan" data-category="Atmosfer &amp; Reanalisis" data-sensors="Global Horizontal Irradiance (GHI)|PVOUT Specific|VIIRS Nighttime Lights|Copernicus DEM GLO-30|CatBoost Spatial ML" style="border-top-color: #F59E0B;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs text-sky-400 font-semibold mb-2">
-              <span>Atmosfer &amp; Reanalisis</span>
-              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">02_Potensi_PLTS_Kalimantan.ipynb</span></div>
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #F59E0B22; color: #FBBF24; border: 1px solid #F59E0B44;">sun Solar Energy Gold</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400 truncate max-w-[140px]">02_Potensi_PLTS_Kalimantan.ipynb</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white">Pemodelan Spasial dan Estimasi Potensi PLTS Skala Regional Pulau Kalimantan</h3>
-            <p class="text-xs text-teal-300 mt-1">Pulau Kalimantan</p>
-            <p class="text-sm text-slate-300 mt-3">Kajian komprehensif potensi energi surya di Pulau Kalimantan memanfaatkan data reanalisis atmosfer ERA5-Land dan elevasi Copernicus DEM. Model ensemble machine learning dilatih pada 3.000 titik sampel acak untuk memetakan distribusi radiasi matahari permukaan secara presisi.</p>
-            <div class="mt-3 p-3 rounded-lg bg-sky-950/50 border border-sky-900/60 text-xs text-sky-100/90">
-              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
-              1. Memetakan variasi radiasi permukaan global horizontal irradiance (GHI) tahunan di seluruh provinsi Pulau Kalimantan.
-2. Mengintegrasikan variabel meteorologis reanalisis ERA5-Land (suhu 2m, kecepatan angin, kelembapan) dan faktor topografi elevasi/kelerengan.
-3. Mengidentifikasi koridor daratan Kalimantan dengan potensi iradiasi stabil dan temperatur moderat yang optimal bagi efisiensi sel PV surya.
-4. Menyajikan kerangka evaluasi kelayakan tapak berbasis zonasi spasial untuk percepatan dekarbonisasi transisi energi IKN dan sekitarnya.
+            <h3 class="text-lg font-bold text-white mt-2">Studi Kelayakan Geospasial &amp; Tekno-Ekonomi PLTS Skala Utilitas Pulau Kalimantan (Target COD 2030)</h3>
+            <p class="text-xs mt-1 font-medium" style="color: #FBBF24;">Pulau Kalimantan, Indonesia</p>
+            <p class="text-sm text-slate-300 mt-3">Pemodelan Machine Learning CatBoost presisi tinggi (R² = 0,9667) berbasis 1.941 titik sampel di Pulau Kalimantan mengidentifikasi 10 Tapak Prioritas Utilitas PLTS 50 Ha (375 MWp total). Portofolio ini menghasilkan 529,44 GWh/tahun dengan rata-rata LCOE USD 0,0524/kWh dan NPV USD 88,88 Juta pada horizon komersial 2030.</p>
+            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(3,8,20,0.55); border-color: #F59E0B33;">
+              <strong class="block mb-1" style="color: #FBBF24;">Laporan Singkat:</strong>
+              1. Potensi sumber daya surya Kalimantan mencatatkan rata-rata GHI 4,622 kWh/m²/hari dan PVOUT spesifik 3,778 kWh/kWp/hari.
+2. Evaluasi 6 algoritma ML dengan 5-Fold Spatial Group Cross-Validation menetapkan CatBoost sebagai model terbaik (R² = 0,9667; RMSE = 1,0942; MAE = 0,6486).
+3. Klasterisasi K-Means++ (K=4) mengisolasi Zona Prioritas Utama (Klaster 1) seluas 10,77% wilayah yang berkarakteristik datar (lereng 2,61°), dekat jaringan (10,48 km), dan non-hutan.
+4. Pembentukan 10 Tapak Prioritas (masing-masing 50 Ha / 37,5 MWp) menghasilkan LCOE sangat kompetitif dalam rentang USD 0,0486–0,0547/kWh dengan payback period 7,93 tahun.
+5. Tapak_01_50HA (Kalsel-Kaltim) menjadi kandidat flagship utama dengan LCOE terendah USD 0,04858/kWh dan NPV USD 11,90 Juta.
             </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">ERA5-Land Reanalysis</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Copernicus GLO-30 DEM</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Google Earth Engine</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Machine Learning Ensemble</span></div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #F59E0B1a; color: #FBBF24; border-color: #F59E0B44;">Global Horizontal Irradiance (GHI)</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #F59E0B1a; color: #FBBF24; border-color: #F59E0B44;">PVOUT Specific</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #F59E0B1a; color: #FBBF24; border-color: #F59E0B44;">VIIRS Nighttime Lights</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #F59E0B1a; color: #FBBF24; border-color: #F59E0B44;">Copernicus DEM GLO-30</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-sky-900/50 flex flex-wrap gap-2">
-            <a href="projects/02_potensi_plts_kalimantan.html" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/02_potensi_plts_kalimantan.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #F59E0B; color: #030916;">
               Buka Laporan &amp; Detail
             </a>
-            <button onclick="flyToSite('02_potensi_plts_kalimantan')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+            <button type="button" onclick="flyToSite('02_potensi_plts_kalimantan')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
               Terbang ke Peta
             </button>
-            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-medium border border-slate-700/50">
               Colab
             </a>
           </div>
         </article>
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Presipitasi &amp; Hidrologi">
+        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="03_das_cileungsi" data-category="Presipitasi &amp; Hidrologi" data-sensors="CHIRPS Daily|GPM IMERG V07|ERA5-Land|Stasiun Penakar Hujan Lapangan" style="border-top-color: #06B6D4;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs text-sky-400 font-semibold mb-2">
-              <span>Presipitasi &amp; Hidrologi</span>
-              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">03_Das_Cileungsi.ipynb</span></div>
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #06B6D422; color: #38BDF8; border: 1px solid #06B6D444;">cloud-ra Hydrology &amp; Rainfall</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400 truncate max-w-[140px]">03_Das_Cileungsi.ipynb</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white">Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Menggunakan Empirical Quantile Mapping di DAS Cileungsi</h3>
-            <p class="text-xs text-teal-300 mt-1">DAS Cileungsi, Jawa Barat</p>
-            <p class="text-sm text-slate-300 mt-3">Studi hidrometeorologi terapan untuk mengoreksi bias estimasi curah hujan satelit CHIRPS dan GPM IMERG terhadap data observasi penakar hujan stasiun darat di DAS Cileungsi. Metode Empirical Quantile Mapping (EQM) diterapkan guna meningkatkan akurasi masukan model hidrologi DAS rawan banjir.</p>
-            <div class="mt-3 p-3 rounded-lg bg-sky-950/50 border border-sky-900/60 text-xs text-sky-100/90">
-              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
-              1. Menganalisis ketimpangan statistik curah hujan satelit resolusi grid terhadap stasiun observasi darat DAS Cileungsi periode 2019–2025.
-2. Menemukan tendensi underestimasi pada kejadian hujan lebat ekstrem dan overestimasi pada frekuensi hujan ringan oleh produk satelit mentah.
-3. Algoritma Empirical Quantile Mapping (EQM) berhasil memangkas bias sistematik dan menyelaraskan fungsi distribusi kumulatif (CDF).
-4. Menyediakan luaran grid hujan terkoreksi presisi tinggi untuk kalibrasi model hidrologi debit sungai SWAT di wilayah hulu Bekasi–Bogor.
+            <h3 class="text-lg font-bold text-white mt-2">Evaluasi &amp; Interkalibrasi Presipitasi Satelit (CHIRPS &amp; GPM IMERG) di Sub-DAS Cileungsi</h3>
+            <p class="text-xs mt-1 font-medium" style="color: #38BDF8;">Sub-DAS Cileungsi, Jawa Barat</p>
+            <p class="text-sm text-slate-300 mt-3">Studi hidrometeorologi di Sub-DAS Cileungsi menginterkalibrasi produk curah hujan satelit CHIRPS dan GPM IMERG terhadap data stasiun pengamatan lapangan periode 2019–2025. Metode Empirical Quantile Mapping (EQM) diterapkan untuk mengeliminasi bias estimasi hujan ekstrem penopang analisis debit banjir.</p>
+            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(3,8,20,0.55); border-color: #06B6D433;">
+              <strong class="block mb-1" style="color: #38BDF8;">Laporan Singkat:</strong>
+              1. Ekstraksi grid terstruktur DAS Cileungsi (CLG_01 s.d. CLG_N) dari hulu pegunungan hingga hilir kawasan perkotaan.
+2. Evaluasi statistik menunjukkan GPM IMERG V07 memiliki keunggulan resolusi temporal tinggi namun cenderung overestimasi pada hujan intensitas rendah.
+3. CHIRPS Daily menangkap variabilitas spasial musiman dengan akurasi konsisten pada wilayah topografi kompleks hulu DAS.
+4. Penerapan koreksi bias Empirical Quantile Mapping (EQM) berhasil menurunkan root mean square error (RMSE) dan menyelaraskan fungsi distribusi kumulatif (CDF) terhadap data observasi lapangan.
+5. Dataset presipitasi terkalibrasi siap diintegrasikan ke dalam pemodelan hidrologi SWAT untuk kalkulasi debit puncak limpasan permukaan.
             </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">CHIRPS Daily</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">NASA GPM IMERG V07</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">ERA5-Land Hourly/Daily</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Stasiun Hujan Observasi Lapangan</span></div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #06B6D41a; color: #38BDF8; border-color: #06B6D444;">CHIRPS Daily</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #06B6D41a; color: #38BDF8; border-color: #06B6D444;">GPM IMERG V07</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #06B6D41a; color: #38BDF8; border-color: #06B6D444;">ERA5-Land</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #06B6D41a; color: #38BDF8; border-color: #06B6D444;">Stasiun Penakar Hujan Lapangan</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-sky-900/50 flex flex-wrap gap-2">
-            <a href="projects/03_das_cileungsi.html" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/03_das_cileungsi.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #06B6D4; color: #030916;">
               Buka Laporan &amp; Detail
             </a>
-            <button onclick="flyToSite('03_das_cileungsi')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+            <button type="button" onclick="flyToSite('03_das_cileungsi')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
               Terbang ke Peta
             </button>
-            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-medium border border-slate-700/50">
               Colab
             </a>
           </div>
         </article>
         
-        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between" data-category="Atmosfer &amp; Reanalisis">
+        <article class="module-card webgis-card rounded-2xl p-6 flex flex-col justify-between border-t-4" data-slug="04_analisis_potensi_plts_terapung_danau_talang" data-category="Atmosfer &amp; Reanalisis" data-sensors="JRC Global Surface Water|Copernicus DEM GLO-30|ERA5-Land Thermal &amp; Irradiance|LSTM Deep Learning" style="border-top-color: #10B981;">
           <div>
-            <div class="flex items-center justify-between gap-2 text-xs text-sky-400 font-semibold mb-2">
-              <span>Atmosfer &amp; Reanalisis</span>
-              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb</span></div>
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px]" style="background: #10B98122; color: #34D399; border: 1px solid #10B98144;">waves Floating Solar &amp; Lake</span>
+              <div class="flex items-center gap-1.5"><span class="font-mono text-slate-400 truncate max-w-[140px]">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb</span></div>
             </div>
-            <h3 class="text-lg font-bold text-white">Analisis Tekno-Klimatologis Potensi PLTS Terapung (FPV) Kaldera Danau Talang</h3>
-            <p class="text-xs text-teal-300 mt-1">Danau Talang, Kabupaten Solok, Sumatera Barat</p>
-            <p class="text-sm text-slate-300 mt-3">Penelitian kelayakan iklim mikro untuk instalasi Floating Photovoltaic (FPV) di danau kaldera vulkanik Danau Talang. Mengintegrasikan deteksi badan air permanen, simulasi bayangan dinding kaldera terjal, efek pendinginan evaporatif air, serta peramalan deret waktu radiasi matahari.</p>
-            <div class="mt-3 p-3 rounded-lg bg-sky-950/50 border border-sky-900/60 text-xs text-sky-100/90">
-              <strong class="text-amber-400 block mb-1">Laporan Singkat:</strong>
-              1. Memetakan zona air terbuka permanen (occurrence &amp;ge; 80%) Danau Talang menggunakan dataset JRC Global Surface Water untuk stabilitas instalasi FPV.
-2. Menghitung profil pembayangan topografi kaldera menggunakan hillshade multi-sudut Copernicus DEM 30m guna mengukur durasi penyinaran efektif.
-3. Efek pendinginan alami permukaan air danau terbukti menurunkan temperatur kerja modul surya sekitar 2–4 °C dibanding instalasi darat.
-4. Arsitektur jaringan saraf tiruan (LSTM) dan regresi ensemble berhasil memprediksi potensi daya pembangkitan harian dengan tingkat akurasi tinggi.
+            <h3 class="text-lg font-bold text-white mt-2">Studi Potensi Tekno-Ekonomi &amp; Mikroklimat PLTS Terapung (Floating PV) Danau Talang</h3>
+            <p class="text-xs mt-1 font-medium" style="color: #34D399;">Danau Talang, Kabupaten Solok, Sumatera Barat</p>
+            <p class="text-sm text-slate-300 mt-3">Analisis potensi PLTS Terapung di Danau Talang memanfaatkan mask air permanen JRC (occurrence ≥ 80%) dan analisis hillshade 3-waktu untuk memetakan penutupan bayangan tebing kaldera. Pemodelan deep learning LSTM dan Random Forest memprediksi peningkatan efisiensi modul akibat efektivitas cooling effect permukaan danau.</p>
+            <div class="mt-3 p-3 rounded-lg border text-xs text-slate-200/90" style="background: rgba(3,8,20,0.55); border-color: #10B98133;">
+              <strong class="block mb-1" style="color: #34D399;">Laporan Singkat:</strong>
+              1. Delineasi zona air permanen Danau Talang (JRC Water ≥ 80%) menghasilkan area efektif badan air aman tanpa mengganggu zona ekologis sempadan.
+2. Pemodelan hillshade DEM 30m pada posisi matahari pagi (85°), siang (0°), dan sore (275°) mengkuantifikasi penyusutan iradiasi akibat bayangan topografi dinding kaldera Gunung Talang.
+3. Temperatur permukaan air danau yang relatif stabil memberikan gain efisiensi termal (cooling effect) sebesar 3%–5% dibandingkan instalasi darat setempat.
+4. Arsitektur LSTM Deep Learning memberikan performa prediksi deret waktu radiasi matahari harian terbaik untuk estimasi yield energi tahunan FPV.
+5. Hasil studi memberikan rekomendasi layout penempatan array panel surya terapung pada zona radiasi optimal bebas bayangan.
             </div>
-            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Copernicus DEM GLO-30</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">JRC Global Surface Water</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">ERA5-Land Solar Radiation</span><span class="px-2 py-0.5 text-[11px] rounded bg-sky-950 text-sky-300 border border-sky-800/60">Google Earth Engine</span></div>
+            <div class="flex flex-wrap gap-1.5 mt-4"><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10B9811a; color: #34D399; border-color: #10B98144;">JRC Global Surface Water</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10B9811a; color: #34D399; border-color: #10B98144;">Copernicus DEM GLO-30</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10B9811a; color: #34D399; border-color: #10B98144;">ERA5-Land Thermal &amp; Irradiance</span><span class="px-2 py-0.5 text-[11px] rounded border" style="background: #10B9811a; color: #34D399; border-color: #10B98144;">LSTM Deep Learning</span></div>
           </div>
-          <div class="mt-6 pt-4 border-t border-sky-900/50 flex flex-wrap gap-2">
-            <a href="projects/04_analisis_potensi_plts_terapung_danau_talang.html" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+          <div class="mt-6 pt-4 border-t border-slate-700/50 flex flex-wrap gap-2">
+            <a href="projects/04_analisis_potensi_plts_terapung_danau_talang.html" class="px-3 py-1.5 rounded-lg text-xs font-bold transition hover:brightness-110" style="background: #10B981; color: #030916;">
               Buka Laporan &amp; Detail
             </a>
-            <button onclick="flyToSite('04_analisis_potensi_plts_terapung_danau_talang')" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-800 text-teal-200 text-xs font-medium">
+            <button type="button" onclick="flyToSite('04_analisis_potensi_plts_terapung_danau_talang')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-600/50">
               Terbang ke Peta
             </button>
-            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium">
+            <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-medium border border-slate-700/50">
               Colab
             </a>
           </div>
@@ -249,188 +278,287 @@
       </div>
     </section>
 
-    <section class="space-y-6">
+    <section id="gallery-section" class="space-y-6">
       <div>
-        <h2 class="text-2xl font-bold text-white">Galeri Visualisasi &amp; Laporan per Skrip</h2>
-        <p class="text-sm text-sky-200/70">Klik gambar untuk memperbesar. Input manual tersedia di <code>research/outputs/&lt;nama_skrip&gt;/</code>.</p>
+        <h2 class="text-2xl font-bold text-white">Galeri Visualisasi per Proyek</h2>
+        <p class="text-sm text-sky-200/70">Pilih tab proyek di bawah ini untuk melihat output grafik/peta. Klik gambar untuk membuka mode zoom Lightbox.</p>
       </div>
-      <div class="space-y-8">
+      <div class="flex flex-wrap gap-2.5">
         
-        <div class="border-l-4 border-sky-500 pl-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-white">Analisis Dinamika Urban Heat Island (UHI) dan Kerapatan Vegetasi Kota Payakumbuh (2018–2026)</h3>
-            <span class="text-xs font-mono text-sky-300/80">Input: research/outputs/01_uhi_payakumbuh_2018-2026/ &rarr; Web: docs/assets/01_uhi_payakumbuh_2018-2026/</span>
+        <button type="button" data-tab="01_uhi_payakumbuh_2018-2026" class="gallery-tab is-active px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #FF5722;">
+          <span>flame</span>
+          <span>Dinamika Urban Heat Island (UHI) dan Degradasi Vegetasi Kota Payakumbuh (2018–2026)</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">4</span>
+        </button>
+        
+        <button type="button" data-tab="02_potensi_plts_kalimantan" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #F59E0B;">
+          <span>sun</span>
+          <span>Studi Kelayakan Geospasial &amp; Tekno-Ekonomi PLTS Skala Utilitas Pulau Kalimantan (Target COD 2030)</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">14</span>
+        </button>
+        
+        <button type="button" data-tab="03_das_cileungsi" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #06B6D4;">
+          <span>cloud-ra</span>
+          <span>Evaluasi &amp; Interkalibrasi Presipitasi Satelit (CHIRPS &amp; GPM IMERG) di Sub-DAS Cileungsi</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">3</span>
+        </button>
+        
+        <button type="button" data-tab="04_analisis_potensi_plts_terapung_danau_talang" class="gallery-tab  px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2" style="--tab-color: #10B981;">
+          <span>waves</span>
+          <span>Studi Potensi Tekno-Ekonomi &amp; Mikroklimat PLTS Terapung (Floating PV) Danau Talang</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-black/30 font-mono">7</span>
+        </button>
+        
+      </div>
+      <div>
+        
+        <div class="gallery-panel  rounded-2xl p-6 border space-y-4" data-panel="01_uhi_payakumbuh_2018-2026" style="background: color-mix(in srgb, #FF5722 7%, rgba(4,9,22,0.85)); border-color: #FF572244;">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #FFD54F;">flame Thermal &amp; UHI Warning &bull; Kota Payakumbuh, Sumatera Barat</span>
+              <h3 class="text-lg font-bold text-white">Dinamika Urban Heat Island (UHI) dan Degradasi Vegetasi Kota Payakumbuh (2018–2026)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/01_uhi_payakumbuh_2018-2026/</span>
+              <a href="projects/01_uhi_payakumbuh_2018-2026.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #FF5722; color: #030916;">
+                Halaman Penuh &rarr;
+              </a>
+            </div>
           </div>
-          <p class="text-xs text-slate-300 bg-sky-950/40 p-3 rounded-lg border border-sky-900/50">1. Terjadi lonjakan rata-rata suhu permukaan (LST) dari 31,92 °C pada 2018 menjadi 34,40 °C pada 2026 (+2,48 °C).
-2. Rata-rata kerapatan vegetasi (NDVI 10m) merosot dari 0,5775 menjadi 0,5189 dengan laju degradasi 3.024,05 Ha (40,00% area).
-3. Rasio degradasi terhadap pemulihan vegetasi mencapai lebih dari 2:1, mengindikasikan alih fungsi ruang terbuka hijau yang masif.
-4. Koefisien korelasi Pearson (r) menguat dari -0,4527 ke -0,5746, membuktikan sensitivitas pemanasan perkotaan kian tinggi akibat hilangnya vegetasi.</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(3,8,20,0.55); border-color: #FF572233;">1. Rata-rata kerapatan vegetasi (NDVI) mengalami penyusutan dari 0,5775 pada 2018 menjadi 0,5189 pada 2026 (ΔNDVI = -0,0587).
+2. Luas area terdegradasi (ΔNDVI &lt; -0,1) mencapai 3.024,05 Ha (40,00%), melampaui area pemulihan seluas 1.453,81 Ha (19,23%) dengan rasio 2:1.
+3. Rata-rata Land Surface Temperature (LST) meningkat +2,48 °C dari 31,92 °C menjadi 34,40 °C dalam kurun waktu 8 tahun.
+4. Korelasi negatif Pearson menguat (r = -0,4527 menjadi -0,5746; p &lt; 0,05), mengonfirmasi sensitivitas pemanasan mikroklimat yang semakin tinggi terhadap hilangnya tajuk pohon.
+5. Diperlukan moratorium alih fungsi lahan pada 3.082,61 Ha area hijau tersisa serta restorasi vegetasi berkanopi lebar pada titik panas UHI.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_01.png" alt="01_UHI_Payakumbuh_2018-2026 — Output Grafik #01" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">01_uhi_payakumbuh_2018-2026_auto_01.png</div>
+                  <div class="text-xs font-mono" style="color: #FFD54F;">01_uhi_payakumbuh_2018-2026_auto_01.png</div>
                   <div class="text-xs text-slate-300">01_UHI_Payakumbuh_2018-2026 — Output Grafik #01</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_02.png" alt="01_UHI_Payakumbuh_2018-2026 — Output Grafik #02" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">01_uhi_payakumbuh_2018-2026_auto_02.png</div>
+                  <div class="text-xs font-mono" style="color: #FFD54F;">01_uhi_payakumbuh_2018-2026_auto_02.png</div>
                   <div class="text-xs text-slate-300">01_UHI_Payakumbuh_2018-2026 — Output Grafik #02</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_03.png" alt="01_UHI_Payakumbuh_2018-2026 — Output Grafik #03" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">01_uhi_payakumbuh_2018-2026_auto_03.png</div>
+                  <div class="text-xs font-mono" style="color: #FFD54F;">01_uhi_payakumbuh_2018-2026_auto_03.png</div>
                   <div class="text-xs text-slate-300">01_UHI_Payakumbuh_2018-2026 — Output Grafik #03</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_04.png" alt="01_UHI_Payakumbuh_2018-2026 — Output Grafik #04" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">01_uhi_payakumbuh_2018-2026_auto_04.png</div>
+                  <div class="text-xs font-mono" style="color: #FFD54F;">01_uhi_payakumbuh_2018-2026_auto_04.png</div>
                   <div class="text-xs text-slate-300">01_UHI_Payakumbuh_2018-2026 — Output Grafik #04</div>
                 </div>
                 </div>
         </div>
         
-        <div class="border-l-4 border-sky-500 pl-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-white">Pemodelan Spasial dan Estimasi Potensi PLTS Skala Regional Pulau Kalimantan</h3>
-            <span class="text-xs font-mono text-sky-300/80">Input: research/outputs/02_potensi_plts_kalimantan/ &rarr; Web: docs/assets/02_potensi_plts_kalimantan/</span>
+        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="02_potensi_plts_kalimantan" style="background: color-mix(in srgb, #F59E0B 7%, rgba(4,9,22,0.85)); border-color: #F59E0B44;">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #FBBF24;">sun Solar Energy Gold &bull; Pulau Kalimantan, Indonesia</span>
+              <h3 class="text-lg font-bold text-white">Studi Kelayakan Geospasial &amp; Tekno-Ekonomi PLTS Skala Utilitas Pulau Kalimantan (Target COD 2030)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/02_potensi_plts_kalimantan/</span>
+              <a href="projects/02_potensi_plts_kalimantan.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #F59E0B; color: #030916;">
+                Halaman Penuh &rarr;
+              </a>
+            </div>
           </div>
-          <p class="text-xs text-slate-300 bg-sky-950/40 p-3 rounded-lg border border-sky-900/50">1. Memetakan variasi radiasi permukaan global horizontal irradiance (GHI) tahunan di seluruh provinsi Pulau Kalimantan.
-2. Mengintegrasikan variabel meteorologis reanalisis ERA5-Land (suhu 2m, kecepatan angin, kelembapan) dan faktor topografi elevasi/kelerengan.
-3. Mengidentifikasi koridor daratan Kalimantan dengan potensi iradiasi stabil dan temperatur moderat yang optimal bagi efisiensi sel PV surya.
-4. Menyajikan kerangka evaluasi kelayakan tapak berbasis zonasi spasial untuk percepatan dekarbonisasi transisi energi IKN dan sekitarnya.</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(3,8,20,0.55); border-color: #F59E0B33;">1. Potensi sumber daya surya Kalimantan mencatatkan rata-rata GHI 4,622 kWh/m²/hari dan PVOUT spesifik 3,778 kWh/kWp/hari.
+2. Evaluasi 6 algoritma ML dengan 5-Fold Spatial Group Cross-Validation menetapkan CatBoost sebagai model terbaik (R² = 0,9667; RMSE = 1,0942; MAE = 0,6486).
+3. Klasterisasi K-Means++ (K=4) mengisolasi Zona Prioritas Utama (Klaster 1) seluas 10,77% wilayah yang berkarakteristik datar (lereng 2,61°), dekat jaringan (10,48 km), dan non-hutan.
+4. Pembentukan 10 Tapak Prioritas (masing-masing 50 Ha / 37,5 MWp) menghasilkan LCOE sangat kompetitif dalam rentang USD 0,0486–0,0547/kWh dengan payback period 7,93 tahun.
+5. Tapak_01_50HA (Kalsel-Kaltim) menjadi kandidat flagship utama dengan LCOE terendah USD 0,04858/kWh dan NPV USD 11,90 Juta.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_01.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #01" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">02_potensi_plts_kalimantan_auto_01.png</div>
-                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #01</div>
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_01.png" alt="02_Potensi_PLTS_Kalimantan — Visualisasi #01" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_01.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Visualisasi #01</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_02.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #02" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">02_potensi_plts_kalimantan_auto_02.png</div>
-                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #02</div>
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_02.png" alt="02_Potensi_PLTS_Kalimantan — Visualisasi #02" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_02.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Visualisasi #02</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_03.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #03" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">02_potensi_plts_kalimantan_auto_03.png</div>
-                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #03</div>
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_03.png" alt="02_Potensi_PLTS_Kalimantan — Visualisasi #03" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_03.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Visualisasi #03</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_04.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #04" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">02_potensi_plts_kalimantan_auto_04.png</div>
-                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #04</div>
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_04.png" alt="02_Potensi_PLTS_Kalimantan — Visualisasi #04" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_04.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Visualisasi #04</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_05.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #05" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">02_potensi_plts_kalimantan_auto_05.png</div>
-                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #05</div>
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_05.png" alt="02_Potensi_PLTS_Kalimantan — Visualisasi #05" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_05.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Visualisasi #05</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
-                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_06.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #06" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">02_potensi_plts_kalimantan_auto_06.png</div>
-                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #06</div>
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_06.png" alt="02_Potensi_PLTS_Kalimantan — Visualisasi #06" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_06.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Visualisasi #06</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_07.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #07" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">02_potensi_plts_kalimantan_auto_07.png</div>
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_auto_07.png</div>
                   <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #07</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_08.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #08" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">02_potensi_plts_kalimantan_auto_08.png</div>
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_auto_08.png</div>
                   <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #08</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_09.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #09" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_auto_09.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #09</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_10.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #10" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_auto_10.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #10</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_11.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #11" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_auto_11.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #11</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_12.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #12" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_auto_12.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #12</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_13.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #13" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_auto_13.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #13</div>
+                </div>
+                
+                <div class="webgis-card rounded-xl p-3">
+                  <img src="assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_auto_14.png" alt="02_Potensi_PLTS_Kalimantan — Output Grafik #14" class="asset-thumb mb-2">
+                  <div class="text-xs font-mono" style="color: #FBBF24;">02_potensi_plts_kalimantan_auto_14.png</div>
+                  <div class="text-xs text-slate-300">02_Potensi_PLTS_Kalimantan — Output Grafik #14</div>
                 </div>
                 </div>
         </div>
         
-        <div class="border-l-4 border-sky-500 pl-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-white">Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Menggunakan Empirical Quantile Mapping di DAS Cileungsi</h3>
-            <span class="text-xs font-mono text-sky-300/80">Input: research/outputs/03_das_cileungsi/ &rarr; Web: docs/assets/03_das_cileungsi/</span>
+        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="03_das_cileungsi" style="background: color-mix(in srgb, #06B6D4 7%, rgba(4,9,22,0.85)); border-color: #06B6D444;">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #38BDF8;">cloud-ra Hydrology &amp; Rainfall &bull; Sub-DAS Cileungsi, Jawa Barat</span>
+              <h3 class="text-lg font-bold text-white">Evaluasi &amp; Interkalibrasi Presipitasi Satelit (CHIRPS &amp; GPM IMERG) di Sub-DAS Cileungsi</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/03_das_cileungsi/</span>
+              <a href="projects/03_das_cileungsi.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #06B6D4; color: #030916;">
+                Halaman Penuh &rarr;
+              </a>
+            </div>
           </div>
-          <p class="text-xs text-slate-300 bg-sky-950/40 p-3 rounded-lg border border-sky-900/50">1. Menganalisis ketimpangan statistik curah hujan satelit resolusi grid terhadap stasiun observasi darat DAS Cileungsi periode 2019–2025.
-2. Menemukan tendensi underestimasi pada kejadian hujan lebat ekstrem dan overestimasi pada frekuensi hujan ringan oleh produk satelit mentah.
-3. Algoritma Empirical Quantile Mapping (EQM) berhasil memangkas bias sistematik dan menyelaraskan fungsi distribusi kumulatif (CDF).
-4. Menyediakan luaran grid hujan terkoreksi presisi tinggi untuk kalibrasi model hidrologi debit sungai SWAT di wilayah hulu Bekasi–Bogor.</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(3,8,20,0.55); border-color: #06B6D433;">1. Ekstraksi grid terstruktur DAS Cileungsi (CLG_01 s.d. CLG_N) dari hulu pegunungan hingga hilir kawasan perkotaan.
+2. Evaluasi statistik menunjukkan GPM IMERG V07 memiliki keunggulan resolusi temporal tinggi namun cenderung overestimasi pada hujan intensitas rendah.
+3. CHIRPS Daily menangkap variabilitas spasial musiman dengan akurasi konsisten pada wilayah topografi kompleks hulu DAS.
+4. Penerapan koreksi bias Empirical Quantile Mapping (EQM) berhasil menurunkan root mean square error (RMSE) dan menyelaraskan fungsi distribusi kumulatif (CDF) terhadap data observasi lapangan.
+5. Dataset presipitasi terkalibrasi siap diintegrasikan ke dalam pemodelan hidrologi SWAT untuk kalkulasi debit puncak limpasan permukaan.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_01.png" alt="03_Das_Cileungsi — Output Grafik #01" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">03_das_cileungsi_auto_01.png</div>
+                  <div class="text-xs font-mono" style="color: #38BDF8;">03_das_cileungsi_auto_01.png</div>
                   <div class="text-xs text-slate-300">03_Das_Cileungsi — Output Grafik #01</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_02.png" alt="03_Das_Cileungsi — Output Grafik #02" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">03_das_cileungsi_auto_02.png</div>
+                  <div class="text-xs font-mono" style="color: #38BDF8;">03_das_cileungsi_auto_02.png</div>
                   <div class="text-xs text-slate-300">03_Das_Cileungsi — Output Grafik #02</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/03_das_cileungsi/03_das_cileungsi_auto_03.png" alt="03_Das_Cileungsi — Output Grafik #03" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">03_das_cileungsi_auto_03.png</div>
+                  <div class="text-xs font-mono" style="color: #38BDF8;">03_das_cileungsi_auto_03.png</div>
                   <div class="text-xs text-slate-300">03_Das_Cileungsi — Output Grafik #03</div>
                 </div>
                 </div>
         </div>
         
-        <div class="border-l-4 border-sky-500 pl-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg font-bold text-white">Analisis Tekno-Klimatologis Potensi PLTS Terapung (FPV) Kaldera Danau Talang</h3>
-            <span class="text-xs font-mono text-sky-300/80">Input: research/outputs/04_analisis_potensi_plts_terapung_danau_talang/ &rarr; Web: docs/assets/04_analisis_potensi_plts_terapung_danau_talang/</span>
+        <div class="gallery-panel hidden rounded-2xl p-6 border space-y-4" data-panel="04_analisis_potensi_plts_terapung_danau_talang" style="background: color-mix(in srgb, #10B981 7%, rgba(4,9,22,0.85)); border-color: #10B98144;">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider" style="color: #34D399;">waves Floating Solar &amp; Lake &bull; Danau Talang, Kabupaten Solok, Sumatera Barat</span>
+              <h3 class="text-lg font-bold text-white">Studi Potensi Tekno-Ekonomi &amp; Mikroklimat PLTS Terapung (Floating PV) Danau Talang</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline text-xs font-mono text-slate-400">Input: research/outputs/04_analisis_potensi_plts_terapung_danau_talang/</span>
+              <a href="projects/04_analisis_potensi_plts_terapung_danau_talang.html" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background: #10B981; color: #030916;">
+                Halaman Penuh &rarr;
+              </a>
+            </div>
           </div>
-          <p class="text-xs text-slate-300 bg-sky-950/40 p-3 rounded-lg border border-sky-900/50">1. Memetakan zona air terbuka permanen (occurrence &amp;ge; 80%) Danau Talang menggunakan dataset JRC Global Surface Water untuk stabilitas instalasi FPV.
-2. Menghitung profil pembayangan topografi kaldera menggunakan hillshade multi-sudut Copernicus DEM 30m guna mengukur durasi penyinaran efektif.
-3. Efek pendinginan alami permukaan air danau terbukti menurunkan temperatur kerja modul surya sekitar 2–4 °C dibanding instalasi darat.
-4. Arsitektur jaringan saraf tiruan (LSTM) dan regresi ensemble berhasil memprediksi potensi daya pembangkitan harian dengan tingkat akurasi tinggi.</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <p class="text-xs text-slate-200/90 p-3 rounded-lg border" style="background: rgba(3,8,20,0.55); border-color: #10B98133;">1. Delineasi zona air permanen Danau Talang (JRC Water ≥ 80%) menghasilkan area efektif badan air aman tanpa mengganggu zona ekologis sempadan.
+2. Pemodelan hillshade DEM 30m pada posisi matahari pagi (85°), siang (0°), dan sore (275°) mengkuantifikasi penyusutan iradiasi akibat bayangan topografi dinding kaldera Gunung Talang.
+3. Temperatur permukaan air danau yang relatif stabil memberikan gain efisiensi termal (cooling effect) sebesar 3%–5% dibandingkan instalasi darat setempat.
+4. Arsitektur LSTM Deep Learning memberikan performa prediksi deret waktu radiasi matahari harian terbaik untuk estimasi yield energi tahunan FPV.
+5. Hasil studi memberikan rekomendasi layout penempatan array panel surya terapung pada zona radiasi optimal bebas bayangan.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #01" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_01.png</div>
+                  <div class="text-xs font-mono" style="color: #34D399;">04_analisis_potensi_plts_terapung_danau_talang_auto_01.png</div>
                   <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #01</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_02.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #02" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_02.png</div>
+                  <div class="text-xs font-mono" style="color: #34D399;">04_analisis_potensi_plts_terapung_danau_talang_auto_02.png</div>
                   <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #02</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_03.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #03" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_03.png</div>
+                  <div class="text-xs font-mono" style="color: #34D399;">04_analisis_potensi_plts_terapung_danau_talang_auto_03.png</div>
                   <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #03</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_04.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #04" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_04.png</div>
+                  <div class="text-xs font-mono" style="color: #34D399;">04_analisis_potensi_plts_terapung_danau_talang_auto_04.png</div>
                   <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #04</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_05.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #05" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_05.png</div>
+                  <div class="text-xs font-mono" style="color: #34D399;">04_analisis_potensi_plts_terapung_danau_talang_auto_05.png</div>
                   <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #05</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_06.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #06" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_06.png</div>
+                  <div class="text-xs font-mono" style="color: #34D399;">04_analisis_potensi_plts_terapung_danau_talang_auto_06.png</div>
                   <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #06</div>
                 </div>
                 
                 <div class="webgis-card rounded-xl p-3">
                   <img src="assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_07.png" alt="04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #07" class="asset-thumb mb-2">
-                  <div class="text-xs font-mono text-sky-400">04_analisis_potensi_plts_terapung_danau_talang_auto_07.png</div>
+                  <div class="text-xs font-mono" style="color: #34D399;">04_analisis_potensi_plts_terapung_danau_talang_auto_07.png</div>
                   <div class="text-xs text-slate-300">04_Analisis_Potensi_PLTS_Terapung_Danau_Talang — Output Grafik #07</div>
                 </div>
                 </div>
@@ -444,16 +572,26 @@
     RS_Klimatologi &bull; WebGIS Klimatologi &amp; Otomasi AI oleh Harun Al Rasyid (@rrdaks23)
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 cursor-zoom-out">
-    <img id="lightbox-img" src="" alt="" class="max-h-[82vh] max-w-[92vw] rounded-lg border border-sky-500/50 shadow-2xl">
-    <p id="lightbox-cap" class="text-sm text-sky-200 mt-3"></p>
+  
+  <!-- Lightbox Modal Interaktif -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 md:p-8">
+    <button id="lightbox-close" type="button" class="lb-btn absolute top-5 right-5" title="Tutup (Esc)">&times;</button>
+    <div class="flex items-center justify-center gap-3 md:gap-6 w-full max-w-6xl">
+      <button id="lightbox-prev" type="button" class="lb-btn shrink-0" title="Sebelumnya (&larr;)">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] max-w-[78vw] rounded-xl border border-white/20 shadow-2xl object-contain bg-slate-950/70">
+      <button id="lightbox-next" type="button" class="lb-btn shrink-0" title="Berikutnya (&rarr;)">&rsaquo;</button>
+    </div>
+    <div class="mt-4 text-center space-y-1">
+      <p id="lightbox-cap" class="text-sm text-slate-200"></p>
+      <p id="lightbox-counter" class="text-xs font-mono text-slate-400"></p>
+    </div>
   </div>
+
 
   <script>
     window.MAP_CENTER = [-2.2, 116.5];
     window.MAP_ZOOM = 5;
-    window.STUDY_SITES = [{"slug": "01_uhi_payakumbuh_2018-2026", "title": "Analisis Dinamika Urban Heat Island (UHI) dan Kerapatan Vegetasi Kota Payakumbuh (2018–2026)", "location_name": "Kota Payakumbuh, Sumatera Barat", "lat": -0.2289, "lon": 100.6318, "summary": "Analisis multitemporal Google Earth Engine mendeteksi kenaikan Land Surface Temperature (LST) Kota Payakumbuh sebesar +2,48 °C antara 2018 dan 2026. Penurunan vegetasi signifikan melanda 3.024,05 Ha wilayah seiring penguatan korelasi negatif antara NDVI dan suhu permukaan menjadi r = -0,5746.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb"}, {"slug": "02_potensi_plts_kalimantan", "title": "Pemodelan Spasial dan Estimasi Potensi PLTS Skala Regional Pulau Kalimantan", "location_name": "Pulau Kalimantan", "lat": -1.5, "lon": 114.0, "summary": "Kajian komprehensif potensi energi surya di Pulau Kalimantan memanfaatkan data reanalisis atmosfer ERA5-Land dan elevasi Copernicus DEM. Model ensemble machine learning dilatih pada 3.000 titik sampel acak untuk memetakan distribusi radiasi matahari permukaan secara presisi.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb"}, {"slug": "03_das_cileungsi", "title": "Koreksi Bias Presipitasi Satelit (CHIRPS & IMERG) Menggunakan Empirical Quantile Mapping di DAS Cileungsi", "location_name": "DAS Cileungsi, Jawa Barat", "lat": -6.5025, "lon": 106.9453, "summary": "Studi hidrometeorologi terapan untuk mengoreksi bias estimasi curah hujan satelit CHIRPS dan GPM IMERG terhadap data observasi penakar hujan stasiun darat di DAS Cileungsi. Metode Empirical Quantile Mapping (EQM) diterapkan guna meningkatkan akurasi masukan model hidrologi DAS rawan banjir.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb"}, {"slug": "04_analisis_potensi_plts_terapung_danau_talang", "title": "Analisis Tekno-Klimatologis Potensi PLTS Terapung (FPV) Kaldera Danau Talang", "location_name": "Danau Talang, Kabupaten Solok, Sumatera Barat", "lat": -0.9756, "lon": 100.7028, "summary": "Penelitian kelayakan iklim mikro untuk instalasi Floating Photovoltaic (FPV) di danau kaldera vulkanik Danau Talang. Mengintegrasikan deteksi badan air permanen, simulasi bayangan dinding kaldera terjal, efek pendinginan evaporatif air, serta peramalan deret waktu radiasi matahari.", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb"}];
+    window.STUDY_SITES = [{"slug": "01_uhi_payakumbuh_2018-2026", "title": "Dinamika Urban Heat Island (UHI) dan Degradasi Vegetasi Kota Payakumbuh (2018–2026)", "location_name": "Kota Payakumbuh, Sumatera Barat", "category": "Suhu & Termal (UHI/LST)", "sensors": ["Sentinel-2 (10m)", "Landsat 8/9 (30m)", "Google Earth Engine"], "lat": -0.2246, "lon": 100.6314, "summary": "Analisis multitemporal Google Earth Engine periode 2018–2026 di Kota Payakumbuh mengidentifikasi penurunan kerapatan vegetasi (NDVI) sebesar -0,0587 yang memicu kenaikan suhu permukaan tanah (LST) sebesar +2,48 °C. Korelasi negatif Pearson antara NDVI dan LST menguat dari -0,4527 menjadi -0,5746, membuktikan amplifikasi fenomena Urban Heat Island akibat konversi 3.024 Ha tutupan hijau.", "theme": {"key": "uhi_thermal", "label": "Thermal & UHI Warning", "icon": "flame", "primary": "#FF5722", "secondary": "#FF8F00", "accent": "#FFD54F", "bg_dark": "#1A0C08", "bg_card": "rgba(38, 20, 16, 0.88)", "border": "rgba(255, 87, 34, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(26, 12, 8, 0.96) 0%, rgba(255, 87, 34, 0.22) 55%, rgba(255, 143, 0, 0.2) 100%)", "badge_bg": "rgba(255, 87, 34, 0.16)", "badge_text": "#FFD54F"}, "thumb": "assets/01_uhi_payakumbuh_2018-2026/01_uhi_payakumbuh_2018-2026_auto_01.png", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb"}, {"slug": "02_potensi_plts_kalimantan", "title": "Studi Kelayakan Geospasial & Tekno-Ekonomi PLTS Skala Utilitas Pulau Kalimantan (Target COD 2030)", "location_name": "Pulau Kalimantan, Indonesia", "category": "Atmosfer & Reanalisis", "sensors": ["Global Horizontal Irradiance (GHI)", "PVOUT Specific", "VIIRS Nighttime Lights", "Copernicus DEM GLO-30", "CatBoost Spatial ML"], "lat": -1.5, "lon": 114.0, "summary": "Pemodelan Machine Learning CatBoost presisi tinggi (R² = 0,9667) berbasis 1.941 titik sampel di Pulau Kalimantan mengidentifikasi 10 Tapak Prioritas Utilitas PLTS 50 Ha (375 MWp total). Portofolio ini menghasilkan 529,44 GWh/tahun dengan rata-rata LCOE USD 0,0524/kWh dan NPV USD 88,88 Juta pada horizon komersial 2030.", "theme": {"key": "solar_gold", "label": "Solar Energy Gold", "icon": "sun", "primary": "#F59E0B", "secondary": "#D97706", "accent": "#FBBF24", "bg_dark": "#17120A", "bg_card": "rgba(36, 28, 16, 0.88)", "border": "rgba(245, 158, 11, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(23, 18, 10, 0.96) 0%, rgba(245, 158, 11, 0.22) 55%, rgba(217, 119, 6, 0.2) 100%)", "badge_bg": "rgba(245, 158, 11, 0.16)", "badge_text": "#FBBF24"}, "thumb": "assets/02_potensi_plts_kalimantan/02_potensi_plts_kalimantan_01.png", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb"}, {"slug": "03_das_cileungsi", "title": "Evaluasi & Interkalibrasi Presipitasi Satelit (CHIRPS & GPM IMERG) di Sub-DAS Cileungsi", "location_name": "Sub-DAS Cileungsi, Jawa Barat", "category": "Presipitasi & Hidrologi", "sensors": ["CHIRPS Daily", "GPM IMERG V07", "ERA5-Land", "Stasiun Penakar Hujan Lapangan"], "lat": -6.48, "lon": 106.92, "summary": "Studi hidrometeorologi di Sub-DAS Cileungsi menginterkalibrasi produk curah hujan satelit CHIRPS dan GPM IMERG terhadap data stasiun pengamatan lapangan periode 2019–2025. Metode Empirical Quantile Mapping (EQM) diterapkan untuk mengeliminasi bias estimasi hujan ekstrem penopang analisis debit banjir.", "theme": {"key": "hydro_cyan", "label": "Hydrology & Rainfall", "icon": "cloud-ra", "primary": "#06B6D4", "secondary": "#0284C7", "accent": "#38BDF8", "bg_dark": "#091E28", "bg_card": "rgba(16, 44, 58, 0.88)", "border": "rgba(6, 182, 212, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(9, 30, 40, 0.96) 0%, rgba(6, 182, 212, 0.22) 55%, rgba(2, 132, 199, 0.2) 100%)", "badge_bg": "rgba(6, 182, 212, 0.16)", "badge_text": "#38BDF8"}, "thumb": "assets/03_das_cileungsi/03_das_cileungsi_auto_01.png", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb"}, {"slug": "04_analisis_potensi_plts_terapung_danau_talang", "title": "Studi Potensi Tekno-Ekonomi & Mikroklimat PLTS Terapung (Floating PV) Danau Talang", "location_name": "Danau Talang, Kabupaten Solok, Sumatera Barat", "category": "Atmosfer & Reanalisis", "sensors": ["JRC Global Surface Water", "Copernicus DEM GLO-30", "ERA5-Land Thermal & Irradiance", "LSTM Deep Learning"], "lat": -1.0264, "lon": 100.6798, "summary": "Analisis potensi PLTS Terapung di Danau Talang memanfaatkan mask air permanen JRC (occurrence ≥ 80%) dan analisis hillshade 3-waktu untuk memetakan penutupan bayangan tebing kaldera. Pemodelan deep learning LSTM dan Random Forest memprediksi peningkatan efisiensi modul akibat efektivitas cooling effect permukaan danau.", "theme": {"key": "floating_solar", "label": "Floating Solar & Lake", "icon": "waves", "primary": "#10B981", "secondary": "#0EA5E9", "accent": "#34D399", "bg_dark": "#081C1D", "bg_card": "rgba(17, 46, 48, 0.88)", "border": "rgba(16, 185, 129, 0.36)", "hero_gradient": "linear-gradient(135deg, rgba(8, 28, 29, 0.96) 0%, rgba(16, 185, 129, 0.22) 55%, rgba(14, 165, 233, 0.2) 100%)", "badge_bg": "rgba(16, 185, 129, 0.16)", "badge_text": "#34D399"}, "thumb": "assets/04_analisis_potensi_plts_terapung_danau_talang/04_analisis_potensi_plts_terapung_danau_talang_auto_01.png", "is_fallback": false, "colab_url": "https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb"}];
   </script>
   <script src="assets/js/webgis.js"></script>
 </body>
