@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis Dynamics Urban Heat Island (UHI) Kota Payakumbuh 2018-2026 — RS_Klimatologi</title>
+  <title>Analisis Dinamika Urban Heat Island (UHI) dan Kerapatan Vegetasi Kota Payakumbuh (2018–2026) — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -23,11 +23,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
         <span>Suhu &amp; Termal (UHI/LST)</span>
         <span>&bull;</span>
-        <span>Kota Payakumbuh, Sumatera Barat (-0.2246, 100.6316)</span>
+        <span>Kota Payakumbuh, Sumatera Barat (-0.2289, 100.6318)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Dynamics Urban Heat Island (UHI) Kota Payakumbuh 2018-2026</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Kajian spasio-temporal fenomena Urban Heat Island (UHI) dan Land Surface Temperature (LST) di Kota Payakumbuh periode 2018-2026. Modul mengintegrasikan citra termal Landsat 8/9 (30m) dengan resolusi tinggi Sentinel-2 (10m) untuk kuantifikasi dinamika vegetasi dan peningkatan suhu mikro per kawasan.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Landsat 8/9 LST</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Sentinel-2 NDVI</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Analisis Dinamika Urban Heat Island (UHI) dan Kerapatan Vegetasi Kota Payakumbuh (2018–2026)</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Analisis multitemporal Google Earth Engine mendeteksi kenaikan Land Surface Temperature (LST) Kota Payakumbuh sebesar +2,48 °C antara 2018 dan 2026. Penurunan vegetasi signifikan melanda 3.024,05 Ha wilayah seiring penguatan korelasi negatif antara NDVI dan suhu permukaan menjadi r = -0,5746.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Landsat 8/9 LST</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
         <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,15 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- Ekstraksi Land Surface Temperature (LST) menggunakan band termal ST_B10 Landsat 8/9 dengan koreksi emisivitas permukaan berbasis NDVI Sentinel-2.
-- Analisis korelasi Pearson menunjukkan hubungan invers yang kuat antara kerapatan vegetasi (NDVI) dan suhu permukaan tanah di wilayah perkotaan Payakumbuh.
-- Kuantifikasi perubahan luas area mengalami pergeseran zona suhu sedang ke suhu tinggi seiring ekspansi pemukiman dan lahan terbangun.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Terjadi lonjakan rata-rata suhu permukaan (LST) dari 31,92 °C pada 2018 menjadi 34,40 °C pada 2026 (+2,48 °C).
+2. Rata-rata kerapatan vegetasi (NDVI 10m) merosot dari 0,5775 menjadi 0,5189 dengan laju degradasi 3.024,05 Ha (40,00% area).
+3. Rasio degradasi terhadap pemulihan vegetasi mencapai lebih dari 2:1, mengindikasikan alih fungsi ruang terbuka hijau yang masif.
+4. Koefisien korelasi Pearson (r) menguat dari -0,4527 ke -0,5746, membuktikan sensitivitas pemanasan perkotaan kian tinggi akibat hilangnya vegetasi.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Metodologi riset ini memanfaatkan pemrosesan awan <strong>Google Earth Engine (GEE)</strong> dengan tahapan utama:</p><ul><li><strong>Cloud Masking &amp; Compositing:</strong> Penggunaan algoritma <code>QA60</code> untuk Sentinel-2 SR dan <code>QA_PIXEL</code> untuk Landsat 8/9 Collection 2 Level-2.</li><li><strong>Kalkulasi NDVI:</strong> Ekstraksi vegetasi resolusi 10m dari rasio kanal B8 (NIR) dan B4 (Red) Sentinel-2.</li><li><strong>Ekstraksi LST Celcius:</strong> Konversi Radiansi Band 10 Landsat 8/9 menjadi suhu permukaan dalam skala Celsius (<code>ST_B10 * 0.00341802 + 149.0 - 273.15</code>).</li><li><strong>Change Detection:</strong> Analisis selisih spasial (2026 vs 2018) dan kuantifikasi statistik wilayah menggunakan <code>ee.Reducer.mean()</code>.</li></ul>
+        <p>Penelitian memanfaatkan komputasi awan <strong>Google Earth Engine (GEE)</strong> dengan memadukan citra <strong>Sentinel-2 Level-2A (10 m)</strong> untuk ekstraksi indeks vegetasi (NDVI) dan <strong>Landsat 8/9 Collection 2 Tier 1 Level-2 (30 m)</strong> band inframerah termal (ST_B10) untuk kalkulasi Land Surface Temperature (LST).</p><ul><li><strong>Cloud Masking:</strong> Menerapkan masking bitwise QA60 pada Sentinel-2 dan QA_PIXEL pada Landsat untuk mengeliminasi gangguan awan dan bayangan awan secara piksel-level.</li><li><strong>Perhitungan Biofisik:</strong> NDVI dihitung menggunakan rasio inframerah dekat dan merah (B8 - B4)/(B8 + B4). LST dikonversi dari radiansi termal piksel ke skala Kelvin dan Celcius menggunakan koefisien kalibrasi resmi USGS.</li><li><strong>Statistika Multitemporal:</strong> Analisis selisih bivariat (&Delta;NDVI dan &Delta;LST), kuantifikasi perubahan luas tutupan berbasis ambang batas (degradasi &Delta; < -0,1; stabil -0,1 s.d. 0,1; pemulihan &Delta; > 0,1), serta uji signifikansi korelasi Pearson.</li></ul>
       </div>
     </section>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemetaan &amp; Pemodelan Machine Learning Potensi PLTS Pulau Kalimantan — RS_Klimatologi</title>
+  <title>Pemodelan Spasial dan Estimasi Potensi PLTS Skala Regional Pulau Kalimantan — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -23,11 +23,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
         <span>Atmosfer &amp; Reanalisis</span>
         <span>&bull;</span>
-        <span>Pulau Kalimantan, Indonesia (-1.5000, 114.0000)</span>
+        <span>Pulau Kalimantan (-1.5000, 114.0000)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemetaan &amp; Pemodelan Machine Learning Potensi PLTS Pulau Kalimantan</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Analisis spasial kelayakan dan estimasi potensi pembangkit listrik tenaga surya (PLTS) skala besar di seluruh daratan Kalimantan. Studi menerapkan pendekatan multi-kriteria geospasial serta pemodelan Machine Learning (XGBoost, LightGBM, CatBoost) pada 3.000 titik sampel presisi tinggi.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">GPM IMERG</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">MODIS</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Pemodelan Spasial dan Estimasi Potensi PLTS Skala Regional Pulau Kalimantan</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Kajian komprehensif potensi energi surya di Pulau Kalimantan memanfaatkan data reanalisis atmosfer ERA5-Land dan elevasi Copernicus DEM. Model ensemble machine learning dilatih pada 3.000 titik sampel acak untuk memetakan distribusi radiasi matahari permukaan secara presisi.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land Reanalysis</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Copernicus GLO-30 DEM</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Machine Learning Ensemble</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
         <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/02_Potensi_PLTS_Kalimantan.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,15 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- Pembangkitan 3.000 titik sampel acak tersaring secara server-side pada poligon presisi penuh batas daratan Kalimantan tanpa simplifikasi geometri.
-- Integrasi variabel radiasi matahari global (GHI), suhu udara, tutupan awan, curah hujan, elevasi, dan kemiringan lereng dari ERA5-Land dan DEM.
-- Evaluasi performa model Machine Learning menunjukkan akurasi tinggi dalam memprediksi zona efisiensi potensi energi surya harian dan bulanan.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Memetakan variasi radiasi permukaan global horizontal irradiance (GHI) tahunan di seluruh provinsi Pulau Kalimantan.
+2. Mengintegrasikan variabel meteorologis reanalisis ERA5-Land (suhu 2m, kecepatan angin, kelembapan) dan faktor topografi elevasi/kelerengan.
+3. Mengidentifikasi koridor daratan Kalimantan dengan potensi iradiasi stabil dan temperatur moderat yang optimal bagi efisiensi sel PV surya.
+4. Menyajikan kerangka evaluasi kelayakan tapak berbasis zonasi spasial untuk percepatan dekarbonisasi transisi energi IKN dan sekitarnya.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Modul ini menerapkan alur analisis kuantitatif geospasial modern:</p><ul><li><strong>Server-Side Sampling:</strong> Ekstraksi titik acak daratan menggunakan <code>ee.FeatureCollection.randomPoints()</code> dipadukan dengan batas administratif presisi GEE Asset.</li><li><strong>Multi-Sensor Data Retrieval:</strong> Pengambilan deret waktu atmosferik (GHI, temperatur, tutupan awan) dari ERA5-Land reanalysis.</li><li><strong>Machine Learning Ensembles:</strong> Pelatihan model regresi spasial membandingkan XGBoost, LightGBM, dan CatBoost beserta interpretabilitas fitur berbasis SHAP (SHapley Additive exPlanations).</li><li><strong>WebGIS Export:</strong> Visualisasi peta interaktif multi-layer berbasis Folium/Geemap.</li></ul>
+        <p>Metodologi memadukan komputasi geospasial server-side <strong>Google Earth Engine</strong> dengan algoritma pembelajaran mesin tingkat lanjut (<strong>XGBoost, LightGBM, CatBoost</strong>):</p><ul><li><strong>Sampling Multivariat:</strong> Pembangkitan 3.000 titik sampel acak berbobot spasial di seluruh daratan Kalimantan dengan batas administratif beresolusi penuh.</li><li><strong>Ekstraksi Fitur Atmosfer:</strong> Mengambil time series radiasi gelombang pendek surya, temperatur 2 meter, kelembapan, dan kecepatan angin dari dataset reanalisis <em>ECMWF ERA5-Land</em>.</li><li><strong>Penyesuaian Topografis:</strong> Menggabungkan elevasi dan kelerengan dari <em>Copernicus DEM GLO-30</em> untuk mengkoreksi potensi bayangan medan perbukitan.</li><li><strong>Pemodelan Prediktif:</strong> Pelatihan model regresi ensemble dengan validasi silang (cross-validation) dan analisis interpretabilitas fitur SHAP.</li></ul>
       </div>
     </section>
 

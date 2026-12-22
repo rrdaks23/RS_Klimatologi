@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evaluasi &amp; Koreksi Bias Presipitasi Satelit CHIRPS &amp; IMERG di DAS Cileungsi — RS_Klimatologi</title>
+  <title>Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Menggunakan Empirical Quantile Mapping di DAS Cileungsi — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -23,11 +23,11 @@
       <div class="flex flex-wrap items-center gap-3 text-xs text-sky-400 font-semibold uppercase tracking-wider mb-2">
         <span>Presipitasi &amp; Hidrologi</span>
         <span>&bull;</span>
-        <span>DAS Cileungsi, Jawa Barat (-6.4950, 106.9400)</span>
+        <span>DAS Cileungsi, Jawa Barat (-6.5025, 106.9453)</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white">Evaluasi &amp; Koreksi Bias Presipitasi Satelit CHIRPS &amp; IMERG di DAS Cileungsi</h1>
-      <p class="text-slate-300 mt-3 leading-relaxed">Kajian kuisional hidrometeorologi untuk validasi dan koreksi bias data curah hujan satelit (CHIRPS &amp; GPM IMERG) terhadap observasi stasiun lapangan di Sub-DAS Cileungsi. Menggunakan metode empirical quantile mapping (EQM) pada deret grid spasial hulu hingga hilir.</p>
-      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">CHIRPS</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">GPM IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Stasiun BMKG / Lapangan</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Google Earth Engine</span></div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white">Koreksi Bias Presipitasi Satelit (CHIRPS &amp; IMERG) Menggunakan Empirical Quantile Mapping di DAS Cileungsi</h1>
+      <p class="text-slate-300 mt-3 leading-relaxed">Studi hidrometeorologi terapan untuk mengoreksi bias estimasi curah hujan satelit CHIRPS dan GPM IMERG terhadap data observasi penakar hujan stasiun darat di DAS Cileungsi. Metode Empirical Quantile Mapping (EQM) diterapkan guna meningkatkan akurasi masukan model hidrologi DAS rawan banjir.</p>
+      <div class="flex flex-wrap gap-2 mt-5"><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">CHIRPS Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">NASA GPM IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">ERA5-Land Hourly/Daily</span><span class="px-2.5 py-1 text-xs rounded-full bg-sky-950 text-sky-300 border border-sky-700/50">Stasiun Hujan Observasi Lapangan</span></div>
       <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-sky-900/50">
         <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
           Lihat Kode di GitHub
@@ -40,15 +40,16 @@
 
     <section class="webgis-card rounded-2xl p-8 border-l-4 border-amber-500">
       <h2 class="text-xl font-bold text-amber-400 mb-3">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">- Ekstraksi data harian CHIRPS dan GPM IMERG V07 periode 2019-2025 pada titik-titik grid spasial DAS Cileungsi dari hulu hingga hilir.
-- Evaluasi statistik komparatif mengukur tingkat skewness, uji Kolmogorov-Smirnov, RMSE, dan koefisien korelasi terhadap stasiun pengamatan lokal.
-- Koreksi bias berulang berhasil meningkatkan akurasi estimasi volume presipitasi harian yang krusial untuk pemodelan debit banjir DAS Cileungsi.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">1. Menganalisis ketimpangan statistik curah hujan satelit resolusi grid terhadap stasiun observasi darat DAS Cileungsi periode 2019–2025.
+2. Menemukan tendensi underestimasi pada kejadian hujan lebat ekstrem dan overestimasi pada frekuensi hujan ringan oleh produk satelit mentah.
+3. Algoritma Empirical Quantile Mapping (EQM) berhasil memangkas bias sistematik dan menyelaraskan fungsi distribusi kumulatif (CDF).
+4. Menyediakan luaran grid hujan terkoreksi presisi tinggi untuk kalibrasi model hidrologi debit sungai SWAT di wilayah hulu Bekasi–Bogor.</p>
     </section>
 
     <section class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold text-sky-400 mb-4">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-300 space-y-3 leading-relaxed">
-        <p>Metodologi hidrologi komputasional mencakup langkah-langkah terstruktur berikut:</p><ul><li><strong>Spatial Grid Generation:</strong> Pembuatan titik grid teratur <code>coveringGrid()</code> pada poligon Sub-DAS Cileungsi yang diurutkan dari hulu (selatan) ke hilir (utara).</li><li><strong>Data Extraction Loop:</strong> Penarikan otomatis deret waktu harian via <code>getRegion()</code> GEE dengan mekanisme caching lokal.</li><li><strong>Quantile Mapping Bias Correction:</strong> Penerapan fungsi Empirical Quantile Mapping (EQM) untuk menyelaraskan distribusi probabilitas data satelit dengan observasi stasiun.</li><li><strong>Hydro-Statistical Validation:</strong> Pengujian goodness-of-fit statistik (KS-test, Pearson r, RMSE) sebelum dan sesudah koreksi bias.</li></ul>
+        <p>Alur kerja analitis mencakup integrasi penginderaan jauh presipitasi satelit dan kalibrasi statistik terhadap stasiun observasi permukaan:</p><ul><li><strong>Ekstraksi Grid Satelit:</strong> Menarik data harian dari koleksi citra <em>UCSB-CHG/CHIRPS/DAILY</em> (resolusi ~5 km) dan <em>NASA/GPM_L3/IMERG_V07</em> (resolusi ~10 km) sepanjang 2019–2025 melalui GEE API.</li><li><strong>Harmonisasi Spasial:</strong> Penataan sel grid DAS Cileungsi yang diurutkan secara topografis dari hulu ke hilir (selatan ke utara).</li><li><strong>Koreksi Bias (EQM):</strong> Penerapan <em>Empirical Quantile Mapping</em> bivariat untuk memetakan kembali nilai kuantil satelit mentah ke nilai kuantil stasiun pengamatan darat BMKG/BBWS.</li><li><strong>Uji Statistik & Validasi:</strong> Evaluasi kebaikan suai menggunakan uji Kolmogorov-Smirnov (KS-test), koefisien determinasi (R²), Nash-Sutcliffe Efficiency (NSE), dan Relative Bias (RBias).</li></ul>
       </div>
     </section>
 
