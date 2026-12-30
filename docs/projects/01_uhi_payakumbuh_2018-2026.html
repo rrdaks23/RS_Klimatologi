@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #FF5722; --theme-secondary: #E91E63; --theme-accent: #00BCD4; --theme-highlight: #FF9800; --theme-bg: #120A08; --theme-card: rgba(30, 18, 16, 0.85); --theme-border: rgba(255, 87, 34, 0.4); --theme-hero: linear-gradient(135deg, rgba(18, 10, 8, 0.9) 0%, rgba(255, 87, 34, 0.28) 52%, rgba(255, 152, 0, 0.22) 100%); --theme-badge-bg: rgba(255, 87, 34, 0.2); --theme-badge-text: #00BCD4;">
+<html lang="id" style="--theme-primary: #FF5722; --theme-secondary: #E64A19; --theme-accent: #00BCD4; --theme-highlight: #FF9800; --theme-bg: #120E0C; --theme-card: rgba(30, 23, 20, 0.85); --theme-border: rgba(255, 87, 34, 0.4); --theme-hero: linear-gradient(135deg, rgba(18, 14, 12, 0.9) 0%, rgba(255, 87, 34, 0.28) 52%, rgba(255, 152, 0, 0.22) 100%); --theme-badge-bg: rgba(255, 87, 34, 0.2); --theme-badge-text: #00BCD4;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis Urban Heat Island (UHI) dan Dinamika Vegetasi Kota Payakumbuh (2018–2026) — RS_Klimatologi</title>
+  <title>Analisis Spasial Dinamika Urban Heat Island (UHI) dan Perubahan Tutupan Vegetasi Kota Payakumbuh (2018–2026) — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,18 +28,18 @@
 
   <!-- Hero Banner Sinematik Bertema -->
   <header id="sec-ringkasan" class="hero-cinematic">
-    <img src="../assets/images/01_uhi_payakumbuh_2018-2026.jpg" alt="Analisis Urban Heat Island (UHI) dan Dinamika Vegetasi Kota Payakumbuh (2018–2026)" class="hero-cinematic-bg">
+    <img src="../assets/images/01_uhi_payakumbuh_2018-2026.jpg" alt="Analisis Spasial Dinamika Urban Heat Island (UHI) dan Perubahan Tutupan Vegetasi Kota Payakumbuh (2018–2026)" class="hero-cinematic-bg">
     <div class="hero-cinematic-overlay">
       <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
         
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">thermome Urban Heat Island</span>
-          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Mikroklimat Perkotaan</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">fire Urban Climate &amp; UHI</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Urban Climate &amp; UHI</span>
           <span class="text-slate-200/90">Kota Payakumbuh, Sumatera Barat (-0.2246, 100.6315)</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Analisis Urban Heat Island (UHI) dan Dinamika Vegetasi Kota Payakumbuh (2018–2026)</h1>
-        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis multitemporal Google Earth Engine mengonfirmasi penurunan NDVI dari 0,5775 menjadi 0,5189 dan peningkatan Land Surface Temperature (LST) rata-rata sebesar +2,48 °C (31,92 °C ke 34,40 °C) di Kota Payakumbuh periode 2018–2026. Seluas 3.024,05 Ha lahan mengalami degradasi vegetasi dengan korelasi negatif NDVI-LST yang semakin menguat (r = -0,5746).</p>
-        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 MSI (10m)</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Landsat 8-9 OLI/TIRS (30m)</span></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Analisis Spasial Dinamika Urban Heat Island (UHI) dan Perubahan Tutupan Vegetasi Kota Payakumbuh (2018–2026)</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis multitemporal periode 2018–2026 di Kota Payakumbuh menunjukkan penurunan kerapatan vegetasi (NDVI) sebesar -0,0587 seiring luasan degradasi 3.024,05 Ha. Hal ini memicu kenaikan rata-rata suhu permukaan tanah (LST) sebesar +2,48 °C (dari 31,92 °C menjadi 34,40 °C) dan menguatnya korelasi negatif LST-NDVI dari r = -0,4527 menjadi r = -0,5746.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 MSI (10m)</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Landsat 8/9 OLI/TIRS (30m)</span></div>
         <div class="flex flex-wrap gap-3 pt-3">
           <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
             Buka di Google Colab
@@ -61,40 +61,80 @@
     <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
-          <img src="../assets/images/01_uhi_payakumbuh_2018-2026.jpg" alt="Memahami Fenomena Urban Heat Island (UHI)" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+          <img src="../assets/images/01_uhi_payakumbuh_2018-2026.jpg" alt="Apa Itu Urban Heat Island (UHI)?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
-          thermome Mengenal Topik Riset
+          fire Mengenal Topik Riset
         </span>
-        <h2 class="text-2xl font-bold text-white">Memahami Fenomena Urban Heat Island (UHI)</h2>
-        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Urban Heat Island (UHI) adalah kondisi di mana kawasan perkotaan mengalami suhu permukaan dan udara yang jauh lebih panas dibandingkan kawasan pedesaan di sekitarnya akibat pembukaan ruang hijau dan penumpukan material kedap air.</p>
-        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Konversi RTH menjadi beton dan aspal meningkatkan penyerapan radiasi matahari.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Penurunan evapotranspirasi vegetasi mengurangi efek pendinginan alami kota.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Kenaikan suhu permukaan memperbesar konsumsi listrik pendingin dan stres panas masyarakat.</span></li></ul>
+        <h2 class="text-2xl font-bold text-white">Apa Itu Urban Heat Island (UHI)?</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Urban Heat Island (UHI) adalah fenomena klimatologi perkotaan di mana area perkotaan mencatatkan suhu permukaan dan udara yang jauh lebih tinggi dibandingkan kawasan perdesaan sekitarnya. Hal ini disebabkan oleh pengalihan lahan hijau menjadi material kedap air seperti beton dan aspal yang menyerap panas matahari secara masif.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Penurunan evapotranspirasi akibat hilangnya vegetasi tajuk pohon</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Retensi radiasi termal berlebih oleh bangunan dan permukaan kedap air</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Korelasi negatif kuat antara indeks vegetasi (NDVI) dan suhu permukaan (LST)</span></li></ul>
       </div>
     </section>
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Hasil pengolahan citra satelit multitemporal melalui Google Earth Engine (GEE) pada periode 2018 hingga 2026 menunjukkan adanya tren transformasi lanskap yang signifikan di Kota Payakumbuh. Berdasarkan ekstraksi indeks vegetasi Normalized Difference Vegetation Index (NDVI) dari citra Sentinel-2 (resolusi spasial 10 meter), rata-rata kerapatan vegetasi mengalami penurunan dari 0,5775 pada tahun 2018 menjadi 0,5189 pada tahun 2026 (ΔNDVI = -0,0587).
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed"># BAB IV. PEMBAHASAN
 
-Secara spasial, total luas area yang mengalami degradasi vegetasi signifikan (ΔNDVI &lt; -0,1) mencapai 3.024,05 Hektar (40,00% dari wilayah teramati), sementara pemulihan hijau hanya seluas 1.453,81 Hektar (19,23%), dengan rasio degradasi terhadap pemulihan melebihi 2:1. Sejalan dengan hal tersebut, ekstraksi Land Surface Temperature (LST) dari Landsat 8/9 menunjukkan kenaikan rata-rata suhu permukaan dari 31,92 °C menjadi 34,40 °C (+2,48 °C).
+## 4.1 Dinamika Perubahan Kerapatan Vegetasi dan Suhu Permukaan Tanah (2018–2026)
 
-Uji korelasi spasial Pearson memperlihatkan pergeseran nilai r dari -0,4527 (2018) menjadi -0,5746 (2026), mengonfirmasi bahwa hilangnya vegetasi meningkatkan sensitivitas pemanasan mikroklimat akibat pergeseran fluks panas laten menjadi fluks panas sensibel, penurunan daya evapotranspirasi, serta berkurangnya efek naungan kanopi.</p>
+Hasil pengolahan citra satelit multitemporal melalui *Google Earth Engine* (GEE) pada periode 2018 hingga 2026 menunjukkan adanya tren transformasi lanskap yang signifikan di wilayah studi. Berdasarkan ekstraksi indeks vegetasi *Normalized Difference Vegetation Index* (NDVI) dari citra Sentinel-2 (resolusi spasial 10 meter), rata-rata kerapatan vegetasi mengalami penurunan dari **0,5775** pada tahun 2018 menjadi **0,5189** pada tahun 2026, atau terjadi perubahan rata-rata ($\Delta\text{NDVI}$) sebesar **-0,0587**. 
+
+Secara spasial, dinamika degradasi tutupan vegetasi jauh melampaui upaya pemulihan atau penghijauan. Total luas area yang mengalami degradasi vegetasi signifikan ($\Delta\text{NDVI} &lt; -0,1$) tercatat mencapai **3.024,05 Hektar**, sementara area yang mengalami pemulihan atau peningkatan kerapatan vegetasi ($\Delta\text{NDVI} &gt; 0,1$) hanya seluas **1.453,81 Hektar**. Adapun area yang relatif stabil mencakup luas **3.082,61 Hektar**. Rasio degradasi terhadap pemulihan yang mencapai lebih dari **2:1** ini mengindikasikan laju alih fungsi lahan—umumnya dari ruang terbuka hijau (RTH) atau lahan pertanian menjadi lahan terbangun (*impervious surfaces*)—berlangsung jauh lebih cepat daripada intervensi penghijauan kota.
+
+Sejalan dengan penyusutan tutupan vegetasi tersebut, ekstraksi *Land Surface Temperature* (LST) dari citra Landsat 8/9 (resolusi spasial 30 meter) menunjukkan peningkatan suhu permukaan yang nyata. Rata-rata LST wilayah studi meningkat dari **31,92 °C** pada tahun 2018 menjadi **34,40 °C** pada tahun 2026, yang mencerminkan kenaikan sebesar **+2,48 °C** hanya dalam kurun waktu delapan tahun. Fenomena ini merupakan manifestasi langsung dari intensifikasi *Urban Heat Island* (UHI) di kawasan perkotaan kecil yang sedang berkembang.
+
+| Parameter Klimatologi &amp; Biofisik | Tahun 2018 | Tahun 2026 | Perubahan ($\Delta$) | Keterangan |
+| :--- | :---: | :---: | :---: | :--- |
+| **Rata-rata NDVI (Sentinel-2 10m)** | 0,5775 | 0,5189 | -0,0587 | Penurunan kerapatan vegetasi |
+| **Rata-rata LST (Landsat 8/9 30m)** | 31,92 °C | 34,40 °C | +2,48 °C | Pemanasan permukaan (UHI) |
+| **Koefisien Korelasi Pearson ($r$)** | -0,4527* | -0,5746* | -0,1219 | Hubungan negatif makin kuat |
+| **Luas Degradasi Vegetasi ($\Delta &lt; -0,1$)** | — | — | 3.024,05 Ha | 40,00% dari total area teramati |
+| **Luas Area Stabil** | — | — | 3.082,61 Ha | 40,77% dari total area teramati |
+| **Luas Pemulihan/Penghijauan ($\Delta &gt; 0,1$)** | — | — | 1.453,81 Ha | 19,23% dari total area teramati |
+
+*\*Signifikan secara statistik pada tingkat kepercayaan 95% ($p &lt; 0,05$).*
+
+---
+
+## 4.2 Hubungan Sebab-Akibat Degradasi Vegetasi terhadap Intensifikasi UHI
+
+Uji korelasi spasial Pearson antara NDVI dan LST mengonfirmasi adanya hubungan negatif yang signifikan secara statistik ($p &lt; 0,05$) pada kedua tahun pengamatan. Nilai koefisien korelasi ($r$) bergeser dari **-0,4527** pada tahun 2018 menjadi **-0,5746** pada tahun 2026. Penguatan nilai negatif sebesar **0,1219** ini merupakan temuan krusial dalam klimatologi perkotaan: hal tersebut membuktikan bahwa seiring berkurangnya luas vegetasi, ketergantungan suhu permukaan kota terhadap keberadaan ruang hijau menjadi semakin tinggi. Dengan kata lain, hilangnya setiap unit kerapatan vegetasi pada tahun 2026 memberikan dampak pemanasan yang lebih sensitif dan eksponensial dibandingkan kondisi tahun 2018.
+
+Secara fisika atmosfer dan neraca energi permukaan (*surface energy balance*), mekanisme sebab-akibat antara degradasi seluas 3.024,05 Ha dan kenaikan LST sebesar +2,48 °C dapat dijelaskan melalui tiga proses utama:
+
+1. **Penurunan Pendinginan Evapotranspiratif (*Evaporative Cooling*):** Vegetasi berfungsi sebagai penyerap energi radiasi matahari untuk proses penguapan air melalui stomata daun (transpirasi) dan permukaan tanah (evaporasi). Hilangnya vegetasi mengubah proporsi fluks panas laten (*latent heat flux*, $Q_E$) menjadi fluks panas sensibel (*sensible heat flux*, $Q_H$), sehingga energi matahari langsung memanaskan udara dan permukaan di sekitarnya.
+2. **Perubahan Sifat Termal dan Albedo Permukaan:** Lahan yang terdegradasi umumnya dikonversi menjadi material kedap air seperti aspal, beton, dan atap logam. Material perkotaan ini memiliki kapasitas panas (*thermal capacity*) dan konduktivitas termal yang tinggi, sehingga mampu menyerap radiasi matahari pada siang hari secara masif dan melepaskannya kembali sebagai radiasi gelombang panjang (*longwave radiation*) secara lambat hingga malam hari.
+3. **Hilangnya Efek Naungan (*Shading Effect*):** Penurunan tajuk pohon menyebabkan radiasi gelombang pendek (*shortwave radiation*) langsung menghantam permukaan tanah tanpa intersepsi kanopi, mempercepat laju pemanasan mikroklimat lokal di zona-zona yang mengalami $\Delta\text{NDVI} &lt; -0,1$.
+
+---
+
+## 4.3 Implikasi Lingkungan dan Risiko Perkotaan
+
+Kenaikan suhu permukaan rata-rata sebesar +2,48 °C hingga menyentuh angka 34,40 °C membawa sejumlah implikasi lingkungan dan sosial-ekonomi yang perlu diwaspadai oleh pemangku kepentingan di wilayah studi:
+
+* **Penurunan Kenyamanan Termal dan Kesehatan Publik:** Suhu permukaan yang tinggi berkorelasi dengan meningkatnya stres panas (*heat stress*) bagi warga kota, terutama kelompok rentan seperti lansia dan anak-anak, serta meningkatkan risiko penyakit kardiovaskular dan pernapasan akibat buruknya sirkulasi udara lokal.
+* **Peningkatan Beban Energi Perkotaan:** Fenomena UHI memicu peningkatan konsumsi listrik untuk pendinginan ruangan (*air conditioning*). Aktivitas ini menciptakan umpan balik positif (*positive feedback loop*), di mana panas buangan antropogenik dari mesin pendingin justru semakin memperparah suhu lingkungan mikro di luar ruangan.
+* **Gangguan Siklus Hidrologi Lokal:** Konversi 3.024,05 Ha vegetasi tidak hanya menghilangkan fungsi pendingin kota, tetapi juga menurunkan daya serap tanah terhadap air hujan. Akibatnya, potensi limpasan permukaan (*surface runoff*) meningkat tajam, yang pada gilirannya memperbesar risiko banjir genangan saat curah hujan ekstrem.
+
+---
+
+## 4.4 Rekomendasi Mitigasi Tata Ruang bagi Pemerintah Daerah
+
+Berdasarkan bukti empiris dari penginderaan jauh dan analisis korelasi spasial periode 2018–2026, berikut adalah rekomendasi strategis berbasis tata ruang yang dapat diadopsi oleh pemerintah daerah setempat:
+
+1. **Moratorium dan Pengendalian Ketat Alih Fungsi Lahan di Zona Kritis:** Pemerintah daerah perlu memprioritaskan evaluasi Rencana Tata Ruang Wilayah (RTRW) dan Rencana Detail Tata Ruang (RDTR) dengan menetapkan zonasi perlindungan ketat (*zoning protection*) pada area hijau stabil seluas 3.082,61 Ha serta menghentikan sementara izin konversi lahan pada kawasan yang berbatasan langsung dengan titik panas (*hotspot* LST).
+2. **Restorasi Vegetasi Terarah pada Area Degradasi ($\Delta\text{NDVI} &lt; -0,1$):** Program penghijauan kota harus difokuskan secara presisi pada 3.024,05 Ha area yang teridentifikasi mengalami degradasi. Penanaman disarankan menggunakan pohon berkanopi lebar dan berdaya transpirasi tinggi (seperti trembesi, mahoni, atau tabebuya) di koridor jalan utama dan kawasan padat bangunan untuk memulihkan efek naungan dan pendinginan evapotranspiratif.
+3. **Integrasi Infrastruktur Hijau-Biru (*Green-Blue Infrastructure*):** Pada kawasan terbangun yang memiliki keterbatasan lahan untuk penambahan RTH konvensional, pemerintah daerah dapat menerapkan insentif bagi pengembang maupun warga untuk mengadopsi *green roof* (atap hijau), *vertical garden* (taman vertikal), serta penggunaan *cool pavement* (perkerasan ber-albedo tinggi) guna memantulkan radiasi matahari berlebih.
+4. **Sistem Pemantauan Mikroklimat Berbasis *Cloud Computing*:** Mengingat efektivitas *Google Earth Engine* dalam memetakan dinamika NDVI dan LST secara cepat dan akurat, dinas terkait (seperti Bappeda dan DLH) disarankan membangun sistem pemantauan (*dashboard* spasial) tahunan sebagai instrumen *monitoring* dan evaluasi capaian RTH minimal 30% sesuai amanat undang-undang penataan ruang.</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
-        <div class="methodology-container">
-  <h3>Metodologi Analisis UHI & Dinamika Vegetasi</h3>
-  <ol>
-    <li><strong>Cloud Masking & Preprocessing:</strong> Pembersihan awan dan sirus pada koleksi <code>COPERNICUS/S2_SR_HARMONIZED</code> menggunakan qa-band QA60 serta <code>LANDSAT/LC08-LC09/C02/T1_L2</code> menggunakan QA_PIXEL.</li>
-    <li><strong>Kalkulasi NDVI:</strong> Ekstraksi NDVI 10m berbasis Sentinel-2 menggunakan formula <code>(B8 - B4) / (B8 + B4)</code> dengan reduksi median tahunan.</li>
-    <li><strong>Kalkulasi LST Thermal:</strong> Konversi Band Thermal 10 Landsat (ST_B10) ke Suhu Permukaan (Celcius) menggunakan faktor skala resmi <code>multiply(0.00341802).add(149.0).subtract(273.15)</code>.</li>
-    <li><strong>Uji Korelasi & Change Detection:</strong> Matriks korelasi Pearson pixel-by-pixel antara ΔNDVI dan ΔLST serta klasifikasi ambang luas area terdegradasi (&Delta; &lt; -0.1), stabil, dan terhijaukan.</li>
-  </ol>
-</div>
+        <div class="methodology-container"><h3>Metodologi Ekstraksi NDVI & LST Multitemporal GEE</h3><ol><li><strong>Masking Awan & Kombinasi Sensor:</strong> Pengolahan Sentinel-2 SR Harmonized menggunakan pita QA60 untuk eliminasi awan dan sirus pada resolusi 10m. Landsat 8/9 Collection 2 Level-2 diproses dengan QA_PIXEL masking.</li><li><strong>Kalkulasi Indeks Biofisik:</strong> <code>NDVI = (B8 - B4) / (B8 + B4)</code> untuk Sentinel-2, dan LST dikalkulasi dari Band 10 thermal Landsat (ST_B10) dengan konversi Kelvin ke Celsius <code>LST = (ST_B10 * 0.00341802 + 149.0) - 273.15</code>.</li><li><strong>Analisis Korelasi & Change Detection:</strong> Pengujian korelasi Pearson spasial (NDVI vs LST) piksel-demi-piksel serta analisis pemetaan selisih luas area degradasi, stabil, dan pemulihan.</li></ol></div>
       </div>
     </section>
 

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Master Zonasi & 10 Tapak Prioritas PLTS Kalimantan (COD 2030)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    #map { width: 100vw; height: 100vh; }
+    .info-box {
+      position: absolute; top: 14px; right: 14px; z-index: 1000;
+      background: rgba(255, 255, 255, 0.95); padding: 14px 18px;
+      border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+      max-width: 340px; border-left: 5px solid #1B9E77;
+    }
+    .info-box h3 { margin: 0 0 6px 0; font-size: 15px; color: #1a202c; }
+    .info-box p { margin: 4px 0; font-size: 12.5px; color: #4a5568; line-height: 1.4; }
+    .badge { display: inline-block; background: #1B9E77; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+    table.popup-tbl { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 6px; }
+    table.popup-tbl td { padding: 3px 5px; border-bottom: 1px solid #edf2f7; }
+    table.popup-tbl td:first-child { font-weight: 600; color: #2d3748; }
+  </style>
+</head>
+<body>
+  <div class="info-box">
+    <span class="badge">TARGET COD 2030</span>
+    <h3>Portofolio 10 Tapak PLTS Utilitas Kalimantan</h3>
+    <p><b>Total Kapasitas:</b> 375.00 MWp (10 &times; 37.5 MWp / 50 Ha)</p>
+    <p><b>Produksi Tahun-1:</b> 529.44 GWh/tahun</p>
+    <p><b>Total CAPEX / NPV:</b> USD 255.00 Jt / USD 88.88 Jt</p>
+    <p><b>Rata-rata LCOE:</b> USD 0.0524/kWh (Payback 7.93 Thn)</p>
+    <p style="font-size:11px; color:#718096; margin-top:8px;">Klik penanda tapak atau lingkaran radius 50 km untuk detail geoteknik &amp; finansial.</p>
+  </div>
+  <div id="map"></div>
+  <script>
+    var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    });
+    var esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri'
+    });
+    var esriTopo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri'
+    });
+
+    var map = L.map('map', {
+      center: [-1.35, 114.2],
+      zoom: 6,
+      layers: [esriTopo]
+    });
+
+    var baseMaps = {
+      "Esri World Topo": esriTopo,
+      "Esri World Imagery (Satelit)": esriSat,
+      "OpenStreetMap": osm
+    };
+
+    var tapakData = [
+{
+            kode: "TAPAK_01_50HA",
+            wilayah: "Tabalong / Balangan (Kalsel)",
+            lat: -2.40265,
+            lon: 116.461268,
+            pvout: 4.1691,
+            slope: 2,
+            score: 84.56,
+            lcoe: 0.0486,
+            npv: 11.90,
+            payback: 7.29
+        },
+{
+            kode: "TAPAK_02_50HA",
+            wilayah: "Kutai Timur (Kaltim)",
+            lat: 1.037138,
+            lon: 117.686052,
+            pvout: 3.7470,
+            slope: 2,
+            score: 68.79,
+            lcoe: 0.0541,
+            npv: 7.68,
+            payback: 8.21
+        },
+{
+            kode: "TAPAK_03_50HA",
+            wilayah: "Tanah Laut (Kalsel)",
+            lat: -3.544885,
+            lon: 115.841897,
+            pvout: 3.9190,
+            slope: 1,
+            score: 66.32,
+            lcoe: 0.0517,
+            npv: 9.40,
+            payback: 7.81
+        },
+{
+            kode: "TAPAK_04_50HA",
+            wilayah: "Kutai Kartanegara (Kaltim)",
+            lat: -0.107956,
+            lon: 116.074184,
+            pvout: 3.8717,
+            slope: 1,
+            score: 66.03,
+            lcoe: 0.0523,
+            npv: 8.92,
+            payback: 7.92
+        },
+{
+            kode: "TAPAK_05_50HA",
+            wilayah: "Barito Utara (Kalteng)",
+            lat: -0.830598,
+            lon: 115.55954,
+            pvout: 3.7627,
+            slope: 2,
+            score: 63.45,
+            lcoe: 0.0538,
+            npv: 7.83,
+            payback: 8.17
+        },
+{
+            kode: "TAPAK_06_50HA",
+            wilayah: "Ketapang (Kalbar)",
+            lat: -1.885932,
+            lon: 110.111352,
+            pvout: 3.8827,
+            slope: 0,
+            score: 63.29,
+            lcoe: 0.0522,
+            npv: 9.03,
+            payback: 7.89
+        },
+{
+            kode: "TAPAK_07_50HA",
+            wilayah: "Kapuas / Pulang Pisau (Kalteng)",
+            lat: -2.373181,
+            lon: 114.813882,
+            pvout: 3.8822,
+            slope: 1,
+            score: 63.17,
+            lcoe: 0.0522,
+            npv: 9.03,
+            payback: 7.89
+        },
+{
+            kode: "TAPAK_08_50HA",
+            wilayah: "Katingan (Kalteng)",
+            lat: -1.586732,
+            lon: 112.943998,
+            pvout: 3.8933,
+            slope: 3,
+            score: 63.16,
+            lcoe: 0.0520,
+            npv: 9.14,
+            payback: 7.87
+        },
+{
+            kode: "TAPAK_09_50HA",
+            wilayah: "Kotawaringin Timur (Kalteng)",
+            lat: -2.60074,
+            lon: 112.811143,
+            pvout: 3.8485,
+            slope: 1,
+            score: 63.03,
+            lcoe: 0.0526,
+            npv: 8.69,
+            payback: 7.97
+        },
+{
+            kode: "TAPAK_10_50HA",
+            wilayah: "Penajam Paser Utara / Kukar (Kaltim)",
+            lat: -0.875194,
+            lon: 116.640855,
+            pvout: 3.7042,
+            slope: 7,
+            score: 62.76,
+            lcoe: 0.0547,
+            npv: 7.25,
+            payback: 8.32
+        }
+];
+    var tapakLayer = L.layerGroup().addTo(map);
+    var bufferLayer = L.layerGroup().addTo(map);
+
+    tapakData.forEach(function(t, idx) {
+      var isTop = (idx === 0);
+      var markerColor = isTop ? "#D9534F" : "#1B9E77";
+
+      var circleMarker = L.circleMarker([t.lat, t.lon], {
+        radius: isTop ? 11 : 8.5,
+        fillColor: markerColor,
+        color: "#ffffff",
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.92
+      });
+
+      var popupHtml = `
+        <div style="min-width:240px;">
+          <h4 style="margin:0 0 4px 0; color:${markerColor};">#${idx+1} ${t.kode}</h4>
+          <div style="font-size:11.5px; color:#4a5568; margin-bottom:4px;">${t.wilayah}</div>
+          <table class="popup-tbl">
+            <tr><td>Koordinat</td><td>${t.lat.toFixed(5)}, ${t.lon.toFixed(5)}</td></tr>
+            <tr><td>Skor Kelayakan</td><td><b>${t.score} / 100</b></td></tr>
+            <tr><td>PVOUT Spesifik</td><td>${t.pvout} kWh/kWp/hari</td></tr>
+            <tr><td>Kemiringan Lereng</td><td>${t.slope}&deg;</td></tr>
+            <tr><td>LCOE (COD 2030)</td><td><b>USD ${t.lcoe}/kWh</b></td></tr>
+            <tr><td>NPV (25 Thn)</td><td><b>USD ${t.npv} Juta</b></td></tr>
+            <tr><td>Payback Period</td><td>${t.payback} Tahun</td></tr>
+          </table>
+        </div>
+      `;
+      circleMarker.bindPopup(popupHtml);
+      circleMarker.bindTooltip(t.kode + " (LCOE $" + t.lcoe + ")", {direction: 'top'});
+      tapakLayer.addLayer(circleMarker);
+
+      // 25 km radius (50 km minimum spacing buffer)
+      var bufferCircle = L.circle([t.lat, t.lon], {
+        radius: 25000,
+        color: markerColor,
+        weight: 1,
+        fillColor: markerColor,
+        fillOpacity: 0.08,
+        dashArray: '4, 4'
+      });
+      bufferLayer.addLayer(bufferCircle);
+    });
+
+    var overlays = {
+      "10 Tapak Prioritas (50 Ha / 37.5 MWp)": tapakLayer,
+      "Zona Penyangga Spasial (Radius 25 km)": bufferLayer
+    };
+    L.control.layers(baseMaps, overlays, {collapsed: false, position: 'bottomleft'}).addTo(map);
+  </script>
+</body>
+</html>

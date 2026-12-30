@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Jaringan Spasial & Jarak Antar-Tapak PLTS Kalimantan</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    #map { width: 100vw; height: 100vh; }
+    .legend {
+      position: absolute; bottom: 20px; right: 20px; z-index: 1000;
+      background: rgba(255,255,255,0.95); padding: 12px 16px;
+      border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="legend">
+    <b>Analisis Dispersi Spasial 10 Tapak</b><br/>
+    Jarak Terdekat: <b>98.65 km</b> (Tapak 04 &ndash; Tapak 05)<br/>
+    Jarak Terjauh: <b>902.70 km</b> (Tapak 02 &ndash; Tapak 06)<br/>
+    Ambang Batas Minimum: &ge; 50.00 km (Terpenuhi 100%)
+  </div>
+  <div id="map"></div>
+  <script>
+    var map = L.map('map').setView([-1.35, 114.2], 6);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
+    }).addTo(map);
+
+    var tapakData = [
+{
+            kode: "TAPAK_01_50HA",
+            wilayah: "Tabalong / Balangan (Kalsel)",
+            lat: -2.40265,
+            lon: 116.461268,
+            pvout: 4.1691,
+            slope: 2,
+            score: 84.56,
+            lcoe: 0.0486,
+            npv: 11.90,
+            payback: 7.29
+        },
+{
+            kode: "TAPAK_02_50HA",
+            wilayah: "Kutai Timur (Kaltim)",
+            lat: 1.037138,
+            lon: 117.686052,
+            pvout: 3.7470,
+            slope: 2,
+            score: 68.79,
+            lcoe: 0.0541,
+            npv: 7.68,
+            payback: 8.21
+        },
+{
+            kode: "TAPAK_03_50HA",
+            wilayah: "Tanah Laut (Kalsel)",
+            lat: -3.544885,
+            lon: 115.841897,
+            pvout: 3.9190,
+            slope: 1,
+            score: 66.32,
+            lcoe: 0.0517,
+            npv: 9.40,
+            payback: 7.81
+        },
+{
+            kode: "TAPAK_04_50HA",
+            wilayah: "Kutai Kartanegara (Kaltim)",
+            lat: -0.107956,
+            lon: 116.074184,
+            pvout: 3.8717,
+            slope: 1,
+            score: 66.03,
+            lcoe: 0.0523,
+            npv: 8.92,
+            payback: 7.92
+        },
+{
+            kode: "TAPAK_05_50HA",
+            wilayah: "Barito Utara (Kalteng)",
+            lat: -0.830598,
+            lon: 115.55954,
+            pvout: 3.7627,
+            slope: 2,
+            score: 63.45,
+            lcoe: 0.0538,
+            npv: 7.83,
+            payback: 8.17
+        },
+{
+            kode: "TAPAK_06_50HA",
+            wilayah: "Ketapang (Kalbar)",
+            lat: -1.885932,
+            lon: 110.111352,
+            pvout: 3.8827,
+            slope: 0,
+            score: 63.29,
+            lcoe: 0.0522,
+            npv: 9.03,
+            payback: 7.89
+        },
+{
+            kode: "TAPAK_07_50HA",
+            wilayah: "Kapuas / Pulang Pisau (Kalteng)",
+            lat: -2.373181,
+            lon: 114.813882,
+            pvout: 3.8822,
+            slope: 1,
+            score: 63.17,
+            lcoe: 0.0522,
+            npv: 9.03,
+            payback: 7.89
+        },
+{
+            kode: "TAPAK_08_50HA",
+            wilayah: "Katingan (Kalteng)",
+            lat: -1.586732,
+            lon: 112.943998,
+            pvout: 3.8933,
+            slope: 3,
+            score: 63.16,
+            lcoe: 0.0520,
+            npv: 9.14,
+            payback: 7.87
+        },
+{
+            kode: "TAPAK_09_50HA",
+            wilayah: "Kotawaringin Timur (Kalteng)",
+            lat: -2.60074,
+            lon: 112.811143,
+            pvout: 3.8485,
+            slope: 1,
+            score: 63.03,
+            lcoe: 0.0526,
+            npv: 8.69,
+            payback: 7.97
+        },
+{
+            kode: "TAPAK_10_50HA",
+            wilayah: "Penajam Paser Utara / Kukar (Kaltim)",
+            lat: -0.875194,
+            lon: 116.640855,
+            pvout: 3.7042,
+            slope: 7,
+            score: 62.76,
+            lcoe: 0.0547,
+            npv: 7.25,
+            payback: 8.32
+        }
+];
+    // Connect nearest-neighbor corridor lines
+    var pairs = [[0,2],[0,9],[0,4],[4,3],[3,9],[3,1],[4,6],[6,7],[7,8],[7,5]];
+    pairs.forEach(function(p) {
+      var a = tapakData[p[0]], b = tapakData[p[1]];
+      L.polyline([[a.lat, a.lon], [b.lat, b.lon]], {
+        color: '#2B5C8F', weight: 2, dashArray: '6, 6', opacity: 0.75
+      }).addTo(map);
+    });
+
+    tapakData.forEach(function(t, i) {
+      L.marker([t.lat, t.lon]).addTo(map)
+        .bindPopup("<b>" + t.kode + "</b><br/>" + t.wilayah + "<br/>NPV: USD " + t.npv + " Jt | LCOE: $" + t.lcoe + "/kWh");
+    });
+  </script>
+</body>
+</html>
