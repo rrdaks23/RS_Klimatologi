@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #8b5cf6; --theme-secondary: #f59e0b; --theme-accent: #ec4899; --theme-highlight: #a78bfa; --theme-bg: #18112e; --theme-card: rgba(38, 28, 71, 0.85); --theme-border: rgba(139, 92, 246, 0.4); --theme-hero: linear-gradient(135deg, rgba(24, 17, 46, 0.9) 0%, rgba(139, 92, 246, 0.28) 52%, rgba(167, 139, 250, 0.22) 100%); --theme-badge-bg: rgba(139, 92, 246, 0.2); --theme-badge-text: #ec4899;">
+<html lang="id" style="--theme-primary: #f59e0b; --theme-secondary: #06b6d4; --theme-accent: #ec4899; --theme-highlight: #fbbf24; --theme-bg: #18181b; --theme-card: rgba(39, 39, 42, 0.85); --theme-border: rgba(245, 158, 11, 0.4); --theme-hero: linear-gradient(135deg, rgba(24, 24, 27, 0.9) 0%, rgba(245, 158, 11, 0.28) 52%, rgba(251, 191, 36, 0.22) 100%); --theme-badge-bg: rgba(245, 158, 11, 0.2); --theme-badge-text: #ec4899;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pemetaan Potensi Rooftop PV Berbasis Spasial Kawasan Setiabudi — RS_Klimatologi</title>
+  <title>Evaluasi Potensi Rooftop PV Skala Urban Mikro Kawasan Setiabudi Menggunakan DSM dan Analisis Bayangan 3D — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,18 +28,18 @@
 
   <!-- Hero Banner Sinematik Bertema -->
   <header id="sec-ringkasan" class="hero-cinematic">
-    <img src="../assets/images/hero_climatology.jpg" alt="Pemetaan Potensi Rooftop PV Berbasis Spasial Kawasan Setiabudi" class="hero-cinematic-bg">
+    <img src="../assets/images/05_setiabudi_panel.jpeg" alt="Evaluasi Potensi Rooftop PV Skala Urban Mikro Kawasan Setiabudi Menggunakan DSM dan Analisis Bayangan 3D" class="hero-cinematic-bg">
     <div class="hero-cinematic-overlay">
       <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
         
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">building Urban Rooftop Solar</span>
-          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Urban Solar &amp; Rooftop PV</span>
-          <span class="text-slate-200/90">Kecamatan Setiabudi, Jakarta Selatan (-6.2150, 106.8290)</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">fa-city Urban Rooftop Solar</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Rooftop Solar &amp; Urban Microclimate</span>
+          <span class="text-slate-200/90">Kecamatan Setiabudi, Jakarta Selatan (-6.2115, 106.8290)</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Pemetaan Potensi Rooftop PV Berbasis Spasial Kawasan Setiabudi</h1>
-        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Evaluasi spasial potensi Pembangkit Listrik Tenaga Surya Atap (Rooftop PV) di kawasan metropolitan komersial-hunian Kecamatan Setiabudi, Jakarta Selatan. Mengintegrasikan fotogrametri poligon bangunan, model radiasi global miring, dan kalkulasi offset emisi gas rumah kaca.</p>
-        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">OpenStreetMap Building Footprints</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Copernicus DEM / AW3D30</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land Solar Radiation</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 MSI Surface Albedo</span></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Evaluasi Potensi Rooftop PV Skala Urban Mikro Kawasan Setiabudi Menggunakan DSM dan Analisis Bayangan 3D</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Pemodelan solar rooftop skala mikro di kawasan perkantoran dan hunian padat Setiabudi, Jakarta Selatan. Mengintegrasikan footprint bangunan 3D, Digital Surface Model, serta simulasi bayangan gedung tinggi (shadow casting) untuk memetakan luas atap efektif, potensi kapasitas terpasang (kWp), dan estimasi reduksi emisi gas rumah kaca perkotaan.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">JAXA AW3D30 / Digital Surface Model</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Copernicus GLO-30 DEM</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">OpenStreetMap 3D Building Footprints</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ECMWF ERA5-Land Solar Radiation</span></div>
         <div class="flex flex-wrap gap-3 pt-3">
           <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/05_Setiabudi_Panel.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
             Buka di Google Colab
@@ -61,28 +61,28 @@
     <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
-          <img src="../assets/images/hero_climatology.jpg" alt="Potensi PLTS Atap (Rooftop PV) Perkotaan" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+          <img src="../assets/images/05_setiabudi_panel.jpeg" alt="Mengenal Analisis Solar Rooftop 3D di Perkotaan" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
-          building Mengenal Topik Riset
+          fa-city Mengenal Topik Riset
         </span>
-        <h2 class="text-2xl font-bold text-white">Potensi PLTS Atap (Rooftop PV) Perkotaan</h2>
-        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">PLTS Atap memanfaatkan bidang atap bangunan gedung, perumahan, dan fasilitas publik di kawasan metropolitan untuk memproduksi energi terbarukan tepat di pusat beban konsumsi listrik.</p>
-        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Mereduksi beban transmisi dan rugi daya (line loss) jaringan distribusi kelistrikan kota.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Membantu menurunkan suhu permukaan atap dan mendukung mitigasi efek panas perkotaan.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Mendukung target pencapaian Net Zero Emission kawasan perkantoran dan hunian ramah lingkungan.</span></li></ul>
+        <h2 class="text-2xl font-bold text-white">Mengenal Analisis Solar Rooftop 3D di Perkotaan</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Potensi listrik atap surya di kawasan metropolitan tidak dapat dihitung hanya dari luas atap kasar. Kehadiran gedung-gedung pencakar langit di sekitar menimbulkan bayangan bergerak yang dapat menurunkan drastis tegangan dan kinerja string panel surya.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Pemodelan bayangan 3D menyingkirkan area atap yang tertutup bayangan menara bertingkat.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Membantu pemilik gedung komersial memperkirakan masa pengembalian modal investasi (ROI) secara akurat.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Mendukung dekarbonisasi sektor ketenagalistrikan kota tanpa memakan ruang terbuka publik.</span></li></ul>
       </div>
     </section>
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Kawasan Setiabudi sebagai salah satu pusat aktivitas bisnis dan hunian vertikal terpadat di Jakarta memiliki potensi pemanfaatan ruang atap untuk transisi energi bersih perkotaan. Penelitian ini memanfaatkan data tapak bangunan (building footprints) resolusi tinggi dan Digital Surface Model (DSM) untuk menyaring luas atap efektif yang tidak terhalang instalasi mekanikal dan bayangan gedung tetangga. Dengan mengintegrasikan data radiasi global horizontal (GHI) dari ERA5-Land dan Copernicus DEM, dihitung potensi radiasi pada bidang miring panel optimal (tilt angle 10-15° menghadap utara/selatan). Simulasi menunjukkan total kapasitas teknis rooftop PV di Setiabudi mampu memasok fraksi signifikan beban puncak listrik perkantoran serta mereduksi ribuan ton emisi karbon dioksida ekuivalen per tahun.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Riset iklim urban mikro ini mengevaluasi kelayakan adopsi panel surya atap (rooftop PV) di Kecamatan Setiabudi, salah satu distrik bisnis tersibuk di DKI Jakarta. Analisis menggunakan Digital Surface Model (DSM) AW3D30 dan footprint bangunan OpenStreetMap untuk merekonstruksi geometri atap perkotaan. Tantangan utama radiasi atap di kawasan CBD adalah intersep bayangan dari pencakar langit di sekitarnya. Algoritma simulasi bayangan 3D mengisolasi luas atap yang terkena shading sepanjang jam produktif matahari (09:00–15:00 WIB). Hasil estimasi menghasilkan kalkulasi atap bersih yang dapat dipasang modul surya monokristalin, estimasi produksi listrik tahunan (kWh/m²), penghematan biaya listrik komersial, serta kontribusi riil terhadap target emisi nol bersih (Net Zero Emissions) Jakarta 2050.</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
-        <ol class='list-decimal list-inside space-y-2 text-sm text-slate-300'><li><strong>Ekstraksi Poligon Tapak Bangunan:</strong> Penarikan geometri foot-print bangunan dari OpenStreetMap dan registrasi spasial di lingkungan GIS Python.</li><li><strong>Kalkulasi Luas Atap Efektif:</strong> Filter seleksi luas minimal atap datar/miring serta eliminasi area naungan struktur utilitas atap.</li><li><strong>Transposisi Radiasi Surya Bidang Miring:</strong> Transformasi data GHI ERA5-Land menjadi Plane of Array (POA) irradiance berdasarkan sudut tilt dan orientasi azimuth.</li><li><strong>Estimasi Tekno-Finansial & Emisi:</strong> Perhitungan yield energi tahunan (kWh/tahun), densitas daya (Wp/m²), dan faktor offset dekarbonisasi jaringan Jawa-Madura-Bali.</li></ol>
+        <div class='methodology-details'><p>Alur kerja pemodelan atap fotovoltaik perkotaan Setiabudi:</p><ol><li><strong>Ekstraksi Poligon Bangunan:</strong> Pengambilan footprint atap bangunan detail melalui OSMnx dan API OpenStreetMap terfilter batas administrasi Kecamatan Setiabudi.</li><li><strong>Rekonstruksi Elevasi Permukaan DSM:</strong> Integrasi model elevasi digital JAXA AW3D30 / Copernicus DEM untuk menentukan ketinggian relatif struktur bangunan dan orientasi atap.</li><li><strong>Simulasi Kerugian Bayangan 3D:</strong> Kalkulasi Sky View Factor (SVF) dan lintasan sudut elevasi matahari guna mendeteksi koefisien obstruksi bayangan gedung sekitar.</li><li><strong>Kalkulasi Tekno-Ekonomi Rooftop:</strong> Perhitungan luas atap efektif (bebas bayangan dan HVAC) dikalikan efisiensi panel (20%), Performance Ratio (0,75), dan radiasi insolasi ERA5-Land tahunan.</li></ol></div>
       </div>
     </section>
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #f97316; --theme-secondary: #ef4444; --theme-accent: #06b6d4; --theme-highlight: #fbbf24; --theme-bg: #0f172a; --theme-card: rgba(30, 41, 59, 0.85); --theme-border: rgba(249, 115, 22, 0.4); --theme-hero: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(249, 115, 22, 0.28) 52%, rgba(251, 191, 36, 0.22) 100%); --theme-badge-bg: rgba(249, 115, 22, 0.2); --theme-badge-text: #06b6d4;">
+<html lang="id" style="--theme-primary: #f97316; --theme-secondary: #ef4444; --theme-accent: #14b8a6; --theme-highlight: #fb923c; --theme-bg: #181210; --theme-card: rgba(36, 24, 20, 0.85); --theme-border: rgba(249, 115, 22, 0.4); --theme-hero: linear-gradient(135deg, rgba(24, 18, 16, 0.9) 0%, rgba(249, 115, 22, 0.28) 52%, rgba(251, 146, 60, 0.22) 100%); --theme-badge-bg: rgba(249, 115, 22, 0.2); --theme-badge-text: #14b8a6;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dinamika Urban Heat Island (UHI) dan Degradasi Vegetasi Kota Payakumbuh (2018-2026) — RS_Klimatologi</title>
+  <title>Dinamika Urban Heat Island (UHI) dan Degradasi Kanopi Vegetasi Kota Payakumbuh (2018–2026) — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,18 +28,18 @@
 
   <!-- Hero Banner Sinematik Bertema -->
   <header id="sec-ringkasan" class="hero-cinematic">
-    <img src="../assets/images/01_uhi_payakumbuh_2018-2026.jpg" alt="Dinamika Urban Heat Island (UHI) dan Degradasi Vegetasi Kota Payakumbuh (2018-2026)" class="hero-cinematic-bg">
+    <img src="../assets/images/01_uhi_payakumbuh_2018-2026.jpg" alt="Dinamika Urban Heat Island (UHI) dan Degradasi Kanopi Vegetasi Kota Payakumbuh (2018–2026)" class="hero-cinematic-bg">
     <div class="hero-cinematic-overlay">
       <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
         
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">fire Urban Heat Island</span>
-          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Urban Climate &amp; Thermal Remote Sensing</span>
-          <span class="text-slate-200/90">Kota Payakumbuh, Sumatera Barat (-0.2240, 100.6320)</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">fa-tempe Urban Microclimate &amp; Thermal</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Urban Climate &amp; LST</span>
+          <span class="text-slate-200/90">Kota Payakumbuh, Sumatera Barat (-0.2253, 100.6327)</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Dinamika Urban Heat Island (UHI) dan Degradasi Vegetasi Kota Payakumbuh (2018-2026)</h1>
-        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis multitemporal Google Earth Engine periode 2018-2026 mendeteksi kenaikan Land Surface Temperature (LST) sebesar +2,48 °C (31,92 °C menjadi 34,40 °C) di Kota Payakumbuh seiring degradasi vegetasi seluas 3.024,05 Ha (40,0% wilayah). Korelasi negatif Pearson antara NDVI dan LST menguat secara signifikan dari r = -0,4527 menjadi r = -0,5746.</p>
-        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 MSI (10m)</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Landsat 8/9 OLI/TIRS (ST_B10 30m)</span></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Dinamika Urban Heat Island (UHI) dan Degradasi Kanopi Vegetasi Kota Payakumbuh (2018–2026)</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis multitemporal Google Earth Engine periode 2018–2026 mengungkap degradasi kerapatan vegetasi seluas 3.024,05 Ha di Payakumbuh, memicu kenaikan Land Surface Temperature (LST) sebesar +2,48 °C (31,92 °C ke 34,40 °C). Penguatan korelasi negatif Pearson dari r = -0,4527 menjadi r = -0,5746 mengonfirmasi sensitivitas mikroklimat kota yang semakin rapuh akibat alih fungsi ruang terbuka hijau menjadi material kedap air.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 MSI (10m)</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Landsat 8/9 TIRS (30m)</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Google Earth Engine</span></div>
         <div class="flex flex-wrap gap-3 pt-3">
           <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/01_UHI_Payakumbuh_2018-2026.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
             Buka di Google Colab
@@ -61,28 +61,28 @@
     <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
-          <img src="../assets/images/01_uhi_payakumbuh_2018-2026.jpg" alt="Apa Itu Fenomena Urban Heat Island (UHI)?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+          <img src="../assets/images/01_uhi_payakumbuh_2018-2026.jpg" alt="Mengenal Dinamika Urban Heat Island (UHI)" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
-          fire Mengenal Topik Riset
+          fa-tempe Mengenal Topik Riset
         </span>
-        <h2 class="text-2xl font-bold text-white">Apa Itu Fenomena Urban Heat Island (UHI)?</h2>
-        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Urban Heat Island adalah kondisi mikroklimat di mana wilayah perkotaan mencatatkan temperatur permukaan dan udara yang jauh lebih panas daripada daerah perdesaan di sekelilingnya. Transformasi vegetasi menjadi beton dan aspal memangkas pendinginan evapotranspiratif dan menyerap radiasi matahari berlebih.</p>
-        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Penurunan evapotranspirasi akibat pemangkasan ruang terbuka hijau.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Tingginya kapasitas dan konduktivitas termal material aspal serta beton perkotaan.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Hilangnya naungan kanopi mempercepat pemanasan fluks radiasi gelombang panjang.</span></li></ul>
+        <h2 class="text-2xl font-bold text-white">Mengenal Dinamika Urban Heat Island (UHI)</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Urban Heat Island merupakan fenomena atmosfer perkotaan di mana area terbangun mengalami temperatur permukaan dan udara yang secara signifikan lebih panas dibandingkan area pedesaan sekitarnya. Hal ini dipicu oleh penggantian vegetasi berdaun alami dengan struktur artifisial beton dan aspal yang memerangkap gelombang panas radiasi surya.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Penurunan pendinginan evapotranspirasi daun memicu lonjakan fluks panas sensibel.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Material perkotaan berkapasitas termal tinggi melepaskan radiasi gelombang panjang hingga malam hari.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Restorasi kanopi RTH minimal 30% menjadi benteng utama mitigasi stres panas warga kota.</span></li></ul>
       </div>
     </section>
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Studi multitemporal menggunakan citra Sentinel-2 (resolusi 10 meter) dan Landsat 8/9 (resolusi 30 meter) membuktikan intensifikasi fenomena Urban Heat Island (UHI) di Kota Payakumbuh selama kurun waktu 2018 hingga 2026. Nilai rata-rata NDVI menurun dari 0,5775 menjadi 0,5189 (ΔNDVI = -0,0587). Luas area yang mengalami degradasi tajam (ΔNDVI &lt; -0,1) mencapai 3.024,05 Ha (40,00%), jauh mengungguli pemulihan vegetasi yang hanya 1.453,81 Ha (19,23%), dengan area stabil 3.082,61 Ha (40,77%). Akibat berkurangnya pendinginan evapotranspiratif dan peningkatan permukaan kedap air, suhu permukaan rata-rata meningkat dari 31,92 °C menjadi 34,40 °C (+2,48 °C). Hubungan negatif NDVI terhadap LST menguat secara signifikan dari r = -0,4527 menjadi r = -0,5746 (p &lt; 0,05), menandakan hilangnya kanopi hijau di perkotaan Payakumbuh memberikan dampak termal yang kian rentan dan eksponensial.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Kajian spasial multitemporal resolusi tinggi berbasis Sentinel-2 (NDVI 10m) dan Landsat 8/9 (LST 30m) dari 2018 hingga 2026 membuktikan terjadinya fenomena Urban Heat Island (UHI) yang terakselerasi di Kota Payakumbuh. Kerapatan tajuk vegetasi rata-rata terdegradasi dari 0,5775 menjadi 0,5189 (ΔNDVI -0,0587). Luas area yang mengalami degradasi tajuk melampaui 3.024,05 Ha (40,00% wilayah), melampaui area revegetasi yang hanya 1.453,81 Ha (19,23%). Hilangnya evaporative cooling dan naungan pohon mendorong peningkatan LST rata-rata sebesar +2,48 °C hingga mencapai 34,40 °C. Uji signifikansi Pearson menunjukkan penguatan hubungan negatif antara NDVI dan LST (r bergeser dari -0,4527 ke -0,5746, p &lt; 0,05). Hasil studi menegaskan urgensi moratorium alih fungsi lahan dan penerapan green-blue infrastructure berfokus pada koridor degradasi kritis.</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
-        <ol class='list-decimal list-inside space-y-2 text-sm text-slate-300'><li><strong>Preprocessing & Cloud Masking:</strong> Penyaringan tutupan awan pixel-level citra Sentinel-2 SR Harmonized menggunakan band QA60 (skala pembagi 10.000) dan Landsat 8/9 Level-2 menggunakan QA_PIXEL bitmask.</li><li><strong>Ekstraksi Indeks Biofisik & Termal:</strong> Perhitungan NDVI kanopi vegetasi 10m dari band B8-B4 dan konversi nilai ST_B10 Landsat menjadi LST Celsius menggunakan rumus kalibrasi radiometrik sensor.</li><li><strong>Deteksi Perubahan Multitemporal:</strong> Pengurangan matriks raster median tahun 2026 terhadap tahun 2018 (ΔNDVI & ΔLST) untuk zonasi degradasi (< -0,1), stabil, dan penghijauan (> 0,1).</li><li><strong>Uji Korelasi Spasial Pearson:</strong> Penarikan sampel acak wilayah studi untuk menguji signifikansi korelasi linier LST-NDVI (p < 0,05) pada software scipy.stats.</li></ol>
+        <div class='methodology-details'><p>Alur metodologi pemrosesan data citra multitemporal GEE:</p><ol><li><strong>Masking Awan & Preprocessing:</strong> Pemfilteran tutupan awan piksel-level menggunakan kanal QA60 pada koleksi <code>COPERNICUS/S2_SR_HARMONIZED</code> dan QA_PIXEL pada <code>LANDSAT/LC08/C02/T1_L2</code> &amp; <code>LC09</code>.</li><li><strong>Kalkulasi Indeks Spektral:</strong> Penentuan <code>NDVI = (B8 - B4) / (B8 + B4)</code> resolusi 10 meter dan konversi radiometrik kanal termal B10 Landsat menjadi derajat Celcius: <code>LST = (ST_B10 * 0.00341802 + 149.0) - 273.15</code>.</li><li><strong>Change Detection & Kuantifikasi Spasial:</strong> Perhitungan selisih absolut <code>NDVI_Diff = NDVI_2026 - NDVI_2018</code> dan <code>LST_Diff = LST_2026 - LST_2018</code> dengan segmentasi ambang batas degradasi (&lt; -0,1), stabil (-0,1 s.d. 0,1), dan pemulihan (&gt; 0,1).</li><li><strong>Uji Korelasi Pearson Spasial:</strong> Pengambilan sampel acak multi-titik lintas wilayah untuk menguji signifikansi hubungan sebab-akibat fisika permukaan antara hilangnya tajuk dan pemanasan termal.</li></ol></div>
       </div>
     </section>
 
