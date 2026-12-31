@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id" style="--theme-primary: #7CB342; --theme-secondary: #33691E; --theme-accent: #FF7043; --theme-highlight: #C0CA33; --theme-bg: #0E140A; --theme-card: rgba(23, 34, 18, 0.85); --theme-border: rgba(124, 179, 66, 0.4); --theme-hero: linear-gradient(135deg, rgba(14, 20, 10, 0.9) 0%, rgba(124, 179, 66, 0.28) 52%, rgba(192, 202, 51, 0.22) 100%); --theme-badge-bg: rgba(124, 179, 66, 0.2); --theme-badge-text: #FF7043;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemetaan Potensi Solar Rooftop Perkotaan &amp; Geometri Radiasi Atap Kawasan Setiabudi — RS_Klimatologi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/webgis.css">
+</head>
+<body class="theme-body min-h-screen flex flex-col" data-pattern="atmosphere">
+  <div id="reading-progress"></div>
+
+  <nav class="backdrop-blur-md sticky top-0 z-30 border-b" style="background: color-mix(in srgb, var(--theme-bg) 84%, transparent); border-color: var(--theme-border);">
+    <div class="max-w-6xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="../index.html" class="font-semibold text-sm flex items-center gap-2 hover:opacity-80" style="color: var(--theme-accent);">
+        &larr; Kembali ke WebGIS Klimatologi
+      </a>
+      <div class="hidden md:flex items-center gap-5 text-xs text-slate-200/90 font-medium">
+        <a href="#sec-ringkasan" class="hover:text-white">Ringkasan</a>
+        <a href="#sec-topik" class="hover:text-white">Mengenal Topik</a>
+        <a href="#sec-laporan" class="hover:text-white">Laporan</a>
+        <a href="#sec-metodologi" class="hover:text-white">Metodologi</a>
+        <a href="#sec-galeri" class="hover:text-white">Visualisasi (10)</a>
+      </div>
+      <span class="text-xs font-mono text-slate-300/80">05_Setiabudi_Panel.ipynb</span>
+    </div>
+  </nav>
+
+  <!-- Hero Banner Sinematik Bertema -->
+  <header id="sec-ringkasan" class="hero-cinematic">
+    <img src="../assets/images/hero_climatology.jpg" alt="Pemetaan Potensi Solar Rooftop Perkotaan &amp; Geometri Radiasi Atap Kawasan Setiabudi" class="hero-cinematic-bg">
+    <div class="hero-cinematic-overlay">
+      <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
+        
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">building Urban Solar Rooftop</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Urban Solar Energy &amp; Microclimate</span>
+          <span class="text-slate-200/90">Kecamatan Setiabudi, Jakarta Selatan (-6.2150, 106.8290)</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Pemetaan Potensi Solar Rooftop Perkotaan &amp; Geometri Radiasi Atap Kawasan Setiabudi</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis potensi energi surya atap (Solar Rooftop) kawasan bisnis Setiabudi Jakarta berbasis ekstraksi tutupan atap bangunan 3D, geometri lintasan matahari harian, dan pemodelan Machine Learning produksi listrik fotovoltaik perkotaan.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">JAXA AW3D30 / Copernicus DEM</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Sentinel-2 MSI</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">OpenStreetMap Buildings</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land</span></div>
+        <div class="flex flex-wrap gap-3 pt-3">
+          <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/05_Setiabudi_Panel.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
+            Buka di Google Colab
+          </a>
+          <a href="https://github.com/rrdaks23/RS_Klimatologi/blob/main/05_Setiabudi_Panel.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 border border-white/20 text-white text-sm font-semibold">
+            Lihat Kode di GitHub
+          </a>
+        </div>
+      </div>
+      
+  <svg class="section-divider" viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,24 C240,48 480,0 720,24 C960,48 1200,0 1440,24 L1440,48 L0,48 Z" fill="var(--theme-bg)" fill-opacity="0.92"></path>
+  </svg>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 space-y-8 w-full">
+    <!-- Blok Edukatif Visual: Mengenal Topik -->
+    <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-5">
+        <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
+          <img src="../assets/images/hero_climatology.jpg" alt="Bagaimana Atap Gedung Menghasilkan Energi Bersih?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
+          building Mengenal Topik Riset
+        </span>
+        <h2 class="text-2xl font-bold text-white">Bagaimana Atap Gedung Menghasilkan Energi Bersih?</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">PLTS Atap memanfaatkan ruang kosong di atas gedung dan rumah untuk menangkap sinar matahari. Pemodelan geospasial mengukur luas atap yang efektif, sudut kemiringan, dan efek bayangan gedung lain agar modul dipasang pada titik berefisiensi puncak.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Memanfaatkan aset atap tanpa memerlukan pembebasan lahan darat baru.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Menurunkan beban puncak listrik gedung pada siang hari (peak shaving).</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Mendukung target emisi net-zero perkotaan secara terdesentralisasi.</span></li></ul>
+      </div>
+    </section>
+
+    <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
+      <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Kawasan Setiabudi di Jakarta Selatan merupakan salah satu pusat bisnis dan pemukiman dengan tingkat kepadatan bangunan tinggi. Pengembangan PLTS Atap (Solar Rooftop) di wilayah ini memegang peran kunci dalam mendukung program energi bersih perkotaan dan reduksi emisi karbon DKI Jakarta. Modul ini menyajikan kerangka kerja pemetaan potensi energi surya skala mikro pada setiap atap bangunan.
+
+Dengan memadukan vektor bangunan 3D dari OpenStreetMap dan Digital Surface Model (JAXA AW3D30 / Copernicus DEM), modul ini menghitung orientasi kemiringan atap (tilt) dan azimut serta bayangan antar-gedung bertingkat tinggi. Data iradiasi surya harian dari ERA5-Land diproyeksikan pada permukaan atap efektif, dilanjutkan dengan estimasi kapasitas terpasang (kWp) dan produksi energi listrik tahunan menggunakan Machine Learning (LightGBM / Sklearn).</p>
+    </section>
+
+    <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
+      <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Klimatologi</h2>
+      <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
+        <div class="methodology-container">
+  <h3>Metodologi Analisis Potensi Solar Rooftop Perkotaan</h3>
+  <ol>
+    <li><strong>Ekstraksi Vektor &amp; DSM Bangunan 3D:</strong> Mengunduh batas tapak bangunan dari OpenStreetMap (OSMNx) dan mengekstraksi elevasi atap menggunakan dataset DSM.</li>
+    <li><strong>Kalkulasi Geometri Sudut Surya:</strong> Pemodelan posisi matahari harian (solar azimuth &amp; zenith angle) untuk menghitung sudut datang radiasi (AOI) pada permukaan atap.</li>
+    <li><strong>Penyaringan Elemen Penghalang &amp; Shading:</strong> Mengisolasi luasan atap efektif yang tidak tertutup bayangan gedung tinggi di sekitarnya.</li>
+    <li><strong>Simulasi Produksi Listrik (ML Yield Estimation):</strong> Memprediksi keluaran energi tahunan (kWh/tahun) berdasarkan spesifikasi modul PV dan variabilitas temperatur lingkungan mikro.</li>
+  </ol>
+</div>
+      </div>
+    </section>
+
+    <section id="sec-galeri" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-bold text-white">Output Grafik &amp; Peta (10)</h2>
+        <span class="text-xs text-slate-300">Klik gambar untuk memperbesar &amp; navigasi slide</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_01.png" alt="05_Setiabudi_Panel — Output Grafik #01" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_01.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #01</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_02.png" alt="05_Setiabudi_Panel — Output Grafik #02" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_02.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #02</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_03.png" alt="05_Setiabudi_Panel — Output Grafik #03" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_03.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #03</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_04.png" alt="05_Setiabudi_Panel — Output Grafik #04" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_04.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #04</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_05.png" alt="05_Setiabudi_Panel — Output Grafik #05" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_05.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #05</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_06.png" alt="05_Setiabudi_Panel — Output Grafik #06" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_06.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #06</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_07.png" alt="05_Setiabudi_Panel — Output Grafik #07" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_07.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #07</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_08.png" alt="05_Setiabudi_Panel — Output Grafik #08" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_08.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #08</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4">
+              <img src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_09.png" alt="05_Setiabudi_Panel — Output Grafik #09" class="asset-thumb mb-3">
+              <p class="text-xs font-mono" style="color: var(--theme-accent);">05_setiabudi_panel_auto_09.png</p>
+              <p class="text-sm text-slate-200 mt-1">05_Setiabudi_Panel — Output Grafik #09</p>
+            </div>
+            
+            <div class="webgis-card rounded-xl p-4 col-span-full space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-sm font-bold" style="color: var(--theme-accent);">🗺️ 05_Setiabudi_Panel — Peta Interaktif #10</p>
+                  <p class="text-[11px] font-mono text-slate-400">05_setiabudi_panel_auto_10.html</p>
+                </div>
+                <a href="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_10.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary">
+                  Buka Peta Layar Penuh &#8599;
+                </a>
+              </div>
+              <iframe src="../assets/05_setiabudi_panel/05_setiabudi_panel_auto_10.html" loading="lazy" class="w-full h-[460px] rounded-lg border bg-slate-950" style="border-color: var(--theme-border);"></iframe>
+            </div>
+            </div>
+    </section>
+  </main>
+
+  <footer class="border-t py-6 text-center text-xs text-slate-300/80" style="border-color: var(--theme-border); background: color-mix(in srgb, var(--theme-primary) 8%, rgba(2,6,18,0.88));">
+    RS_Klimatologi &mdash; Dikembangkan oleh Harun Al Rasyid (@rrdaks23)
+  </footer>
+
+  
+  <!-- Lightbox Modal Interaktif -->
+  <div id="img-lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 md:p-8">
+    <button id="lightbox-close" type="button" class="lb-btn absolute top-5 right-5" title="Tutup (Esc)">&times;</button>
+    <div class="flex items-center justify-center gap-3 md:gap-6 w-full max-w-6xl">
+      <button id="lightbox-prev" type="button" class="lb-btn shrink-0" title="Sebelumnya (&larr;)">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] max-w-[78vw] rounded-xl border border-white/20 shadow-2xl object-contain bg-slate-950/70">
+      <button id="lightbox-next" type="button" class="lb-btn shrink-0" title="Berikutnya (&rarr;)">&rsaquo;</button>
+    </div>
+    <div class="mt-4 text-center space-y-1">
+      <p id="lightbox-cap" class="text-sm text-slate-200"></p>
+      <p id="lightbox-counter" class="text-xs font-mono text-slate-400"></p>
+    </div>
+  </div>
+
+  <script src="../assets/js/webgis.js"></script>
+</body>
+</html>
