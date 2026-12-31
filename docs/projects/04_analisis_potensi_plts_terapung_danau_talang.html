@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #00ACC1; --theme-secondary: #006064; --theme-accent: #FFD54F; --theme-highlight: #4DD0E1; --theme-bg: #06161A; --theme-card: rgba(14, 37, 44, 0.85); --theme-border: rgba(0, 172, 193, 0.4); --theme-hero: linear-gradient(135deg, rgba(6, 22, 26, 0.9) 0%, rgba(0, 172, 193, 0.28) 52%, rgba(77, 208, 225, 0.22) 100%); --theme-badge-bg: rgba(0, 172, 193, 0.2); --theme-badge-text: #FFD54F;">
+<html lang="id" style="--theme-primary: #06b6d4; --theme-secondary: #f59e0b; --theme-accent: #14b8a6; --theme-highlight: #67e8f9; --theme-bg: #0a1f2e; --theme-card: rgba(19, 51, 71, 0.85); --theme-border: rgba(6, 182, 212, 0.4); --theme-hero: linear-gradient(135deg, rgba(10, 31, 46, 0.9) 0%, rgba(6, 182, 212, 0.28) 52%, rgba(103, 232, 249, 0.22) 100%); --theme-badge-bg: rgba(6, 182, 212, 0.2); --theme-badge-text: #14b8a6;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analisis Potensi PLTS Terapung (FPV) &amp; Dinamika Mikroklimat Kaldera Danau Talang — RS_Klimatologi</title>
+  <title>Evaluasi Tekno-Klimatologis Potensi PLTS Terapung Danau Talang — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,18 +28,18 @@
 
   <!-- Hero Banner Sinematik Bertema -->
   <header id="sec-ringkasan" class="hero-cinematic">
-    <img src="../assets/images/04_analisis_potensi_plts_terapung_danau_talang.jpg" alt="Analisis Potensi PLTS Terapung (FPV) &amp; Dinamika Mikroklimat Kaldera Danau Talang" class="hero-cinematic-bg">
+    <img src="../assets/images/04_analisis_potensi_plts_terapung_danau_talang.jpg" alt="Evaluasi Tekno-Klimatologis Potensi PLTS Terapung Danau Talang" class="hero-cinematic-bg">
     <div class="hero-cinematic-overlay">
       <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
         
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">droplet Floating Photovoltaics</span>
-          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Floating Solar &amp; Lake Microclimate</span>
-          <span class="text-slate-200/90">Danau Talang, Solok, Sumatra Barat (-0.9780, 100.6830)</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">water-su Floating Solar PV</span>
+          <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Floating Solar &amp; Microclimate Modeling</span>
+          <span class="text-slate-200/90">Danau Talang, Kabupaten Solok, Sumatera Barat (-0.9750, 100.6850)</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Analisis Potensi PLTS Terapung (FPV) &amp; Dinamika Mikroklimat Kaldera Danau Talang</h1>
-        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Studi potensi PLTS Terapung (Floating PV) di Danau Talang mengombinasikan mask air permanen JRC (≥80%), analisis bayangan topografi DEM 30m, pemodelan efek pendinginan danau, serta peramalan LSTM untuk optimasi daya fotovoltaik terapung.</p>
-        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Copernicus DEM GLO-30</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">JRC Global Surface Water</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Landsat 8/9 TIRS</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land</span></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Evaluasi Tekno-Klimatologis Potensi PLTS Terapung Danau Talang</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis multitemporal dan tekno-klimatologis kelayakan PLTS Terapung (Floating PV) di Danau Talang. Mengintegrasikan pemodelan efek naungan lereng kaldera vulkanik Copernicus DEM 30m, dynamic cooling effect air danau, dan arsitektur Deep Learning LSTM untuk estimasi daya listrik.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Copernicus DEM GLO-30</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">JRC Global Surface Water (GSW)</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land Climate Reanalysis</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">NASA POWER Climatology</span></div>
         <div class="flex flex-wrap gap-3 pt-3">
           <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/04_Analisis_Potensi_PLTS_Terapung_Danau_Talang.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
             Buka di Google Colab
@@ -61,38 +61,28 @@
     <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
-          <img src="../assets/images/04_analisis_potensi_plts_terapung_danau_talang.jpg" alt="Mengapa PLTS Terapung Lebih Efisien dari PLTS Darat?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+          <img src="../assets/images/04_analisis_potensi_plts_terapung_danau_talang.jpg" alt="Mengenal PLTS Terapung (Floating PV)" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
-          droplet Mengenal Topik Riset
+          water-su Mengenal Topik Riset
         </span>
-        <h2 class="text-2xl font-bold text-white">Mengapa PLTS Terapung Lebih Efisien dari PLTS Darat?</h2>
-        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">PLTS Terapung (Floating PV) menempatkan modul surya di atas permukaan danau atau waduk. Efek penguapan air di sekitarnya secara alami mendinginkan panel surya, menjaga temperatur operasi tetap optimal dan mencegah penurunan efisiensi akibat panas berlebih.</p>
-        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Efek pendinginan air (water cooling) meningkatkan efisiensi panel hingga 10-15%.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Mengurangi laju penguapan air dan danau serta tidak mengonversi lahan daratan.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Memanfaatkan permukaan danau yang datar tanpa kendala kemiringan tanah.</span></li></ul>
+        <h2 class="text-2xl font-bold text-white">Mengenal PLTS Terapung (Floating PV)</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">PLTS terapung memanfaatkan permukaan badan air seperti danau atau waduk untuk menempatkan panel surya, mengatasi keterbatasan lahan daratan sembari memanfaatkan efek pendinginan alami air.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Efek pendinginan air (cooling effect) meningkatkan efisiensi konversi daya modul fotovoltaik.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Menekan laju evaporasi air danau dan menekan pertumbuhan alga eutrofikasi.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Bebas dari konflik pembebasan lahan darat dan degradasi tutupan vegetasi hutan.</span></li></ul>
       </div>
     </section>
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Danau Talang yang terletak di kaldera Gunung Talang, Kabupaten Solok, menawarkan potensi pengembangan Pembangkit Listrik Tenaga Surya Terapung (Floating Photovoltaic / FPV) yang unik. Pemasangan panel surya di atas permukaan air memanfaatkan efek pendinginan alami (natural water cooling effect) yang mampu menurunkan suhu operasi modul dan meningkatkan efisiensi daya listrik dibandingkan PLTS darat.
-
-Dalam modul ini, pemetaan zona air permanen dilakukan menggunakan dataset JRC Global Surface Water dengan ambang keterjadian ≥80%. Topografi curah kaldera dianalisis menggunakan Copernicus DEM 30m untuk memodelkan efek pembayangan hillshade pagi dan sore hari. Integrasi pemodelan iklim ERA5-Land dengan arsitektur Neural Network Long Short-Term Memory (LSTM) dan Gradient Boosting memberikan peramalan deret waktu radiasi dan temperatur air, membuktikan bahwa FPV Danau Talang memiliki potensi daya yang tinggi dengan variabilitas termal teredam.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Danau Talang yang terletak di kaldera vulkanik Gunung Talang pada elevasi tinggi memiliki potensi signifikan untuk instalasi PLTS Terapung (Floating Solar PV / FPV). Analisis geospasial menggunakan JRC Global Surface Water mengisolasi zona air permanen (occurrence ≥ 80%) guna menjamin keamanan pelampung dan struktur tambat (mooring). Analisis pencahayaan topografi (hillshade multi-sudut pagi, siang, dan sore Copernicus DEM 30m) dilakukan untuk menghitung faktor reduksi radiasi akibat bayangan dinding kaldera. Evaluasi termal menunjukkan adanya &#x27;cooling effect&#x27; permukaan air yang menjaga suhu modul 5-10 °C lebih rendah dibanding PLTS darat, menaikkan efisiensi konversi modul sebesar 8-12%. Prediksi deret waktu radiasi matahari dan keluaran energi jangka panjang dimodelkan menggunakan algoritma Deep Learning LSTM serta Random Forest dengan akurasi validasi yang tinggi.</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
-        <div class="methodology-container">
-  <h3>Metodologi Pemodelan PLTS Terapung &amp; Peramalan Mikroklimat</h3>
-  <ol>
-    <li><strong>Delineasi Air Permanen JRC:</strong> Identifikasi badan air stabil Danau Talang menggunakan dataset <em>JRC/GSW1_4/GlobalSurfaceWater</em> pada ambang batas occurrence &ge; 80%.</li>
-    <li><strong>Analisis Pembayangan Topografi Kaldera:</strong> Pemodelan efek hillshade multitemporal (pagi, siang, sore) dari Copernicus DEM 30m untuk mengidentifikasi area yang terbebas dari bayangan tebing vulkanik.</li>
-    <li><strong>Perhitungan Temperature Derating &amp; Cooling Benefit:</strong> Evaluasi perbedaan LST permukaan air vs daratan sekitar (cincin 5 km) untuk mengestimasi kenaikan efisiensi modul PV terapung.</li>
-    <li><strong>Deep Learning LSTM Forecasting:</strong> Pelatihan model LSTM deret waktu untuk memprediksi iradiasi surya dan potensi keluaran daya FPV jangka panjang.</li>
-  </ol>
-</div>
+        <ol class='list-decimal list-inside space-y-2 text-sm text-slate-300'><li><strong>Delineasi Tubuh Air Permanen:</strong> Identifikasi luas air stabil Danau Talang menggunakan dataset JRC Global Surface Water dengan ambang batas keterjadian ≥ 80%.</li><li><strong>Simulasi Bayangan Kaldera (Hillshade):</strong> Analisis sudut azimuth dan solar elevation pada Copernicus DEM GLO-30 untuk memetakan reduksi penyinaran akibat dinding kawah.</li><li><strong>Kuantifikasi Cooling Effect Termal:</strong> Komparasi suhu permukaan air (LST) dan cincin daratan 5 km menggunakan reanalisis ERA5-Land dan citra termal Landsat.</li><li><strong>Pemodelan Peramalan Daya (LSTM):</strong> Pelatihan jaringan syaraf tiruan Long Short-Term Memory (LSTM) multi-layer untuk memprediksi fluktuasi daya bangkitan harian.</li></ol>
       </div>
     </section>
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" style="--theme-primary: #0288D1; --theme-secondary: #01579B; --theme-accent: #26A69A; --theme-highlight: #80DEEA; --theme-bg: #08131A; --theme-card: rgba(16, 33, 43, 0.85); --theme-border: rgba(2, 136, 209, 0.4); --theme-hero: linear-gradient(135deg, rgba(8, 19, 26, 0.9) 0%, rgba(2, 136, 209, 0.28) 52%, rgba(128, 222, 234, 0.22) 100%); --theme-badge-bg: rgba(2, 136, 209, 0.2); --theme-badge-text: #26A69A;">
+<html lang="id" style="--theme-primary: #0284c7; --theme-secondary: #0d9488; --theme-accent: #10b981; --theme-highlight: #38bdf8; --theme-bg: #081b29; --theme-card: rgba(15, 45, 66, 0.85); --theme-border: rgba(2, 132, 199, 0.4); --theme-hero: linear-gradient(135deg, rgba(8, 27, 41, 0.9) 0%, rgba(2, 132, 199, 0.28) 52%, rgba(56, 189, 248, 0.22) 100%); --theme-badge-bg: rgba(2, 132, 199, 0.2); --theme-badge-text: #10b981;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Koreksi Bias Presipitasi Satelit Multisumber &amp; Pemodelan Hidrometeorologi Sub-DAS Cileungsi — RS_Klimatologi</title>
+  <title>Analisis Hidrometeorologi dan Koreksi Bias Presipitasi DAS Cileungsi — RS_Klimatologi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../assets/css/webgis.css">
 </head>
@@ -28,18 +28,18 @@
 
   <!-- Hero Banner Sinematik Bertema -->
   <header id="sec-ringkasan" class="hero-cinematic">
-    <img src="../assets/images/03_das_cileungsi.jpg" alt="Koreksi Bias Presipitasi Satelit Multisumber &amp; Pemodelan Hidrometeorologi Sub-DAS Cileungsi" class="hero-cinematic-bg">
+    <img src="../assets/images/03_das_cileungsi.jpg" alt="Analisis Hidrometeorologi dan Koreksi Bias Presipitasi DAS Cileungsi" class="hero-cinematic-bg">
     <div class="hero-cinematic-overlay">
       <div class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-5">
         
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-accent);">
-          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">cloud-ra Hydrometeorology</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold theme-pill">water Hydrometeorology</span>
           <span class="px-2.5 py-1 rounded-full bg-black/35 border border-white/15 text-slate-200">Hydrometeorology &amp; Watershed Analysis</span>
-          <span class="text-slate-200/90">Sub-DAS Cileungsi, Jawa Barat (-6.5500, 106.9200)</span>
+          <span class="text-slate-200/90">DAS Cileungsi, Jawa Barat (-6.5000, 106.9500)</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Koreksi Bias Presipitasi Satelit Multisumber &amp; Pemodelan Hidrometeorologi Sub-DAS Cileungsi</h1>
-        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Penerapan Empirical Quantile Mapping (EQM) pada data presipitasi satelit (CHIRPS, GPM IMERG, ERA5-Land) berbasis jaringan grid Sub-DAS Cileungsi berhasil mengoreksi bias curah hujan harian secara signifikan terhadap observasi stasiun lapangan untuk simulasi debit banjir.</p>
-        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">CHIRPS Daily</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">GPM IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ERA5-Land Daily</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Stasiun BMKG / Lapangan</span></div>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-tight drop-shadow-lg">Analisis Hidrometeorologi dan Koreksi Bias Presipitasi DAS Cileungsi</h1>
+        <p class="text-slate-100/90 text-base md:text-lg max-w-3xl leading-relaxed">Analisis hidrometeorologi berbasis Google Earth Engine mengintegrasikan data presipitasi satelit CHIRPS, GPM IMERG V07, dan ERA5-Land dengan observasi stasiun lapangan di DAS Cileungsi (2019-2025). Mengaplikasikan koreksi bias Empirical Quantile Mapping (EQM) untuk input akurat hidrologi banjir.</p>
+        <div class="flex flex-wrap gap-2 pt-1"><span class="px-2.5 py-1 text-xs rounded-full theme-pill">CHIRPS Daily (UCSB-CHG)</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">NASA GPM IMERG V07</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">ECMWF ERA5-Land</span><span class="px-2.5 py-1 text-xs rounded-full theme-pill">Stasiun Hujan Lapangan</span></div>
         <div class="flex flex-wrap gap-3 pt-3">
           <a href="https://colab.research.google.com/github/rrdaks23/RS_Klimatologi/blob/main/03_Das_Cileungsi.ipynb" target="_blank" class="px-5 py-2.5 rounded-xl theme-btn-primary text-sm">
             Buka di Google Colab
@@ -61,38 +61,28 @@
     <section id="sec-topik" class="topic-explainer-card rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-5">
         <div class="rounded-xl overflow-hidden border shadow-xl" style="border-color: var(--theme-border);">
-          <img src="../assets/images/03_das_cileungsi.jpg" alt="Apa Itu Empirical Quantile Mapping (EQM)?" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
+          <img src="../assets/images/03_das_cileungsi.jpg" alt="Koreksi Bias Presipitasi Satelit (EQM)" class="asset-thumb w-full h-56 md:h-64 object-cover" style="height:240px; object-fit:cover;">
         </div>
       </div>
       <div class="lg:col-span-7 space-y-3">
         <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style="background: color-mix(in srgb, var(--theme-highlight) 20%, transparent); color: var(--theme-highlight); border: 1px solid color-mix(in srgb, var(--theme-highlight) 45%, transparent);">
-          cloud-ra Mengenal Topik Riset
+          water Mengenal Topik Riset
         </span>
-        <h2 class="text-2xl font-bold text-white">Apa Itu Empirical Quantile Mapping (EQM)?</h2>
-        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Empirical Quantile Mapping (EQM) adalah teknik statistik yang digunakan untuk mengoreksi kesalahan (bias) pada data estimasi hujan satelit agar nilainya sesuai dengan kondisi riwayat pencatatan alat ukur hujan di permukaan bumi.</p>
-        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Memperbaiki estimasi intensitas hujan ekstrem yang sering luput dari citra satelit.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Menyelaraskan nilai kuantil satelit secara langsung dengan data stasiun BMKG.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Menghasilkan input data presipitasi yang sangat akurat untuk simulasi banjir DAS.</span></li></ul>
+        <h2 class="text-2xl font-bold text-white">Koreksi Bias Presipitasi Satelit (EQM)</h2>
+        <p class="text-slate-200/90 leading-relaxed text-sm md:text-base">Data curah hujan satelit sering kali mengandung bias sistematik akibat tutupan awan tebal atau kondisi topografi pegunungan. Koreksi Empirical Quantile Mapping (EQM) menyelaraskan probabilitas kumulatif satelit dengan data stasiun lapangan.</p>
+        <ul class="space-y-2 pt-2"><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Meningkatkan akurasi estimasi debit puncak pada pemodelan hidrologi daerah aliran sungai.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Menghubungkan ketelitian spasial satelit dengan presisi pengukuran titik stasiun darat.</span></li><li class="flex items-start gap-2.5 text-sm text-slate-200"><span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background: var(--theme-highlight);"></span><span>Mendukung sistem peringatan dini banjir genangan di kawasan hilir perkotaan.</span></li></ul>
       </div>
     </section>
 
     <section id="sec-laporan" class="webgis-card rounded-2xl p-8 border-l-4" style="border-left-color: var(--theme-highlight);">
       <h2 class="text-xl font-bold mb-3" style="color: var(--theme-highlight);">Laporan Singkat Hasil Analisis</h2>
-      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Sub-DAS Cileungsi yang bermuara di kawasan padat penduduk Bekasi memiliki kerentanan tinggi terhadap kejadian banjir ekstrem hulu-hilir. Ketersediaan data penakar hujan lapangan yang terbatas sering menjadi kendala utama pemodelan hidrologi presisi. Modul ini menghadirkan kerangka kerja pengolahan data presipitasi satelit multisumber (CHIRPS Daily 0.05°, GPM IMERG V07 0.1°, dan ERA5-Land Daily) yang diintegrasikan langsung dengan data observasi harian stasiun iklim setempat.
-
-Melalui metode Empirical Quantile Mapping (EQM), distribusi kumulatif (CDF) estimasi satelit dikalibrasi ulang untuk menghilangkan bias sistematis over-estimasi curah hujan intensitas rendah dan under-estimasi puncak curah hujan ekstrem. Hasil koreksi bias pada jaringan grid urut Hulu (CLG_01) hingga Hilir (CLG_18) menunjukkan peningkatan koefisien korelasi dan penurunan RMSE yang dramatis, menyediakan input presipitasi yang andal untuk pemodelan debit limpasan permukaan DAS Cileungsi.</p>
+      <p class="text-slate-200 whitespace-pre-line leading-relaxed">Wilayah Daerah Aliran Sungai (DAS) Cileungsi yang bermuara ke Kali Bekasi memiliki kerentanan tinggi terhadap kejadian banjir kilat akibat hujan lebat di kawasan hulu Bogor. Penelitian ini mengekstraksi data deret waktu curah hujan harian dari sensor satelit presipitasi CHIRPS Daily (5 km), NASA GPM IMERG V07 (10 km), dan reanalisis ERA5-Land pada grid teratur DAS Cileungsi (CLG_01 hingga titik hilir) periode 2019-2025. Data satelit divalidasi dan dikalibrasi terhadap data observasi penakar hujan stasiun darat menggunakan metode Empirical Quantile Mapping (EQM) dan uji goodness-of-fit Kolmogorov-Smirnov. Koreksi bias ini secara signifikan mereduksi overestimasi curah hujan ekstrem dan mengatasi underestimasi pada musim hujan, sehingga menghasilkan basis data presipitasi harian yang sangat andal untuk pemodelan hidrologi SWAT dan peringatan dini bencana banjir.</p>
     </section>
 
     <section id="sec-metodologi" class="webgis-card rounded-2xl p-8">
       <h2 class="text-xl font-bold mb-4" style="color: var(--theme-accent);">Metodologi &amp; Analisis Klimatologi</h2>
       <div class="prose prose-invert max-w-none text-slate-200/90 space-y-3 leading-relaxed">
-        <div class="methodology-container">
-  <h3>Metodologi Koreksi Bias Presipitasi Satelit</h3>
-  <ol>
-    <li><strong>Ekstraksi Grid Centroid GEE:</strong> Penentuan 18 titik grid presipitasi di sepanjang garis tengah Sub-DAS Cileungsi dari area hulu pegunungan hingga hilir aluvial.</li>
-    <li><strong>Harmonisasi Deret Waktu:</strong> Penarikan data historis CHIRPS, GPM IMERG, dan ERA5-Land rentang tahun 2019–2025 dengan teknik unmasking spatial focal mean.</li>
-    <li><strong>Empirical Quantile Mapping (EQM):</strong> Pencocokan kuantil empiris antara data satelit mentah dan observasi penakar hujan stasiun lapangan untuk menyesuaikan kurva distribusi curah hujan.</li>
-    <li><strong>Uji Statistik &amp; Kolmogorov-Smirnov:</strong> Evaluasi perbaikan nilai skewness, RMSE, bias rasio, dan uji beda distribusi KS-test sebelum dan sesudah kalibrasi.</li>
-  </ol>
-</div>
+        <ol class='list-decimal list-inside space-y-2 text-sm text-slate-300'><li><strong>Delineasi Geometri & Grid DAS:</strong> Pembuatan grid sel teratur berorientasi hulu (selatan) ke hilir (utara) di DAS Cileungsi berbasis proyeksi ECMWF ERA5-Land.</li><li><strong>Ekstraksi Multitemporal Satelit:</strong> Penarikan data presipitasi harian CHIRPS, GPM IMERG V07, dan ERA5-Land secara server-side di Google Earth Engine (2019-2025).</li><li><strong>Validasi Data Lapangan:</strong> Komparasi statistik (bias, RMSE, korelasi Pearson) terhadap stasiun pengamat hujan operasional di Bekasi dan sekitarnya.</li><li><strong>Koreksi Bias Presipitasi (EQM):</strong> Penyesuaian kurva distribusi kumulatif (CDF) data satelit ke data observasi darat untuk mengeliminasi bias sistematik sensor.</li></ol>
       </div>
     </section>
 
